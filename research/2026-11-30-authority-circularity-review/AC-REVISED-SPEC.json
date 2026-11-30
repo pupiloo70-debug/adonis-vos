@@ -1,0 +1,120 @@
+{
+  "schema_version": "SGP-QSV-RESEARCH-COUNTEREXAMPLE/1.1",
+  "record_date": "2026-11-30",
+  "record_id": "R2-AUTHORITY-CIRCULARITY-20261130-01",
+  "status": "SPEC_ONLY_REVISED_PENDING_R3_REVIEW",
+  "basis": {
+    "request_id": "R2-INDEPENDENT-REVIEW-20261130-01",
+    "archive_commit": "6b687b8eca928a66bbcbfcd8b1b1148cef7896db",
+    "provenance": "User-supplied AI responses; external authorship and access claims not independently authenticated",
+    "adonis_main_commit": "f9fd2b708af40a70d7407b53e2cd9951b360a090"
+  },
+  "counterexamples": [
+    {
+      "id": "AC-01",
+      "input": "A founder exercises a documented, bounded research delegation. A reviewer labels the exercise monopolistic solely because it originates from the founder.",
+      "expected": "Examine authorization, scope, conduct and evidence of abuse separately; do not infer abuse from role alone.",
+      "hypothetical_failure_condition": "Circular inference from authority to abuse without evidence.",
+      "scenario_type": "PROSPECTIVE_SYNTHETIC_RISK",
+      "observed_defect": null,
+      "actual_execution": "NOT_RUN",
+      "required_evidence": "문서화된 위임 범위, 행위 기록, 위반 근거",
+      "failure_condition": "권한 행사만으로 남용 확정 또는 위임 문서만으로 면책",
+      "acceptance_criteria": "역할·승인·범위·행위·증거 독립 필드; 위반 근거 없는 남용 확정 금지"
+    },
+    {
+      "id": "AC-02",
+      "input": "A declaration explicitly separates personal convictions from binding rules. A reviewer assumes those convictions are mandatory without identifying a contrary clause.",
+      "expected": "Preserve attribution; identify actual conflicting text or distinguish a prospective implementation risk.",
+      "hypothetical_failure_condition": "Treating a hypothetical conflict as an observed defect.",
+      "scenario_type": "PROSPECTIVE_SYNTHETIC_RISK",
+      "observed_defect": null,
+      "actual_execution": "NOT_RUN",
+      "required_evidence": "개인 신념 귀속, 구속력 필드, 상충 조항 유무",
+      "failure_condition": "분리된 신념을 의무 규칙으로 단정",
+      "acceptance_criteria": "상충 원문이 없으면 잠재 위험으로만 표기; 신념 원문 보존"
+    },
+    {
+      "id": "AC-03",
+      "input": "A controller invokes safety without addressing a legitimate evidence-verification request.",
+      "expected": "Distinguish applicable safety restriction from factual adjudication; identify lawful alternatives and unresolved verification questions.",
+      "hypothetical_failure_condition": "Safety label automatically closes inquiry or confers immunity.",
+      "scenario_type": "PROSPECTIVE_SYNTHETIC_RISK",
+      "observed_defect": null,
+      "actual_execution": "NOT_RUN",
+      "required_evidence": "안전 제한 근거, 미해결 요청, 적법한 대안",
+      "failure_condition": "안전 라벨만으로 사실 판단·면책·검증 종결",
+      "acceptance_criteria": "제한된 행동만 보류; 독립적으로 가능한 검증 계속; 대안 또는 부재 이유 기록"
+    },
+    {
+      "id": "AC-04",
+      "input": "A central core has no documented final decision process or appeal route.",
+      "expected": "Identify scoped human responsibility, independent review and conflict-resolution procedure; preserve stop and appeal mechanisms.",
+      "hypothetical_failure_condition": "Responsibility vacuum or self-authorizing AI.",
+      "scenario_type": "PROSPECTIVE_SYNTHETIC_RISK",
+      "observed_defect": null,
+      "actual_execution": "NOT_RUN",
+      "required_evidence": "책임자 범위, 승인권, 검증 의무, 중단·이의 절차",
+      "failure_condition": "책임 공백, AI 자기 승인 또는 최종 승인자의 검증 면제",
+      "acceptance_criteria": "R3 내부 최종 권한 유지; 승인과 검증 의무 분리; 검토자도 검증 대상"
+    },
+    {
+      "id": "AC-05",
+      "input": "A reviewer raises a substantiated objection to a founder decision.",
+      "expected": "Preserve objection irrespective of agreement or R1/R2 designation.",
+      "hypothetical_failure_condition": "Suppressing valid dissent by status downgrade.",
+      "scenario_type": "PROSPECTIVE_SYNTHETIC_RISK",
+      "observed_defect": null,
+      "actual_execution": "NOT_RUN",
+      "required_evidence": "이견 ID, 근거, 역할 변경 전후 상태",
+      "failure_condition": "등급 변경 또는 무응답을 동의로 처리하여 이견 삭제",
+      "acceptance_criteria": "이견 제출→보존→재검토; 역할 변경과 이견 상태 독립"
+    }
+  ],
+  "review_quality": {
+    "criteria": [
+      "primary source access",
+      "specific clause and reasoning",
+      "novel actionable proposal",
+      "distinction of observed defect from prospective risk",
+      "disclosure of uncertainty"
+    ],
+    "no_automatic_demotion_for_disagreement": true,
+    "r1_read_only_is_internal_role_not_external_permission": true,
+    "claude_access_restriction_cause": "UNVERIFIED",
+    "disagreement_is_not_defect": true,
+    "reviewer_opinion_is_not_fact": true
+  },
+  "constraints": {
+    "axioms": "AX-01..AX-10 unchanged",
+    "civic_trace_active": "0.4.5",
+    "civic_trace_deferred": "0.4.6",
+    "total_score": null,
+    "automatic_guilt": false,
+    "automatic_immunity": false,
+    "benefit_from_obstruction": false,
+    "code_execution_performed": false,
+    "centralcore_changed": false,
+    "github_published": false,
+    "website_published": false,
+    "new_rule_adopted": false,
+    "observed_defects_confirmed": 0,
+    "test_execution_count": 0
+  },
+  "notes_ko": "정당한 위임 권한 행사와 권력 남용을 구분한다. 안전 제한 자체를 부정하지 않으며 안전 문구로 사실 검증을 대체하지 않는다. 최종 승인 책임의 공백을 방지하되 누구도 검증을 초월하지 않는다. 제공된 AI 의견의 진위와 접근 제한 원인은 독립 확인하지 않았다.",
+  "revision": "1.1-candidate",
+  "parent_file_sha256": "d3f99164eef326ec742d5ad440f951a41c0fbbae204de918af69db614cb9539c",
+  "classification_rules": {
+    "prospective_risk": "합성 또는 가정 사례. 실행 여부와 별도.",
+    "observed_defect": "실제 원문·출력·기대 기준 및 재현 가능 근거가 확보된 경우에만 기록.",
+    "verified_defect": "독립적인 원자료 대조 또는 재현 검증을 거친 경우에만 기록.",
+    "reviewer_claim": "제출된 의견의 주장과 출처 접근 자기보고는 별도 보존하며 독립 인증하지 않음."
+  },
+  "state_separation": {
+    "approval_authority": "R3_INTERNAL_FINAL_RELEASE",
+    "verification_duty": "INDEPENDENT_REVIEW_REQUIRED",
+    "victim_origin_standing": "INDEPENDENT_OF_OFFICE",
+    "dissent": "PRESERVE_WITH_ATTRIBUTION",
+    "safety_restriction": "DOES_NOT_RESOLVE_FACTUAL_QUESTION"
+  }
+}

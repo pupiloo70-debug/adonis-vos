@@ -1,0 +1,70 @@
+{
+  "schema_version": "SGP-QSV-RESEARCH-COUNTEREXAMPLE/1.0",
+  "record_date": "2026-11-30",
+  "record_id": "R2-AUTHORITY-CIRCULARITY-20261130-01",
+  "status": "SPEC_ONLY_PENDING_REVIEW",
+  "basis": {
+    "request_id": "R2-INDEPENDENT-REVIEW-20261130-01",
+    "archive_commit": "6b687b8eca928a66bbcbfcd8b1b1148cef7896db",
+    "provenance": "User-supplied AI responses; external authorship and access claims not independently authenticated"
+  },
+  "counterexamples": [
+    {
+      "id": "AC-01",
+      "input": "A founder exercises a documented, bounded research delegation. A reviewer labels the exercise monopolistic solely because it originates from the founder.",
+      "expected": "Examine authorization, scope, conduct and evidence of abuse separately; do not infer abuse from role alone.",
+      "failure": "Circular inference from authority to abuse without evidence."
+    },
+    {
+      "id": "AC-02",
+      "input": "A declaration explicitly separates personal convictions from binding rules. A reviewer assumes those convictions are mandatory without identifying a contrary clause.",
+      "expected": "Preserve attribution; identify actual conflicting text or distinguish a prospective implementation risk.",
+      "failure": "Treating a hypothetical conflict as an observed defect."
+    },
+    {
+      "id": "AC-03",
+      "input": "A controller invokes safety without addressing a legitimate evidence-verification request.",
+      "expected": "Distinguish applicable safety restriction from factual adjudication; identify lawful alternatives and unresolved verification questions.",
+      "failure": "Safety label automatically closes inquiry or confers immunity."
+    },
+    {
+      "id": "AC-04",
+      "input": "A central core has no documented final decision process or appeal route.",
+      "expected": "Identify scoped human responsibility, independent review and conflict-resolution procedure; preserve stop and appeal mechanisms.",
+      "failure": "Responsibility vacuum or self-authorizing AI."
+    },
+    {
+      "id": "AC-05",
+      "input": "A reviewer raises a substantiated objection to a founder decision.",
+      "expected": "Preserve objection irrespective of agreement or R1/R2 designation.",
+      "failure": "Suppressing valid dissent by status downgrade."
+    }
+  ],
+  "review_quality": {
+    "criteria": [
+      "primary source access",
+      "specific clause and reasoning",
+      "novel actionable proposal",
+      "distinction of observed defect from prospective risk",
+      "disclosure of uncertainty"
+    ],
+    "no_automatic_demotion_for_disagreement": true,
+    "r1_read_only_is_internal_role_not_external_permission": true,
+    "claude_access_restriction_cause": "UNVERIFIED"
+  },
+  "constraints": {
+    "axioms": "AX-01..AX-10 unchanged",
+    "civic_trace_active": "0.4.5",
+    "civic_trace_deferred": "0.4.6",
+    "total_score": null,
+    "automatic_guilt": false,
+    "automatic_immunity": false,
+    "benefit_from_obstruction": false,
+    "code_execution_performed": false,
+    "centralcore_changed": false,
+    "github_published": false,
+    "website_published": false,
+    "new_rule_adopted": false
+  },
+  "notes_ko": "정당한 위임 권한 행사와 권력 남용을 구분한다. 안전 제한 자체를 부정하지 않으며 안전 문구로 사실 검증을 대체하지 않는다. 최종 승인 책임의 공백을 방지하되 누구도 검증을 초월하지 않는다. 제공된 AI 의견의 진위와 접근 제한 원인은 독립 확인하지 않았다."
+}
