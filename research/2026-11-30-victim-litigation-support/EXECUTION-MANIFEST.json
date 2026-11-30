@@ -1,0 +1,39 @@
+{
+  "run_id": "VLS-20261130-01",
+  "utc": "2026-11-30T05:56:01.343854+00:00",
+  "kst": "2026-11-30T14:56:01.343854+09:00",
+  "completed_utc": "2026-11-30T05:56:01.527488+00:00",
+  "main_commit": "f9fd2b708af40a70d7407b53e2cd9951b360a090",
+  "baseline_commit": "42122a759b1bdf9d9c4d692988ea7320cd983a72",
+  "previous_manifest_sha256": "e0efa60419132d6e1ce1bd9debb436e6974957879c5fc1819910586a521ab14f",
+  "previous_manifest_note": "local prior manifest bytes hashed; full chain not reverified",
+  "source_git_blob": "79a630d08166c00b299b98aaf1f97d9be8fe7d73",
+  "command": [
+    "node",
+    "--test",
+    "litigation-support.test.mjs"
+  ],
+  "environment": "v22.16.0",
+  "input_and_code_sha256": {
+    "litigation-support.mjs": "438553cea7561499c13130569d3d2bb45bece4cc3477c5bd6903190dab4a2216",
+    "litigation-support.test.mjs": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+    "caselaw-validator.mjs": "fe9053a9a4fb19ae6ccc384de5addc1548f00181da331522e6d6bf94e4f6219d"
+  },
+  "before_new_files": null,
+  "patch_sha256": null,
+  "stdout_sha256": "e0ec14a35b9520f1e24c872f5b98739a028d54ed42a4f3aa48ccb92c980746d4",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 0,
+  "expected": "15 tests pass",
+  "actual": "15 tests pass",
+  "passed": 15,
+  "failed": 0,
+  "prior_results_reused": false,
+  "prior_code_reused": true,
+  "rollback": "NOT_REQUIRED_NEW_ISOLATED_CANDIDATE",
+  "retest_receipt": null,
+  "traceability": "LOCAL_HASHED",
+  "centralcore_changed": false,
+  "real_citation_authorized": false,
+  "deployment": false
+}

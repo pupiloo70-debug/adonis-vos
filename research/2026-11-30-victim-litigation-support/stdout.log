@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: lawful favorable outcome objective
+ok 1 - lawful favorable outcome objective
+  ---
+  duration_ms: 2.158283
+  type: 'test'
+  ...
+# Subtest: independent role distinct
+ok 2 - independent role distinct
+  ---
+  duration_ms: 0.504805
+  type: 'test'
+  ...
+# Subtest: controller responsibility retained
+ok 3 - controller responsibility retained
+  ---
+  duration_ms: 0.277059
+  type: 'test'
+  ...
+# Subtest: reported correction not closure
+ok 4 - reported correction not closure
+  ---
+  duration_ms: 0.197
+  type: 'test'
+  ...
+# Subtest: win not remedy closure
+ok 5 - win not remedy closure
+  ---
+  duration_ms: 0.457204
+  type: 'test'
+  ...
+# Subtest: loss not verification closure
+ok 6 - loss not verification closure
+  ---
+  duration_ms: 0.220284
+  type: 'test'
+  ...
+# Subtest: counterevidence preserved
+ok 7 - counterevidence preserved
+  ---
+  duration_ms: 1.0313
+  type: 'test'
+  ...
+# Subtest: fabricated citation blocked; issue retained
+ok 8 - fabricated citation blocked; issue retained
+  ---
+  duration_ms: 0.313843
+  type: 'test'
+  ...
+# Subtest: synthetic match is not real citation
+ok 9 - synthetic match is not real citation
+  ---
+  duration_ms: 0.714804
+  type: 'test'
+  ...
+# Subtest: non-synthetic rejected
+ok 10 - non-synthetic rejected
+  ---
+  duration_ms: 0.925935
+  type: 'test'
+  ...
+# Subtest: enforcement rejected
+ok 11 - enforcement rejected
+  ---
+  duration_ms: 1.588142
+  type: 'test'
+  ...
+# Subtest: rule expansion rejected
+ok 12 - rule expansion rejected
+  ---
+  duration_ms: 0.198803
+  type: 'test'
+  ...
+# Subtest: vaccine category metadata does not alter output
+ok 13 - vaccine category metadata does not alter output
+  ---
+  duration_ms: 0.358308
+  type: 'test'
+  ...
+# Subtest: no automatic liability or adverse inference
+ok 14 - no automatic liability or adverse inference
+  ---
+  duration_ms: 0.108
+  type: 'test'
+  ...
+# Subtest: verified synthetic controls remain usable
+ok 15 - verified synthetic controls remain usable
+  ---
+  duration_ms: 0.148629
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 117.678035
