@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { normalizeP02SyntheticInput as normalize, P02_MAX_BYTES } from '../src/p02-input-boundary.mjs';
+const valid = () => ({ schema:'ADONIS-0.3-CONTEXT/SYNTHETIC-1', synthetic:true, case_id:'SYNTHETIC-LD', statements:[], records:[], remedies:[] });
+const rejected = (input, code) => assert.throws(() => normalize(input), e => e.constructor===Error && e.message===code);
+test('LD-A01 array named source field must not silently disappear',()=>{const a=valid();a.records.source_ref='SYN-SOURCE';rejected(a,'P02_ARRAY_EXTRA_PROPERTY');});
+test('LD-A02 oversized array extra property must not evade size boundary',()=>{const a=valid();a.records.extra='x'.repeat(P02_MAX_BYTES+1);rejected(a,'P02_ARRAY_EXTRA_PROPERTY');});
+test('LD-A03 non-enumerable source field must not disappear',()=>{const a=valid();Object.defineProperty(a,'source_ref',{value:'SYN-SOURCE'});rejected(a,'P02_NON_ENUMERABLE_PROPERTY');});
+test('LD-A04 nested non-enumerable counterevidence must not disappear',()=>{const a=valid();a.records=[{id:'SYN-R'}];Object.defineProperty(a.records[0],'counterevidence',{value:'SYN-COUNTER'});rejected(a,'P02_NON_ENUMERABLE_PROPERTY');});
+test('LD-A05 noncanonical array index must not disappear',()=>{const a=valid();a.records=[{}];a.records['01']='SYN-SOURCE';rejected(a,'P02_ARRAY_EXTRA_PROPERTY');});
+test('LD-A06 deep input must fail with explicit resource code',()=>{const a=valid();let v=a;for(let i=0;i<10000;i++){v.next={};v=v.next;}rejected(a,'P02_DEPTH_LIMIT');});
+test('LD-A07 hidden array index must not pass as ordinary input',()=>{const a=valid();Object.defineProperty(a.records,'0',{value:{id:'SYN-R'}});rejected(a,'P02_NON_ENUMERABLE_PROPERTY');});
+test('LD-C01 ordinary dense arrays and source data survive',()=>{const a=valid();a.records=[{id:'SYN-R',source_ref:'SYN-S',counterevidence:['반대자료']}];assert.deepEqual(normalize(a),a);});
+test('LD-C02 exact 2MiB UTF-8 passes',()=>{const a={...valid(),padding:''};const n=P02_MAX_BYTES-Buffer.byteLength(JSON.stringify(a));a.padding='가'.repeat(Math.floor(n/3))+'x'.repeat(n%3);assert.equal(Buffer.byteLength(JSON.stringify(a)),P02_MAX_BYTES);assert.deepEqual(normalize(a),a);});
+test('LD-C03 2MiB plus one byte rejected',()=>{const a={...valid(),padding:''};const n=P02_MAX_BYTES-Buffer.byteLength(JSON.stringify(a));a.padding='가'.repeat(Math.floor(n/3))+'x'.repeat(n%3+1);assert.equal(Buffer.byteLength(JSON.stringify(a)),P02_MAX_BYTES+1);rejected(a,'P02_INPUT_SIZE_LIMIT');});
+test('LD-C04 legitimate moderate nesting survives',()=>{const a=valid();let v=a;for(let i=0;i<64;i++){v.next={};v=v.next;}assert.deepEqual(normalize(a),a);});
