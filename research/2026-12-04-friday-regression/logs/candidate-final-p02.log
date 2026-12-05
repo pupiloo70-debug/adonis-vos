@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: hidden data must not vanish
+ok 1 - hidden data must not vanish
+  ---
+  duration_ms: 1.242536
+  type: 'test'
+  ...
+# Subtest: array extra property must not vanish
+ok 2 - array extra property must not vanish
+  ---
+  duration_ms: 0.320826
+  type: 'test'
+  ...
+# Subtest: oversize array property must not bypass size check
+ok 3 - oversize array property must not bypass size check
+  ---
+  duration_ms: 0.429128
+  type: 'test'
+  ...
+# Subtest: deep input must yield controlled error
+ok 4 - deep input must yield controlled error
+  ---
+  duration_ms: 3.067117
+  type: 'test'
+  ...
+# Subtest: exact serialized byte boundary preserved
+ok 5 - exact serialized byte boundary preserved
+  ---
+  duration_ms: 60.04875
+  type: 'test'
+  ...
+# Subtest: multibyte text counted in UTF8
+ok 6 - multibyte text counted in UTF8
+  ---
+  duration_ms: 4.2607
+  type: 'test'
+  ...
+# Subtest: valid synthetic object round trips and is detached
+ok 7 - valid synthetic object round trips and is detached
+  ---
+  duration_ms: 2.084507
+  type: 'test'
+  ...
+# Subtest: reject non-synthetic
+ok 8 - reject non-synthetic
+  ---
+  duration_ms: 0.51868
+  type: 'test'
+  ...
+# Subtest: reject >2 MiB
+ok 9 - reject >2 MiB
+  ---
+  duration_ms: 24.417605
+  type: 'test'
+  ...
+# Subtest: reject inherited record property
+ok 10 - reject inherited record property
+  ---
+  duration_ms: 0.277933
+  type: 'test'
+  ...
+# Subtest: reject inherited typed dependency reference
+ok 11 - reject inherited typed dependency reference
+  ---
+  duration_ms: 0.200759
+  type: 'test'
+  ...
+# Subtest: reject accessors without reading them
+ok 12 - reject accessors without reading them
+  ---
+  duration_ms: 0.206877
+  type: 'test'
+  ...
+# Subtest: reject cyclic and shared references
+ok 13 - reject cyclic and shared references
+  ---
+  duration_ms: 0.232045
+  type: 'test'
+  ...
+# Subtest: reject sparse arrays and unsafe keys
+ok 14 - reject sparse arrays and unsafe keys
+  ---
+  duration_ms: 0.312955
+  type: 'test'
+  ...
+# Subtest: record raw text field must not cross public synthetic boundary
+ok 15 - record raw text field must not cross public synthetic boundary
+  ---
+  duration_ms: 1.48743
+  type: 'test'
+  ...
+# Subtest: nested raw transcript field must not cross public synthetic boundary
+ok 16 - nested raw transcript field must not cross public synthetic boundary
+  ---
+  duration_ms: 0.470079
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 144.624422

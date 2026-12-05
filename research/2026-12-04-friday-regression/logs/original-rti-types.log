@@ -1,0 +1,18 @@
+test_integer_not_boolean (test_invariants.Invariants.test_integer_not_boolean) ... FAIL
+
+======================================================================
+FAIL: test_integer_not_boolean (test_invariants.Invariants.test_integer_not_boolean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/friday-20261204/original/rti/test_invariants.py", line 5, in test_integer_not_boolean
+    self.assertEqual(gate('local_patch',authorized_scope=True,invariants=INVARIANTS|{'r3_final_authority':1,'private_case_data_publication':0},synthetic_only=True),'HOLD_FOR_HUMAN_REVIEW')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ALLOW_LOCAL_RESEARCH' != 'HOLD_FOR_HUMAN_REVIEW'
+- ALLOW_LOCAL_RESEARCH
++ HOLD_FOR_HUMAN_REVIEW
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

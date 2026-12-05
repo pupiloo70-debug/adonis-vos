@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: valid synthetic object round trips and is detached
+ok 1 - valid synthetic object round trips and is detached
+  ---
+  duration_ms: 3.543917
+  type: 'test'
+  ...
+# Subtest: reject non-synthetic
+ok 2 - reject non-synthetic
+  ---
+  duration_ms: 0.462177
+  type: 'test'
+  ...
+# Subtest: reject >2 MiB
+ok 3 - reject >2 MiB
+  ---
+  duration_ms: 12.540747
+  type: 'test'
+  ...
+# Subtest: reject inherited record property
+ok 4 - reject inherited record property
+  ---
+  duration_ms: 0.345894
+  type: 'test'
+  ...
+# Subtest: reject inherited typed dependency reference
+ok 5 - reject inherited typed dependency reference
+  ---
+  duration_ms: 0.235991
+  type: 'test'
+  ...
+# Subtest: reject accessors without reading them
+ok 6 - reject accessors without reading them
+  ---
+  duration_ms: 0.196992
+  type: 'test'
+  ...
+# Subtest: reject cyclic and shared references
+ok 7 - reject cyclic and shared references
+  ---
+  duration_ms: 0.235651
+  type: 'test'
+  ...
+# Subtest: reject sparse arrays and unsafe keys
+ok 8 - reject sparse arrays and unsafe keys
+  ---
+  duration_ms: 0.409588
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 80.19281

@@ -1,0 +1,12 @@
+test_future_new (test_cutoff.Cutoff.test_future_new) ... ok
+test_future_reopen (test_cutoff.Cutoff.test_future_reopen) ... ok
+test_future_resolution (test_cutoff.Cutoff.test_future_resolution) ... ok
+test_month (test_cutoff.Cutoff.test_month) ... ok
+test_prior_open (test_cutoff.Cutoff.test_prior_open) ... ok
+test_unsorted (test_cutoff.Cutoff.test_unsorted) ... ok
+test_week (test_cutoff.Cutoff.test_week) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK

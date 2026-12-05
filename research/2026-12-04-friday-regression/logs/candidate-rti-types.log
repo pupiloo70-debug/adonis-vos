@@ -1,0 +1,6 @@
+test_integer_not_boolean (test_invariants.Invariants.test_integer_not_boolean) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

@@ -1,0 +1,18 @@
+test_failure_loop (test_recursive_policy.TestPolicy.test_failure_loop) ... ok
+test_forbidden (test_recursive_policy.TestPolicy.test_forbidden) ... ok
+test_independent (test_recursive_policy.TestPolicy.test_independent) ... ok
+test_local (test_recursive_policy.TestPolicy.test_local) ... ok
+test_no_skip (test_recursive_policy.TestPolicy.test_no_skip) ... ok
+test_period (test_recursive_policy.TestPolicy.test_period) ... ok
+test_private (test_recursive_policy.TestPolicy.test_private) ... ok
+test_reopen (test_recursive_policy.TestPolicy.test_reopen) ... ok
+test_report (test_recursive_policy.TestPolicy.test_report) ... ok
+test_resolution (test_recursive_policy.TestPolicy.test_resolution) ... ok
+test_risk (test_recursive_policy.TestPolicy.test_risk) ... ok
+test_score (test_recursive_policy.TestPolicy.test_score) ... ok
+test_unverified (test_recursive_policy.TestPolicy.test_unverified) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+OK

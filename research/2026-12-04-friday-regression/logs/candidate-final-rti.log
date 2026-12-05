@@ -1,0 +1,26 @@
+test_failure_loop (test_recursive_policy.TestPolicy.test_failure_loop) ... ok
+test_forbidden (test_recursive_policy.TestPolicy.test_forbidden) ... ok
+test_independent (test_recursive_policy.TestPolicy.test_independent) ... ok
+test_local (test_recursive_policy.TestPolicy.test_local) ... ok
+test_no_skip (test_recursive_policy.TestPolicy.test_no_skip) ... ok
+test_period (test_recursive_policy.TestPolicy.test_period) ... ok
+test_private (test_recursive_policy.TestPolicy.test_private) ... ok
+test_reopen (test_recursive_policy.TestPolicy.test_reopen) ... ok
+test_report (test_recursive_policy.TestPolicy.test_report) ... ok
+test_resolution (test_recursive_policy.TestPolicy.test_resolution) ... ok
+test_risk (test_recursive_policy.TestPolicy.test_risk) ... ok
+test_score (test_recursive_policy.TestPolicy.test_score) ... ok
+test_unverified (test_recursive_policy.TestPolicy.test_unverified) ... ok
+test_future_new (test_cutoff.Cutoff.test_future_new) ... ok
+test_future_reopen (test_cutoff.Cutoff.test_future_reopen) ... ok
+test_future_resolution (test_cutoff.Cutoff.test_future_resolution) ... ok
+test_month (test_cutoff.Cutoff.test_month) ... ok
+test_prior_open (test_cutoff.Cutoff.test_prior_open) ... ok
+test_unsorted (test_cutoff.Cutoff.test_unsorted) ... ok
+test_week (test_cutoff.Cutoff.test_week) ... ok
+test_integer_not_boolean (test_invariants.Invariants.test_integer_not_boolean) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.001s
+
+OK

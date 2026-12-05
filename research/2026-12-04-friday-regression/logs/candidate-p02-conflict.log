@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: hidden data must not vanish
+ok 1 - hidden data must not vanish
+  ---
+  duration_ms: 1.040917
+  type: 'test'
+  ...
+# Subtest: array extra property must not vanish
+ok 2 - array extra property must not vanish
+  ---
+  duration_ms: 0.227949
+  type: 'test'
+  ...
+# Subtest: oversize array property must not bypass size check
+ok 3 - oversize array property must not bypass size check
+  ---
+  duration_ms: 0.310922
+  type: 'test'
+  ...
+# Subtest: deep input must yield controlled error
+ok 4 - deep input must yield controlled error
+  ---
+  duration_ms: 1.323176
+  type: 'test'
+  ...
+# Subtest: exact serialized byte boundary preserved
+ok 5 - exact serialized byte boundary preserved
+  ---
+  duration_ms: 32.414664
+  type: 'test'
+  ...
+# Subtest: multibyte text counted in UTF8
+ok 6 - multibyte text counted in UTF8
+  ---
+  duration_ms: 4.191239
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93.858499

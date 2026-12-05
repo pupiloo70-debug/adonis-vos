@@ -1,0 +1,101 @@
+test_future_new (test_cutoff.Cutoff.test_future_new) ... FAIL
+test_future_reopen (test_cutoff.Cutoff.test_future_reopen) ... FAIL
+test_future_resolution (test_cutoff.Cutoff.test_future_resolution) ... FAIL
+test_month (test_cutoff.Cutoff.test_month) ... FAIL
+test_prior_open (test_cutoff.Cutoff.test_prior_open) ... ok
+test_unsorted (test_cutoff.Cutoff.test_unsorted) ... FAIL
+test_week (test_cutoff.Cutoff.test_week) ... FAIL
+
+======================================================================
+FAIL: test_future_new (test_cutoff.Cutoff.test_future_new)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/friday-20261204/original/rti/test_cutoff.py", line 11, in test_future_new
+    self.assertEqual(report([e(1,'B','2027-01-01','NOTED')],'annual','2026')['open_at_cutoff'],[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['B'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'B'
+
+- ['B']
++ []
+
+======================================================================
+FAIL: test_future_reopen (test_cutoff.Cutoff.test_future_reopen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/friday-20261204/original/rti/test_cutoff.py", line 7, in test_future_reopen
+    self.assertEqual(report([e(1,'A','2026-12-31','RESOLVED_LOCAL'),e(2,'A','2027-01-01','REOPENED')],'annual','2026')['open_at_cutoff'],[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['A'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'A'
+
+- ['A']
++ []
+
+======================================================================
+FAIL: test_future_resolution (test_cutoff.Cutoff.test_future_resolution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/friday-20261204/original/rti/test_cutoff.py", line 9, in test_future_resolution
+    self.assertEqual(report([e(1,'A','2026-12-31','NOTED'),e(2,'A','2027-01-01','RESOLVED_LOCAL')],'annual','2026')['open_at_cutoff'],['A'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['A']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'A'
+
+- []
++ ['A']
+
+======================================================================
+FAIL: test_month (test_cutoff.Cutoff.test_month)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/friday-20261204/original/rti/test_cutoff.py", line 17, in test_month
+    self.assertEqual(report([e(1,'A','2026-11-30','NOTED'),e(2,'A','2026-12-01','RESOLVED_LOCAL')],'monthly','2026-11')['open_at_cutoff'],['A'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['A']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'A'
+
+- []
++ ['A']
+
+======================================================================
+FAIL: test_unsorted (test_cutoff.Cutoff.test_unsorted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/friday-20261204/original/rti/test_cutoff.py", line 13, in test_unsorted
+    with self.assertRaisesRegex(ValueError,'chronological'): report([e(2,'A','2026-12-31','RESOLVED_LOCAL'),e(1,'A','2026-12-30','NOTED')],'annual','2026')
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_week (test_cutoff.Cutoff.test_week)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/friday-20261204/original/rti/test_cutoff.py", line 19, in test_week
+    self.assertEqual(report([e(1,'A','2026-12-06','NOTED'),e(2,'A','2026-12-07','RESOLVED_LOCAL')],'weekly','2026-W49')['open_at_cutoff'],['A'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['A']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'A'
+
+- []
++ ['A']
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+FAILED (failures=6)
