@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: LD-A01 array named source field must not silently disappear
+ok 1 - LD-A01 array named source field must not silently disappear
+  ---
+  duration_ms: 2.003534
+  type: 'test'
+  ...
+# Subtest: LD-A02 oversized array extra property must not evade size boundary
+ok 2 - LD-A02 oversized array extra property must not evade size boundary
+  ---
+  duration_ms: 0.316204
+  type: 'test'
+  ...
+# Subtest: LD-A03 non-enumerable source field must not disappear
+ok 3 - LD-A03 non-enumerable source field must not disappear
+  ---
+  duration_ms: 0.176124
+  type: 'test'
+  ...
+# Subtest: LD-A04 nested non-enumerable counterevidence must not disappear
+ok 4 - LD-A04 nested non-enumerable counterevidence must not disappear
+  ---
+  duration_ms: 0.148532
+  type: 'test'
+  ...
+# Subtest: LD-A05 noncanonical array index must not disappear
+ok 5 - LD-A05 noncanonical array index must not disappear
+  ---
+  duration_ms: 0.131587
+  type: 'test'
+  ...
+# Subtest: LD-A06 deep input must fail with explicit resource code
+ok 6 - LD-A06 deep input must fail with explicit resource code
+  ---
+  duration_ms: 1.617055
+  type: 'test'
+  ...
+# Subtest: LD-A07 hidden array index must not pass as ordinary input
+ok 7 - LD-A07 hidden array index must not pass as ordinary input
+  ---
+  duration_ms: 0.303645
+  type: 'test'
+  ...
+# Subtest: LD-C01 ordinary dense arrays and source data survive
+ok 8 - LD-C01 ordinary dense arrays and source data survive
+  ---
+  duration_ms: 0.875843
+  type: 'test'
+  ...
+# Subtest: LD-C02 exact 2MiB UTF-8 passes
+ok 9 - LD-C02 exact 2MiB UTF-8 passes
+  ---
+  duration_ms: 11.718342
+  type: 'test'
+  ...
+# Subtest: LD-C03 2MiB plus one byte rejected
+ok 10 - LD-C03 2MiB plus one byte rejected
+  ---
+  duration_ms: 8.837312
+  type: 'test'
+  ...
+# Subtest: LD-C04 legitimate moderate nesting survives
+ok 11 - LD-C04 legitimate moderate nesting survives
+  ---
+  duration_ms: 0.465778
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 82.437756

@@ -1,0 +1,58 @@
+{
+  "run_id": "P02-LD-20261202-01",
+  "id": "04-candidate-normal",
+  "utc": "2026-12-01T23:05:43.124260+00:00",
+  "kst": "2026-12-02T08:05:43.124260+09:00",
+  "completed": {
+    "utc": "2026-12-01T23:05:43.225581+00:00",
+    "kst": "2026-12-02T08:05:43.225581+09:00"
+  },
+  "main_commit": "a97b1fadd0f2e908817b7fc8beecbf0cc222a849",
+  "baseline_commit": "42122a759b1bdf9d9c4d692988ea7320cd983a72",
+  "command": [
+    "node",
+    "--test",
+    "tests/p02-input-boundary.test.mjs"
+  ],
+  "command_sha256": "1e35b88a19ef578d39b650f7a20962b1c17fc9e7cc2918bc8bbca120fb24ed0c",
+  "cwd": "candidate",
+  "environment": {
+    "node": "v22.16.0",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "platform": "linux"
+  },
+  "input_sha256": {
+    "src/p02-input-boundary.mjs": "c4b27c5a550d99a6671192b85b7b28a65d6bf19504c838095576b752f218f18d",
+    "tests/ld-boundary.test.mjs": "f755ff48e5773c0f2ef540645e426027775578df892817d7222c47a6a95e4a15",
+    "tests/p02-input-boundary.test.mjs": "1eb5af098ab3ced98d4a98c52797b28e7ad4b86f1cbbe6d0c8f174e44b48a99f"
+  },
+  "fixture": "tests/p02-input-boundary.test.mjs",
+  "fixture_sha256": "1eb5af098ab3ced98d4a98c52797b28e7ad4b86f1cbbe6d0c8f174e44b48a99f",
+  "before_sha256": {
+    "src/p02-input-boundary.mjs": "c4b27c5a550d99a6671192b85b7b28a65d6bf19504c838095576b752f218f18d",
+    "tests/ld-boundary.test.mjs": "f755ff48e5773c0f2ef540645e426027775578df892817d7222c47a6a95e4a15",
+    "tests/p02-input-boundary.test.mjs": "1eb5af098ab3ced98d4a98c52797b28e7ad4b86f1cbbe6d0c8f174e44b48a99f"
+  },
+  "after_sha256": {
+    "src/p02-input-boundary.mjs": "c4b27c5a550d99a6671192b85b7b28a65d6bf19504c838095576b752f218f18d",
+    "tests/ld-boundary.test.mjs": "f755ff48e5773c0f2ef540645e426027775578df892817d7222c47a6a95e4a15",
+    "tests/p02-input-boundary.test.mjs": "1eb5af098ab3ced98d4a98c52797b28e7ad4b86f1cbbe6d0c8f174e44b48a99f"
+  },
+  "patch_sha256": "528916d748141a9ca4d09748a7453f3d4ce30c26516c9dec8a60f18e719be38d",
+  "stdout": "logs/04-candidate-normal.stdout.log",
+  "stdout_sha256": "2cbbec3215448482c1ae9cec07c5ba767e2f0e167abb9395fec52012412d56a0",
+  "stderr": "logs/04-candidate-normal.stderr.log",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "exit_code": 0,
+  "expected": "8 existing tests pass",
+  "actual": {
+    "tests": 8,
+    "pass": 8,
+    "fail": 0,
+    "skipped": 0
+  },
+  "prior_results_reused": false,
+  "rollback": false,
+  "traceability": "VERIFIED_LOCAL",
+  "retest_of": "01-baseline-normal"
+}
