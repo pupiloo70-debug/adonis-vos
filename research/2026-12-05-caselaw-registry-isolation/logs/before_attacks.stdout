@@ -1,0 +1,283 @@
+TAP version 13
+# Subtest: numeric full text cannot crash sibling
+not ok 1 - numeric full text cannot crash sibling
+  ---
+  duration_ms: 1.281978
+  type: 'test'
+  location: '/mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: 'r.text?.includes is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/caselaw-validator.mjs:19:86
+    Array.map (<anonymous>)
+    validate (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/caselaw-validator.mjs:8:31)
+    verify (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:9:55)
+    TestContext.<anonymous> (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:13:51)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: object full text cannot crash sibling
+not ok 2 - object full text cannot crash sibling
+  ---
+  duration_ms: 0.161037
+  type: 'test'
+  location: '/mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: 'r.text?.includes is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/caselaw-validator.mjs:19:86
+    Array.map (<anonymous>)
+    validate (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/caselaw-validator.mjs:8:31)
+    verify (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:9:55)
+    TestContext.<anonymous> (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:14:50)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: missing proposition on both sides cannot match
+not ok 3 - missing proposition on both sides cannot match
+  ---
+  duration_ms: 2.033565
+  type: 'test'
+  location: '/mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:15:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    -   'BLOCKED',
+        'SYNTHETIC_MATCH_ONLY',
+    +   'SYNTHETIC_MATCH_ONLY'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'BLOCKED'
+    1: 'SYNTHETIC_MATCH_ONLY'
+  actual:
+    0: 'SYNTHETIC_MATCH_ONLY'
+    1: 'SYNTHETIC_MATCH_ONLY'
+  operator: 'deepStrictEqual'
+  stack: |-
+    verify (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:10:9)
+    TestContext.<anonymous> (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:15:59)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: blank proposition on both sides cannot match
+not ok 4 - blank proposition on both sides cannot match
+  ---
+  duration_ms: 0.510632
+  type: 'test'
+  location: '/mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:16:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    -   'BLOCKED',
+        'SYNTHETIC_MATCH_ONLY',
+    +   'SYNTHETIC_MATCH_ONLY'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'BLOCKED'
+    1: 'SYNTHETIC_MATCH_ONLY'
+  actual:
+    0: 'SYNTHETIC_MATCH_ONLY'
+    1: 'SYNTHETIC_MATCH_ONLY'
+  operator: 'deepStrictEqual'
+  stack: |-
+    verify (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:10:9)
+    TestContext.<anonymous> (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:16:57)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: required dissent missing on both sides cannot match
+not ok 5 - required dissent missing on both sides cannot match
+  ---
+  duration_ms: 0.327973
+  type: 'test'
+  location: '/mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    -   'BLOCKED',
+        'SYNTHETIC_MATCH_ONLY',
+    +   'SYNTHETIC_MATCH_ONLY'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'BLOCKED'
+    1: 'SYNTHETIC_MATCH_ONLY'
+  actual:
+    0: 'SYNTHETIC_MATCH_ONLY'
+    1: 'SYNTHETIC_MATCH_ONLY'
+  operator: 'deepStrictEqual'
+  stack: |-
+    verify (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:10:9)
+    TestContext.<anonymous> (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:17:64)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: nonboolean dissent requirement cannot silently bypass
+not ok 6 - nonboolean dissent requirement cannot silently bypass
+  ---
+  duration_ms: 0.287483
+  type: 'test'
+  location: '/mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    -   'BLOCKED',
+        'SYNTHETIC_MATCH_ONLY',
+    +   'SYNTHETIC_MATCH_ONLY'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'BLOCKED'
+    1: 'SYNTHETIC_MATCH_ONLY'
+  actual:
+    0: 'SYNTHETIC_MATCH_ONLY'
+    1: 'SYNTHETIC_MATCH_ONLY'
+  operator: 'deepStrictEqual'
+  stack: |-
+    verify (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:10:9)
+    TestContext.<anonymous> (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:18:66)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: missing citation identifier cannot match malformed record
+not ok 7 - missing citation identifier cannot match malformed record
+  ---
+  duration_ms: 0.377956
+  type: 'test'
+  location: '/mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:19:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    -   'BLOCKED',
+        'SYNTHETIC_MATCH_ONLY',
+    +   'SYNTHETIC_MATCH_ONLY'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'BLOCKED'
+    1: 'SYNTHETIC_MATCH_ONLY'
+  actual:
+    0: 'SYNTHETIC_MATCH_ONLY'
+    1: 'SYNTHETIC_MATCH_ONLY'
+  operator: 'deepStrictEqual'
+  stack: |-
+    verify (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:10:9)
+    TestContext.<anonymous> (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:19:70)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: null unrelated registry row cannot destroy valid matches
+not ok 8 - null unrelated registry row cannot destroy valid matches
+  ---
+  duration_ms: 0.174306
+  type: 'test'
+  location: '/mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:20:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'id')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/caselaw-validator.mjs:11:42
+    Array.filter (<anonymous>)
+    file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/caselaw-validator.mjs:11:30
+    Array.map (<anonymous>)
+    validate (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/caselaw-validator.mjs:8:31)
+    verify (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:9:55)
+    TestContext.<anonymous> (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:20:69)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+  ...
+# Subtest: valid no-dissent synthetic registry remains usable
+ok 9 - valid no-dissent synthetic registry remains usable
+  ---
+  duration_ms: 0.500747
+  type: 'test'
+  ...
+# Subtest: VLS preserves controller inquiry and contrary evidence on malformed citation source
+not ok 10 - VLS preserves controller inquiry and contrary evidence on malformed citation source
+  ---
+  duration_ms: 0.856011
+  type: 'test'
+  location: '/mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:22:1'
+  failureType: 'testCodeFailure'
+  error: 'r.text?.includes is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/caselaw-validator.mjs:19:86
+    Array.map (<anonymous>)
+    validate (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/caselaw-validator.mjs:8:31)
+    review (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/litigation-support.mjs:18:19)
+    TestContext.<anonymous> (file:///mnt/data/Adonis_VOS_20261205_CaseLaw/original/registry-isolation.test.mjs:24:68)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 1
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 107.537054

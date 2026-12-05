@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: numeric full text cannot crash sibling
+ok 1 - numeric full text cannot crash sibling
+  ---
+  duration_ms: 1.418419
+  type: 'test'
+  ...
+# Subtest: object full text cannot crash sibling
+ok 2 - object full text cannot crash sibling
+  ---
+  duration_ms: 0.159675
+  type: 'test'
+  ...
+# Subtest: missing proposition on both sides cannot match
+ok 3 - missing proposition on both sides cannot match
+  ---
+  duration_ms: 0.364987
+  type: 'test'
+  ...
+# Subtest: blank proposition on both sides cannot match
+ok 4 - blank proposition on both sides cannot match
+  ---
+  duration_ms: 0.145514
+  type: 'test'
+  ...
+# Subtest: required dissent missing on both sides cannot match
+ok 5 - required dissent missing on both sides cannot match
+  ---
+  duration_ms: 0.514858
+  type: 'test'
+  ...
+# Subtest: nonboolean dissent requirement cannot silently bypass
+ok 6 - nonboolean dissent requirement cannot silently bypass
+  ---
+  duration_ms: 0.250379
+  type: 'test'
+  ...
+# Subtest: missing citation identifier cannot match malformed record
+ok 7 - missing citation identifier cannot match malformed record
+  ---
+  duration_ms: 0.13608
+  type: 'test'
+  ...
+# Subtest: null unrelated registry row cannot destroy valid matches
+ok 8 - null unrelated registry row cannot destroy valid matches
+  ---
+  duration_ms: 0.153045
+  type: 'test'
+  ...
+# Subtest: valid no-dissent synthetic registry remains usable
+ok 9 - valid no-dissent synthetic registry remains usable
+  ---
+  duration_ms: 0.295024
+  type: 'test'
+  ...
+# Subtest: VLS preserves controller inquiry and contrary evidence on malformed citation source
+ok 10 - VLS preserves controller inquiry and contrary evidence on malformed citation source
+  ---
+  duration_ms: 1.530274
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 69.739265
