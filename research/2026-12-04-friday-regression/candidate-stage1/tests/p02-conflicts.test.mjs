@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {normalizeP02SyntheticInput as normalize,P02_MAX_BYTES} from '../src/p02-input-boundary.mjs';
+const valid=()=>({schema:'ADONIS-0.3-CONTEXT/SYNTHETIC-1',synthetic:true,case_id:'SYNTHETIC',statements:[],records:[],remedies:[]});
+test('hidden data must not vanish',()=>{const a=valid();Object.defineProperty(a,'hidden',{value:'synthetic',enumerable:false});assert.throws(()=>normalize(a),/NON_ENUMERABLE/);});
+test('array extra property must not vanish',()=>{const a=valid();a.records.extra='x';assert.throws(()=>normalize(a),/ARRAY_EXTRA_PROPERTY/);});
+test('oversize array property must not bypass size check',()=>{const a=valid();a.records.extra='x'.repeat(P02_MAX_BYTES+1);assert.throws(()=>normalize(a),/ARRAY_EXTRA_PROPERTY|INPUT_SIZE_LIMIT/);});
+test('deep input must yield controlled error',()=>{const a=valid();let p=a;for(let i=0;i<10000;i++){p.child={};p=p.child;}assert.throws(()=>normalize(a),/DEPTH_LIMIT/);});
+test('exact serialized byte boundary preserved',()=>{const a={...valid(),padding:''};a.padding='x'.repeat(P02_MAX_BYTES-Buffer.byteLength(JSON.stringify(a)));assert.equal(Buffer.byteLength(JSON.stringify(a)),P02_MAX_BYTES);assert.deepEqual(normalize(a),a);a.padding+='x';assert.throws(()=>normalize(a),/INPUT_SIZE_LIMIT/);});
+test('multibyte text counted in UTF8',()=>{const a={...valid(),padding:'한'.repeat(Math.ceil(P02_MAX_BYTES/3))};assert.throws(()=>normalize(a),/INPUT_SIZE_LIMIT/);});
