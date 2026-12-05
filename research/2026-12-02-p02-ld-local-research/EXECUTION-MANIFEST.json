@@ -1,0 +1,171 @@
+{
+  "run_id": "P02-LD-20261202-01",
+  "utc": "2026-12-01T23:05:42.677443+00:00",
+  "kst": "2026-12-02T08:05:42.677443+09:00",
+  "main_commit": "a97b1fadd0f2e908817b7fc8beecbf0cc222a849",
+  "previous_main": "a5c17fb24b9682d68fc6b7a9a6742a0b6b7927ee",
+  "integration_baseline_commit": "42122a759b1bdf9d9c4d692988ea7320cd983a72",
+  "previous_manifest_sha256": "83e499f12d2980c0dbf5805a3c989d2ce2431ec9a8c35acbd2ccf5bfdb71ca99",
+  "previous_manifest_check": "local prior ZIP SHA256SUMS and separate attached manifest match; no independent full chain verification",
+  "related_paths": [
+    "src/p02-input-boundary.mjs",
+    "tests/p02-input-boundary.test.mjs",
+    "src/p02-research-bridge.mjs",
+    "research/2026-12-01-large-data-integrity/SGP-QSV_P02_Large_Data_Rule_2026-12-01.md"
+  ],
+  "source_git_blobs": {
+    "baseline/src/p02-input-boundary.mjs": "c738dae941fc8d187f825852c65247f9098c51d4",
+    "baseline/tests/p02-input-boundary.test.mjs": "e5c1632d93663f6773e0d91a0d31ff7f4dd7cd05"
+  },
+  "environment": {
+    "node": "v22.16.0",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "platform": "linux"
+  },
+  "before_sha256": {
+    "src/p02-input-boundary.mjs": "eb3747ce474b3f9720d6fbb45d133257c55167ad3267bbc91619b9ac5143e7b2",
+    "tests/ld-boundary.test.mjs": "f755ff48e5773c0f2ef540645e426027775578df892817d7222c47a6a95e4a15",
+    "tests/p02-input-boundary.test.mjs": "1eb5af098ab3ced98d4a98c52797b28e7ad4b86f1cbbe6d0c8f174e44b48a99f"
+  },
+  "synthetic_only": true,
+  "prior_results_reused_as_new": false,
+  "receipts": [
+    {
+      "path": "logs/01-baseline-normal.receipt.json",
+      "sha256": "3b54de3582507604676dad1c68d77f8a0f8aae9c604c3b56e14e8d40728a4dbb",
+      "exit_code": 0,
+      "actual": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "logs/02-baseline-ld.receipt.json",
+      "sha256": "1bbc0d26391aed2e7d75f64f5ddb533a9f9838d3b53d21549aa1cc242e16c2a1",
+      "exit_code": 1,
+      "actual": {
+        "tests": 11,
+        "pass": 4,
+        "fail": 7,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "logs/03-candidate-ld.receipt.json",
+      "sha256": "01877aee2da678657961e162cbdbb9c87d94ed73577490108fcfee44bb2bba12",
+      "exit_code": 0,
+      "actual": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "logs/04-candidate-normal.receipt.json",
+      "sha256": "a7f1544a0af9c632e7cc0cbebcb3fa263f347a39eef27bd96a061da89d7c0208",
+      "exit_code": 0,
+      "actual": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "traceability": "VERIFIED_LOCAL",
+  "rollback": {
+    "performed": false,
+    "reason": "isolated candidate only; no baseline mutation"
+  },
+  "governance": {
+    "axioms_changed": false,
+    "civic_trace": "0.4.5",
+    "0.4.6": "ON_HOLD",
+    "total_score": null,
+    "core_integration": false,
+    "publication": false,
+    "deployment": false,
+    "independent_review": "PENDING",
+    "axioms_retained": "AX-01..AX-10",
+    "no_automatic_guilt_immunity_benefit_from_obstruction": true
+  },
+  "patch_sha256": "528916d748141a9ca4d09748a7453f3d4ce30c26516c9dec8a60f18e719be38d",
+  "candidate_sha256": {
+    "src/p02-input-boundary.mjs": "c4b27c5a550d99a6671192b85b7b28a65d6bf19504c838095576b752f218f18d",
+    "tests/ld-boundary.test.mjs": "f755ff48e5773c0f2ef540645e426027775578df892817d7222c47a6a95e4a15",
+    "tests/p02-input-boundary.test.mjs": "1eb5af098ab3ced98d4a98c52797b28e7ad4b86f1cbbe6d0c8f174e44b48a99f"
+  },
+  "status": "LOCAL_CANDIDATE_AWAITING_INDEPENDENT_REVIEW",
+  "after_sha256": {
+    "src/p02-input-boundary.mjs": "c4b27c5a550d99a6671192b85b7b28a65d6bf19504c838095576b752f218f18d",
+    "tests/ld-boundary.test.mjs": "f755ff48e5773c0f2ef540645e426027775578df892817d7222c47a6a95e4a15",
+    "tests/p02-input-boundary.test.mjs": "1eb5af098ab3ced98d4a98c52797b28e7ad4b86f1cbbe6d0c8f174e44b48a99f"
+  },
+  "unexecuted": [
+    "full npm suite",
+    "P02 bridge",
+    "Correction3 Python 132 and Bridge 14",
+    "Correction4 guard 68",
+    "integration 33 and audit 35",
+    "0.2 CentralCore 24",
+    "RTI-001",
+    "real legal source validation",
+    "large-data chunk reassembly",
+    "G1-G9 exact mapping"
+  ],
+  "limitations": [
+    "trusted ordinary objects only; proxies and prototype tampering not assessed",
+    "no full resource bound before stringify; no node count limit or chunk review implementation",
+    "nonstandard objects rejected as whole; independent item quarantine not implemented by this boundary",
+    "no real evidence verification",
+    "historical 33/35/68 retained, not reexecuted"
+  ],
+  "completed": {
+    "utc": "2026-12-01T23:05:43.227220+00:00",
+    "kst": "2026-12-02T08:05:43.227220+09:00"
+  },
+  "source_review": {
+    "comparison": "a5c17fb24b9682d68fc6b7a9a6742a0b6b7927ee...a97b1fadd0f2e908817b7fc8beecbf0cc222a849",
+    "ahead_by": 4,
+    "changed_paths_scope": "9 newly added files in P02 LD and RTI research directories only",
+    "reviewed_git_blobs": {
+      "research/0.3-local-correction.3/README.md": "3ad5c5b5b883be4124766864f3a7f5cf4d369e4c",
+      "research/0.3-local-correction.3/vos_support.py": "dbfc2bbf36a58c4d5be12604d7b3653c928b7d06",
+      "research/0.3-local-correction.4/README.md": "db1c7ae9c7e0bbeee9861bb2dd2a7c27507bcf7e",
+      "research/0.3-local-correction.4/guard-candidate-v0.2/correction4_guard.py": "cd165d4267c1f3958e3103ce2876756fe387c91f",
+      "research/0.2-core-guard-integration.v1/README-KO.md": "eb24dd1579b2f8ad1181256df508a3ab0f64d62a",
+      "src/p02-research-bridge.mjs": "79d96aec9b9e08d05076a3898eb40d2a14d60968",
+      "research/2026-12-01-large-data-integrity/SGP-QSV_P02_Large_Data_Rule_2026-12-01.md": "9cef7669973db0eb010339ec665da4d864b599cf",
+      "research/2026-12-01-recursive-technical-improvement/recursive_policy.py": "60d26e14e73c367efd37f928b21a6e81080727ae",
+      "research/2026-11-30-victim-litigation-support/caselaw-validator.mjs": "79a630d08166c00b299b98aaf1f97d9be8fe7d73"
+    },
+    "status": "GitHub connector content inspected; only boundary and original test locally byte-matched and executed",
+    "full_checkout": "UNAVAILABLE_DNS"
+  },
+  "results": {
+    "attack_cases": 7,
+    "normal_controls": 4,
+    "original_regressions": 8,
+    "baseline_attacks_failed": 7,
+    "candidate_pass": 19,
+    "candidate_fail": 0,
+    "candidate_not_executed_full_suite": true
+  },
+  "spec_only": [
+    {
+      "id": "RTI-PARTIAL-REPRO",
+      "input": "self-issued receipt or partial reproduction declared complete",
+      "expected": "hold or retest, no RESOLVED_LOCAL without independent complete verification",
+      "status": "SPEC_ONLY_NOT_EXECUTED"
+    },
+    {
+      "id": "P02-LD-PARTIAL",
+      "input": "one invalid chunk, unrelated valid chunk, one dependent conclusion",
+      "expected": "preserve original, isolate only dependent conclusions; no global verification completion",
+      "status": "SPEC_ONLY_NOT_EXECUTED"
+    }
+  ]
+}
