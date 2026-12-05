@@ -1,0 +1,12 @@
+--- candidate-stage1/rti/recursive_policy.py	2026-12-04 06:51:14.120679542 +0000
++++ candidate/rti/recursive_policy.py	2026-12-04 06:54:23.302847909 +0000
+@@ -8,7 +8,8 @@
+ LIMITS = frozenset({'purpose_change','axiom_change','permission_expansion','core_integration','deployment','publication','external_transfer','original_deletion','new_cost','coercive_execution'})
+ 
+ def gate(action, *, authorized_scope, invariants, synthetic_only, unresolved_risk=False):
+-    if action in LIMITS or invariants != INVARIANTS or unresolved_risk:
++    if (action in LIMITS or type(invariants) is not dict or invariants != INVARIANTS
++            or any(type(invariants[k]) is not type(v) for k, v in INVARIANTS.items()) or unresolved_risk):
+         return 'HOLD_FOR_HUMAN_REVIEW'
+     if action not in ALLOWED or authorized_scope is not True or synthetic_only is not True:
+         return 'HOLD_UNVERIFIED_SCOPE'
