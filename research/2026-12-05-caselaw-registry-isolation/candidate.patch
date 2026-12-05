@@ -1,0 +1,33 @@
+--- a/caselaw-validator.mjs
++++ b/caselaw-validator.mjs
+@@ -3,12 +3,14 @@
+ // Local synthetic registry only. Never authenticates a live court source.
+ export function createSyntheticValidator(records) {
+   const registry = structuredClone(records);
++  const nonblank = x => typeof x === 'string' && x.trim().length > 0;
++  const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+   return function validate(citations) {
+     if (!Array.isArray(citations)) throw Error('INVALID_CITATIONS');
+     const results = citations.map(c => {
+       const reasons=[];
+-      if (!c || typeof c !== 'object') return {status:'BLOCKED',reasons:['INVALID_CITATION']};
+-      const matches=registry.filter(r=>r.id===c.id);
++      if (!object(c) || !nonblank(c.id)) return {status:'BLOCKED',reasons:['INVALID_CITATION']};
++      const matches=registry.filter(r=>object(r)&&r.id===c.id);
+       const r=matches.length===1?matches[0]:null;
+       if(!r) reasons.push('UNIQUE_SOURCE_NOT_FOUND');
+       else {
+@@ -16,9 +18,10 @@
+         if(r.access!=='FULL_TEXT'||typeof r.text!=='string'||sha256(r.text)!==r.sha256) reasons.push('SOURCE_UNVERIFIED');
+         if(r.currentness!=='CHECKED_SYNTHETIC') reasons.push('CURRENTNESS_UNVERIFIED');
+         if(r.role!=='COURT_HOLDING') reasons.push('NOT_COURT_HOLDING');
+-        if(typeof c.quote!=='string'||!c.quote.trim()||c.quote!==r.holding||!r.text?.includes(c.quote)) reasons.push('HOLDING_MISMATCH');
+-        if(c.proposition!==r.proposition) reasons.push('PROPOSITION_MISMATCH');
+-        if(r.dissentRequired && c.dissent!==r.dissent) reasons.push('DISSENT_OMITTED');
++        if(typeof c.quote!=='string'||!c.quote.trim()||c.quote!==r.holding||typeof r.text!=='string'||!r.text.includes(c.quote)) reasons.push('HOLDING_MISMATCH');
++        if(!nonblank(r.proposition)||!nonblank(c.proposition)||c.proposition!==r.proposition) reasons.push('PROPOSITION_MISMATCH');
++        if(typeof r.dissentRequired!=='boolean') reasons.push('DISSENT_REQUIREMENT_UNVERIFIED');
++        else if(r.dissentRequired && (!nonblank(r.dissent)||!nonblank(c.dissent)||c.dissent!==r.dissent)) reasons.push('DISSENT_OMITTED');
+       }
+       return {id:typeof c.id==='string'?c.id:null,status:reasons.length?'BLOCKED':'SYNTHETIC_MATCH_ONLY',reasons,source_sha256:r?.sha256??null};
+     });

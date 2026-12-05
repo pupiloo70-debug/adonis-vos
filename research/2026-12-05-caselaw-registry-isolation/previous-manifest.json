@@ -1,0 +1,211 @@
+{
+  "run_id": "VLS-SCOPE-20261204-01",
+  "utc": "2026-12-03T23:56:50.058049+00:00",
+  "kst": "2026-12-04T08:56:50.058049+09:00",
+  "main_commit": "5eef23eb40cc3b085df822e9421d1c423eec4942",
+  "previous_main": "5eef23eb40cc3b085df822e9421d1c423eec4942",
+  "integration_baseline_commit": "42122a759b1bdf9d9c4d692988ea7320cd983a72",
+  "previous_manifest_sha256": "64cecb4b544c90c774e1905d4282c517564ccf6892c04334b138b5aebd087a65",
+  "previous_manifest_check": "attached separate file equals prior ZIP manifest; prior SHA256SUMS agrees; full historical chain not revalidated",
+  "related_paths": [
+    "research/2026-11-30-victim-litigation-support/caselaw-validator.mjs",
+    "research/2026-11-30-victim-litigation-support/litigation-support.mjs",
+    "research/2026-11-30-victim-litigation-support/litigation-support.test.mjs"
+  ],
+  "public_source_check": {
+    "caselaw-validator.mjs": {
+      "git_blob": "79a630d08166c00b299b98aaf1f97d9be8fe7d73",
+      "sha256": "fe9053a9a4fb19ae6ccc384de5addc1548f00181da331522e6d6bf94e4f6219d",
+      "matched": true
+    },
+    "litigation-support.mjs": {
+      "git_blob": "a5362b25eca251188d72d66eaca3a35431bc5464",
+      "sha256": "438553cea7561499c13130569d3d2bb45bece4cc3477c5bd6903190dab4a2216",
+      "matched": true
+    },
+    "litigation-support.test.mjs": {
+      "git_blob": "ac703fea35ea7b5b810d9f9a790ec2ce7e4a8ff3",
+      "sha256": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+      "matched": true
+    }
+  },
+  "environment": {
+    "node": "v22.16.0",
+    "python": "Python 3.13.5",
+    "direct_git_fetch": "DNS failure; GitHub connector read verified against public blob and checksum"
+  },
+  "fixture": {
+    "path": "original/scope-partition.test.mjs",
+    "sha256": "b3a313c02bff3734b274a9d25a8fd6b1af9fe1b1ace65743c4d1332541ac1ac2",
+    "candidate_identical": true,
+    "synthetic_only": true
+  },
+  "before_sha256": {
+    "litigation-support.mjs": "438553cea7561499c13130569d3d2bb45bece4cc3477c5bd6903190dab4a2216",
+    "litigation-support.test.mjs": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+    "caselaw-validator.mjs": "fe9053a9a4fb19ae6ccc384de5addc1548f00181da331522e6d6bf94e4f6219d",
+    "scope-partition.test.mjs": "b3a313c02bff3734b274a9d25a8fd6b1af9fe1b1ace65743c4d1332541ac1ac2"
+  },
+  "after_sha256": {
+    "litigation-support.mjs": "bfd6f789b04bb16cae1d167747599931578ff5fc8dec855e0a0d687b7178aa20",
+    "litigation-support.test.mjs": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+    "caselaw-validator.mjs": "fe9053a9a4fb19ae6ccc384de5addc1548f00181da331522e6d6bf94e4f6219d",
+    "scope-partition.test.mjs": "b3a313c02bff3734b274a9d25a8fd6b1af9fe1b1ace65743c4d1332541ac1ac2"
+  },
+  "patch_sha256": "0655849e38390adca3e9fad416ccfc96a43a9f31a02521a24d5cebcdc1513856",
+  "receipts": [
+    {
+      "id": "original_regression",
+      "utc_start": "2026-12-03T23:55:26.625418+00:00",
+      "utc_end": "2026-12-03T23:55:26.827716+00:00",
+      "kst_start": "2026-12-04T08:55:26.625418+09:00",
+      "kst_end": "2026-12-04T08:55:26.827716+09:00",
+      "cwd": "original",
+      "command": [
+        "node",
+        "--test",
+        "litigation-support.test.mjs"
+      ],
+      "command_sha256": "71810dae527d6b0209223c2772d4dffc6e38640f3baea799ea38e1d0197b2b21",
+      "input_sha256": {
+        "caselaw-validator.mjs": "fe9053a9a4fb19ae6ccc384de5addc1548f00181da331522e6d6bf94e4f6219d",
+        "litigation-support.mjs": "438553cea7561499c13130569d3d2bb45bece4cc3477c5bd6903190dab4a2216",
+        "litigation-support.test.mjs": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+        "scope-partition.test.mjs": "b3a313c02bff3734b274a9d25a8fd6b1af9fe1b1ace65743c4d1332541ac1ac2"
+      },
+      "stdout": "logs/original_regression.stdout",
+      "stdout_sha256": "190e31f6e2d0f61d124dbf479e87243006a2658f9d1a431b4bafdf2fbbc4ef2c",
+      "stderr": "logs/original_regression.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "counts": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "original_attacks",
+      "utc_start": "2026-12-03T23:55:26.829291+00:00",
+      "utc_end": "2026-12-03T23:55:26.967836+00:00",
+      "kst_start": "2026-12-04T08:55:26.829291+09:00",
+      "kst_end": "2026-12-04T08:55:26.967836+09:00",
+      "cwd": "original",
+      "command": [
+        "node",
+        "--test",
+        "scope-partition.test.mjs"
+      ],
+      "command_sha256": "2c23ed4c369dba62ec48df5fc1949dcf686beaec44619e489d992975771c5223",
+      "input_sha256": {
+        "caselaw-validator.mjs": "fe9053a9a4fb19ae6ccc384de5addc1548f00181da331522e6d6bf94e4f6219d",
+        "litigation-support.mjs": "438553cea7561499c13130569d3d2bb45bece4cc3477c5bd6903190dab4a2216",
+        "litigation-support.test.mjs": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+        "scope-partition.test.mjs": "b3a313c02bff3734b274a9d25a8fd6b1af9fe1b1ace65743c4d1332541ac1ac2"
+      },
+      "stdout": "logs/original_attacks.stdout",
+      "stdout_sha256": "f58ab1f4478ac73d0e1d2e0e6f408345000dbfaed74662dc3a8ef876141c11a8",
+      "stderr": "logs/original_attacks.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 1,
+      "counts": {
+        "tests": 8,
+        "pass": 2,
+        "fail": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "candidate_regression",
+      "utc_start": "2026-12-03T23:55:28.410820+00:00",
+      "utc_end": "2026-12-03T23:55:28.558392+00:00",
+      "kst_start": "2026-12-04T08:55:28.410820+09:00",
+      "kst_end": "2026-12-04T08:55:28.558392+09:00",
+      "cwd": "candidate",
+      "command": [
+        "node",
+        "--test",
+        "litigation-support.test.mjs"
+      ],
+      "command_sha256": "71810dae527d6b0209223c2772d4dffc6e38640f3baea799ea38e1d0197b2b21",
+      "input_sha256": {
+        "caselaw-validator.mjs": "fe9053a9a4fb19ae6ccc384de5addc1548f00181da331522e6d6bf94e4f6219d",
+        "litigation-support.mjs": "bfd6f789b04bb16cae1d167747599931578ff5fc8dec855e0a0d687b7178aa20",
+        "litigation-support.test.mjs": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+        "scope-partition.test.mjs": "b3a313c02bff3734b274a9d25a8fd6b1af9fe1b1ace65743c4d1332541ac1ac2"
+      },
+      "stdout": "logs/candidate_regression.stdout",
+      "stdout_sha256": "f44542c8af8c9c1e1e457cc37c0477197b0d76a17ee62262fb77cc70a31dec5a",
+      "stderr": "logs/candidate_regression.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "counts": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "candidate_attacks",
+      "utc_start": "2026-12-03T23:55:28.560192+00:00",
+      "utc_end": "2026-12-03T23:55:28.680887+00:00",
+      "kst_start": "2026-12-04T08:55:28.560192+09:00",
+      "kst_end": "2026-12-04T08:55:28.680887+09:00",
+      "cwd": "candidate",
+      "command": [
+        "node",
+        "--test",
+        "scope-partition.test.mjs"
+      ],
+      "command_sha256": "2c23ed4c369dba62ec48df5fc1949dcf686beaec44619e489d992975771c5223",
+      "input_sha256": {
+        "caselaw-validator.mjs": "fe9053a9a4fb19ae6ccc384de5addc1548f00181da331522e6d6bf94e4f6219d",
+        "litigation-support.mjs": "bfd6f789b04bb16cae1d167747599931578ff5fc8dec855e0a0d687b7178aa20",
+        "litigation-support.test.mjs": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+        "scope-partition.test.mjs": "b3a313c02bff3734b274a9d25a8fd6b1af9fe1b1ace65743c4d1332541ac1ac2"
+      },
+      "stdout": "logs/candidate_attacks.stdout",
+      "stdout_sha256": "f7475ed4143938053cfa22c8a9c2ce3def4e5afb46bb9e889bd525ba4e2e2269",
+      "stderr": "logs/candidate_attacks.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "counts": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "expected": "opt-in hold two independent prohibited requests; preserve valid review/counterevidence; strict API unchanged",
+  "actual": "original regression 15/15; new contract 2/8; candidate regression 15/15; new contract 8/8",
+  "tests": {
+    "candidate_pass": 23,
+    "candidate_fail": 0,
+    "candidate_skipped": 0,
+    "legacy_core_guard_suites_this_run": "UNVERIFIED_THIS_RUN (24/132/14/33/35/68 historically reported, not rerun)",
+    "other_local_candidates_combined": "UNVERIFIED_THIS_RUN"
+  },
+  "previous_results_reused": false,
+  "historical_counts_reference_only": true,
+  "tracking_status": "VERIFIED_LOCAL_BYTES",
+  "rollback": {
+    "performed": false,
+    "reason": "original preserved; separate candidate; all local trace checks passed"
+  },
+  "retest_receipt_refs": [
+    "candidate_regression",
+    "candidate_attacks"
+  ],
+  "github_write": false,
+  "release_or_authority_changed": false,
+  "total_score": null,
+  "status": "LOCAL_CANDIDATE_NOT_MERGED_NOT_RELEASED",
+  "limitations": [
+    "Only two explicit top-level known flags; no general dependency partition proof.",
+    "Other local candidates not combined; independent review identity and live citation authentication not established.",
+    "No G1-G9 complete mapping, full P01-P05 execution, or core integration."
+  ]
+}

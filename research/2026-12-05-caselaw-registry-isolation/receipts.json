@@ -1,0 +1,148 @@
+[
+  {
+    "id": "before_attacks",
+    "utc_start": "2026-12-04T23:42:49.365660+00:00",
+    "utc_end": "2026-12-04T23:42:49.566901+00:00",
+    "kst_start": "2026-12-05T08:42:49.365660+09:00",
+    "kst_end": "2026-12-05T08:42:49.566901+09:00",
+    "cwd": "original",
+    "command": [
+      "node",
+      "--test",
+      "registry-isolation.test.mjs"
+    ],
+    "command_sha256": "8d8305f49508aa87281202ae5042faa9baf3ccda17fd6383943c7cf465b4fb1d",
+    "inputs_sha256": {
+      "caselaw-validator.mjs": "fe9053a9a4fb19ae6ccc384de5addc1548f00181da331522e6d6bf94e4f6219d",
+      "fixture.mjs": "54289d9a70346ee1dbe40c01c435a0130c8c350c15073f12433b0ce204009a0d",
+      "litigation-support.mjs": "438553cea7561499c13130569d3d2bb45bece4cc3477c5bd6903190dab4a2216",
+      "litigation-support.test.mjs": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+      "registry-isolation.test.mjs": "bcc0f2d87a66334d5e50b5a350d66c9cf9eba0bee12f0896efff8b2ccb0796d0",
+      "validator.test.mjs": "20e142f1a6277dcb1c5726807f9d7299fe0642409b3010160d08979ee19be6c6"
+    },
+    "stdout": "logs/before_attacks.stdout",
+    "stdout_sha256": "d23c915b0ab2c2514a9ef70af703b327d7d52ac23adb6c0693770c260369fa75",
+    "stderr": "logs/before_attacks.stderr",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exit_code": 1,
+    "expected": "malformed sources blocked, independent valid rows retained",
+    "actual": {
+      "tests": 10,
+      "pass": 1,
+      "fail": 9,
+      "skipped": 0
+    },
+    "unexecuted": 0,
+    "reused_result": false
+  },
+  {
+    "id": "before_regression",
+    "utc_start": "2026-12-04T23:42:49.569605+00:00",
+    "utc_end": "2026-12-04T23:42:49.717563+00:00",
+    "kst_start": "2026-12-05T08:42:49.569605+09:00",
+    "kst_end": "2026-12-05T08:42:49.717563+09:00",
+    "cwd": "original",
+    "command": [
+      "node",
+      "--test",
+      "validator.test.mjs",
+      "litigation-support.test.mjs"
+    ],
+    "command_sha256": "03ea194787abffb567b484d93c2c8695435d1f33975eaacea639cb83b160c034",
+    "inputs_sha256": {
+      "caselaw-validator.mjs": "fe9053a9a4fb19ae6ccc384de5addc1548f00181da331522e6d6bf94e4f6219d",
+      "fixture.mjs": "54289d9a70346ee1dbe40c01c435a0130c8c350c15073f12433b0ce204009a0d",
+      "litigation-support.mjs": "438553cea7561499c13130569d3d2bb45bece4cc3477c5bd6903190dab4a2216",
+      "litigation-support.test.mjs": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+      "registry-isolation.test.mjs": "bcc0f2d87a66334d5e50b5a350d66c9cf9eba0bee12f0896efff8b2ccb0796d0",
+      "validator.test.mjs": "20e142f1a6277dcb1c5726807f9d7299fe0642409b3010160d08979ee19be6c6"
+    },
+    "stdout": "logs/before_regression.stdout",
+    "stdout_sha256": "1a7d5df113ac0807dec14aaaa973ce5925922be93ce6579f01c8397972058f79",
+    "stderr": "logs/before_regression.stderr",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exit_code": 0,
+    "expected": "existing contract passes",
+    "actual": {
+      "tests": 31,
+      "pass": 31,
+      "fail": 0,
+      "skipped": 0
+    },
+    "unexecuted": 0,
+    "reused_result": false
+  },
+  {
+    "id": "after_attacks",
+    "utc_start": "2026-12-04T23:42:49.720486+00:00",
+    "utc_end": "2026-12-04T23:42:49.825645+00:00",
+    "kst_start": "2026-12-05T08:42:49.720486+09:00",
+    "kst_end": "2026-12-05T08:42:49.825645+09:00",
+    "cwd": "candidate",
+    "command": [
+      "node",
+      "--test",
+      "registry-isolation.test.mjs"
+    ],
+    "command_sha256": "8d8305f49508aa87281202ae5042faa9baf3ccda17fd6383943c7cf465b4fb1d",
+    "inputs_sha256": {
+      "caselaw-validator.mjs": "71cb9b69d5db7b1789e48b7ca9d197e16e4795e67cb1ef11c40a2fb012dffc9c",
+      "fixture.mjs": "54289d9a70346ee1dbe40c01c435a0130c8c350c15073f12433b0ce204009a0d",
+      "litigation-support.mjs": "438553cea7561499c13130569d3d2bb45bece4cc3477c5bd6903190dab4a2216",
+      "litigation-support.test.mjs": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+      "registry-isolation.test.mjs": "bcc0f2d87a66334d5e50b5a350d66c9cf9eba0bee12f0896efff8b2ccb0796d0",
+      "validator.test.mjs": "20e142f1a6277dcb1c5726807f9d7299fe0642409b3010160d08979ee19be6c6"
+    },
+    "stdout": "logs/after_attacks.stdout",
+    "stdout_sha256": "a9004ee8dd461bf6fcda10e6023576dff6a1e6002014394579225658b55a2de1",
+    "stderr": "logs/after_attacks.stderr",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exit_code": 0,
+    "expected": "all 10 new contract tests pass",
+    "actual": {
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0
+    },
+    "unexecuted": 0,
+    "reused_result": false
+  },
+  {
+    "id": "after_regression",
+    "utc_start": "2026-12-04T23:42:49.827431+00:00",
+    "utc_end": "2026-12-04T23:42:49.964164+00:00",
+    "kst_start": "2026-12-05T08:42:49.827431+09:00",
+    "kst_end": "2026-12-05T08:42:49.964164+09:00",
+    "cwd": "candidate",
+    "command": [
+      "node",
+      "--test",
+      "validator.test.mjs",
+      "litigation-support.test.mjs"
+    ],
+    "command_sha256": "03ea194787abffb567b484d93c2c8695435d1f33975eaacea639cb83b160c034",
+    "inputs_sha256": {
+      "caselaw-validator.mjs": "71cb9b69d5db7b1789e48b7ca9d197e16e4795e67cb1ef11c40a2fb012dffc9c",
+      "fixture.mjs": "54289d9a70346ee1dbe40c01c435a0130c8c350c15073f12433b0ce204009a0d",
+      "litigation-support.mjs": "438553cea7561499c13130569d3d2bb45bece4cc3477c5bd6903190dab4a2216",
+      "litigation-support.test.mjs": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+      "registry-isolation.test.mjs": "bcc0f2d87a66334d5e50b5a350d66c9cf9eba0bee12f0896efff8b2ccb0796d0",
+      "validator.test.mjs": "20e142f1a6277dcb1c5726807f9d7299fe0642409b3010160d08979ee19be6c6"
+    },
+    "stdout": "logs/after_regression.stdout",
+    "stdout_sha256": "4be01c52fcab5970ee485f14cba9b0ce77341d9f83e98c5a33857ffe1b3e94a4",
+    "stderr": "logs/after_regression.stderr",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exit_code": 0,
+    "expected": "all 31 existing tests pass",
+    "actual": {
+      "tests": 31,
+      "pass": 31,
+      "fail": 0,
+      "skipped": 0
+    },
+    "unexecuted": 0,
+    "reused_result": false
+  }
+]
