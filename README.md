@@ -41,3 +41,9 @@ Grok·DeepSeek·Gemini는 기명 참여 의향 접수 상태입니다. 데모는
 AX-01~AX-09, CIVIC-TRACE 0.4.5 승인, 0.4.6 보류, total_score=null을 유지합니다. 0.2는 실행 가능한 샌드박스 준비안이며 새 점수 산식이나 법적·의학적 판정을 도입하지 않습니다. 해시는 바이트 비교 보조이며 증거의 진실을 인증하지 않습니다.
 
 라이선스는 기존 UNLICENSED를 유지합니다. 중앙 코어의 설계·관리 역할과 실제 런타임 격리·외부 모델 접근 권한은 각각 기록합니다.
+
+## 공리 및 DOT 중앙 관리 (2026-12-08)
+
+기존 0.2 코어와 설계 원문의 역사적 표기를 보존합니다. 현재 공리 참조는 [SGP-DESIGN v1.6 AX-10 승인 기록](https://github.com/pupiloo70-debug/SGP-DESIGN/blob/69a50a983c9f8a0eac26c702ed5f09a535dd3892/SGP-DESIGN-v1.6-AX10-R3-20261124.json)이며 AX-01~10은 변경하지 않습니다. CIVIC-TRACE 0.4.5 승인 유지, 0.4.6 보류, `score=null`, `total_score=null`을 유지합니다.
+
+[A-R3 GATE 공개 연구 보관소](https://github.com/pupiloo70-debug/ADONIS-A-R3-GATE/commit/14ce486f831333ad78bbb480419c13220905d8b6)와 [홈페이지 공개 상태](https://sgp-qsv-archive.pupiloo70.chatgpt.site/status/research-sync-20261208.json)를 연결합니다. DOT는 [공통 상태](DOT-COMMON-STATE-20261208-REV-A.json)·[업무 인계](DOT-AGENT-HANDOFF-20261208-REV-A.json)·일정을 관리합니다. 공개 연구 상태와 비공개 사건자료는 분리하며, 위임에 신규 공리 채택·코어 통합 승인·배포·외부 집행 권한은 없습니다. 최종 승인권은 R3에 있습니다. 12월 18일은 0.3 후보 검토 목표이며 승인 또는 배포일이 아닙니다.
