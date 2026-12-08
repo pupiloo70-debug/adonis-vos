@@ -1,0 +1,134 @@
+{
+  "schema": "SGP-QSV-AGENT-HANDOFF/1.0",
+  "status": "COORDINATION_APPROVED_HANDOFF_NOT_DISPATCHED",
+  "state_index": "DOT-COMMON-STATE-20261208-REV-A.json",
+  "locks": {
+    "axioms": [
+      "AX-01",
+      "AX-02",
+      "AX-03",
+      "AX-04",
+      "AX-05",
+      "AX-06",
+      "AX-07",
+      "AX-08",
+      "AX-09",
+      "AX-10"
+    ],
+    "ct045": "APPROVED_RETAINED",
+    "ct046": "ON_HOLD",
+    "score": null,
+    "total_score": null,
+    "axioms_immutable": true,
+    "centralcore_0_2": "RETAINED",
+    "r3_final_approval_authority": "RETAINED",
+    "actual_case_materials": "PRIVATE"
+  },
+  "roles": [
+    {
+      "id": "DOT-01",
+      "role": "DOT",
+      "task": "Reconcile public status and pinned records; log differences and review dates",
+      "deliverable": "source URL, commit, scope, discrepancy",
+      "status": "R3_AUTHORIZED_COORDINATION",
+      "depends_on": []
+    },
+    {
+      "id": "VOS-01",
+      "role": "ADONIS",
+      "task": "Specialist-owned: assemble and document a scoped 0.3 integration candidate; no write or execution commissioned by this package",
+      "deliverable": "patch candidate, test commands, logs, hashes",
+      "status": "NOT_DISPATCHED",
+      "depends_on": [
+        "DOT-01"
+      ]
+    },
+    {
+      "id": "R2-01",
+      "role": "R2 independent reviewer",
+      "task": "Reproduce using pinned public synthetic inputs; preserve dissent",
+      "deliverable": "independent receipt, counterexamples, access limits",
+      "status": "NOT_DISPATCHED",
+      "depends_on": [
+        "VOS-01"
+      ]
+    },
+    {
+      "id": "R3-01",
+      "role": "R3",
+      "task": "Review evidence on target date; approval, deployment and enforcement remain separately gated",
+      "deliverable": "explicit scoped approval or deferral",
+      "status": "REVIEW_TARGET_2026_12_18",
+      "depends_on": [
+        "R2-01"
+      ]
+    }
+  ],
+  "receipt_required": [
+    "task_id",
+    "agent_identity",
+    "source_urls",
+    "commit_sha",
+    "access_scope",
+    "input_sha256",
+    "output_sha256",
+    "commands",
+    "results",
+    "failures",
+    "dissent",
+    "unverified",
+    "next_action"
+  ],
+  "receipt_template": {
+    "task_id": null,
+    "agent_identity": null,
+    "source_urls": [],
+    "commit_sha": null,
+    "access_scope": null,
+    "input_sha256": null,
+    "output_sha256": null,
+    "commands": [],
+    "results": null,
+    "failures": null,
+    "dissent": null,
+    "unverified": null,
+    "next_action": null
+  },
+  "rules": [
+    "No assumed API access or agent acceptance",
+    "No state promotion without evidence",
+    "No overwrite; append correction with prior record ID",
+    "R3 approval and deployment separate",
+    "Use public synthetic data only",
+    "No repeated request to founder for accessible sources",
+    "Keep actual medical and litigation evidence in the separate private track",
+    "Leave evidence unstated when inaccessible; no claimed live monitoring between scheduled checks",
+    "Never include private case or chat links in public JSON"
+  ],
+  "document_id": "DOT-HANDOFF-20261208-REV-A",
+  "delegation": {
+    "date_kst": "2026-12-08",
+    "approval": "R3_EXPLICIT_USER_DELEGATION",
+    "permitted": [
+      "STATE_MANAGEMENT",
+      "WORK_HANDOFF_COORDINATION",
+      "SCHEDULE_MANAGEMENT"
+    ],
+    "excluded": [
+      "NEW_AXIOM_ADOPTION",
+      "CORE_INTEGRATION_APPROVAL",
+      "DEPLOYMENT",
+      "EXTERNAL_ENFORCEMENT"
+    ],
+    "r3_final_approval_retained": true,
+    "manual_registry_write_performed": false,
+    "external_dispatch_performed": false
+  },
+  "data_separation": {
+    "public_research_management": "PUBLIC_SOURCES_AND_SYNTHETIC_TEST_RECORDS_ONLY",
+    "private_case_management": "SEPARATE_ACCESS_CONTROLLED_TRACK",
+    "actual_medical_litigation_private_conversations_in_package": false,
+    "cross_post_private_records": false
+  },
+  "review_target_kst": "2026-12-18"
+}

@@ -1,0 +1,384 @@
+{
+  "schema": "SGP-QSV-COMMON-STATE/1.0",
+  "document_id": "DOT-STATE-20261208-REV-A",
+  "date_kst": "2026-12-08",
+  "status": "R3_DELEGATION_APPROVED_MANUAL_REGISTRATION_PENDING",
+  "locks": {
+    "axioms": [
+      "AX-01",
+      "AX-02",
+      "AX-03",
+      "AX-04",
+      "AX-05",
+      "AX-06",
+      "AX-07",
+      "AX-08",
+      "AX-09",
+      "AX-10"
+    ],
+    "ct045": "APPROVED_RETAINED",
+    "ct046": "ON_HOLD",
+    "score": null,
+    "total_score": null,
+    "axioms_immutable": true,
+    "centralcore_0_2": "RETAINED",
+    "r3_final_approval_authority": "RETAINED",
+    "actual_case_materials": "PRIVATE"
+  },
+  "sources": {
+    "AX": {
+      "url": "https://github.com/pupiloo70-debug/SGP-DESIGN/blob/69a50a983c9f8a0eac26c702ed5f09a535dd3892/SGP-DESIGN-v1.6-AX10-R3-20261124.json",
+      "access": "PUBLIC_GITHUB_CONTENT_BYTES_READ",
+      "commit_sha": "69a50a983c9f8a0eac26c702ed5f09a535dd3892",
+      "source_sha256": "373ed420418c9bfccba270c3a61edb466671da49a0703ed8885a10d7a020b207"
+    },
+    "README": {
+      "url": "https://github.com/pupiloo70-debug/adonis-vos/blob/f8ce1deeb260667e864c772f33040be41046fbe0/README.md",
+      "access": "PUBLIC_GITHUB_CONTENT_BYTES_READ",
+      "commit_sha": "f8ce1deeb260667e864c772f33040be41046fbe0",
+      "source_sha256": "c8fcd94caa91e4165c9c7d3eb579b2608562717dadd1b6d5f8023c2adb806d68"
+    },
+    "DESIGN": {
+      "url": "https://github.com/pupiloo70-debug/adonis-vos/blob/f8ce1deeb260667e864c772f33040be41046fbe0/design-0.2.json",
+      "access": "PUBLIC_GITHUB_CONTENT_BYTES_READ",
+      "commit_sha": "f8ce1deeb260667e864c772f33040be41046fbe0",
+      "source_sha256": "03b431d4c6fe697b43f0eb6eca933f53f30b4a6ef0b622c971716756449c9587"
+    },
+    "GATE_LATEST": {
+      "url": "https://github.com/pupiloo70-debug/ADONIS-A-R3-GATE/blob/14ce486f831333ad78bbb480419c13220905d8b6/INDEX/latest.json",
+      "access": "PUBLIC_GITHUB_CONTENT_BYTES_READ",
+      "commit_sha": "14ce486f831333ad78bbb480419c13220905d8b6",
+      "source_sha256": "581d8646fc503df50cdb97bb9b392336d761cc92c2558c68c76cd1d0e3ee2c15"
+    },
+    "GATE_STATE": {
+      "url": "https://github.com/pupiloo70-debug/ADONIS-A-R3-GATE/blob/14ce486f831333ad78bbb480419c13220905d8b6/RULES/CURRENT-STATE.json",
+      "access": "PUBLIC_GITHUB_CONTENT_BYTES_READ",
+      "commit_sha": "14ce486f831333ad78bbb480419c13220905d8b6",
+      "source_sha256": "7a1b5386f1c6a3b4f814ca4abac7bf7939d632b86f0d0eed5430410447d3f442"
+    },
+    "GATE_RESEARCH_INDEX": {
+      "url": "https://github.com/pupiloo70-debug/ADONIS-A-R3-GATE/blob/14ce486f831333ad78bbb480419c13220905d8b6/INDEX/research-index.json",
+      "access": "PUBLIC_GITHUB_CONTENT_BYTES_READ",
+      "commit_sha": "14ce486f831333ad78bbb480419c13220905d8b6",
+      "source_sha256": "a9816a939afb652b6c4c1cc2672dd49866de7644039f9db6101d1161aac1fd7c"
+    },
+    "GATE_OPEN_ISSUES": {
+      "url": "https://github.com/pupiloo70-debug/ADONIS-A-R3-GATE/blob/14ce486f831333ad78bbb480419c13220905d8b6/INDEX/unresolved-issues.json",
+      "access": "PUBLIC_GITHUB_CONTENT_BYTES_READ",
+      "commit_sha": "14ce486f831333ad78bbb480419c13220905d8b6",
+      "source_sha256": "569890b4ddeac1f0f9cacd2b02251d180ee1316e32134822ae6dbc65e4b090ae"
+    },
+    "R3_DECISIONS": {
+      "url": "https://github.com/pupiloo70-debug/ADONIS-A-R3-GATE/blob/14ce486f831333ad78bbb480419c13220905d8b6/R3-DECISIONS/R3-DECISION-20261204-01.json",
+      "access": "PUBLIC_GITHUB_CONTENT_BYTES_READ",
+      "commit_sha": "14ce486f831333ad78bbb480419c13220905d8b6",
+      "source_sha256": "f7c9df5dd33ceec1dcbebc75a079784a111bed00cf63a38290d985ed07628316"
+    },
+    "RTI_REFERENCE": {
+      "url": "https://github.com/pupiloo70-debug/adonis-vos/blob/03b41a58ae75c44703ff9d7ef62b13bb11058b7f/research/2026-12-01-recursive-technical-improvement/README.md",
+      "access": "PUBLIC_GITHUB_CONTENT_BYTES_READ",
+      "commit_sha": "03b41a58ae75c44703ff9d7ef62b13bb11058b7f",
+      "source_sha256": "0686f51ce417f15ba55c86108594b0122074641218c6e47211d03b26c726e90c"
+    },
+    "SGP": {
+      "url": "https://github.com/pupiloo70-debug/SGP-DESIGN/commit/69a50a983c9f8a0eac26c702ed5f09a535dd3892",
+      "commit_sha": "69a50a983c9f8a0eac26c702ed5f09a535dd3892",
+      "access": "PUBLIC_MAIN_HEAD_CONFIRMED"
+    },
+    "VOS_HEAD": {
+      "url": "https://github.com/pupiloo70-debug/adonis-vos/commit/f8ce1deeb260667e864c772f33040be41046fbe0",
+      "commit_sha": "f8ce1deeb260667e864c772f33040be41046fbe0",
+      "access": "PUBLIC_MAIN_HEAD_CONFIRMED"
+    },
+    "GATE_HEAD": {
+      "url": "https://github.com/pupiloo70-debug/ADONIS-A-R3-GATE/commit/14ce486f831333ad78bbb480419c13220905d8b6",
+      "commit_sha": "14ce486f831333ad78bbb480419c13220905d8b6",
+      "access": "PUBLIC_MAIN_HEAD_CONFIRMED"
+    },
+    "SITE_STATUS": {
+      "url": "https://sgp-qsv-archive.pupiloo70.chatgpt.site/status/research-sync-20261208.json",
+      "record_id": "SGP-QSV-RESEARCH-PUBLICATION-SYNC-20261208-01",
+      "access": "LIVE_BROWSER_CONTENT_READ",
+      "source_sha256": null
+    },
+    "SITE_GATE": {
+      "url": "https://sgp-qsv-archive.pupiloo70.chatgpt.site/ai-rule-board/#a-r3-gate",
+      "access": "LIVE_BROWSER_SECTION_AND_LINKS_READ"
+    }
+  },
+  "records": {
+    "AX-01~09": {
+      "approval": "LOCKED",
+      "implementation": "NOT_REASSESSED",
+      "testing": "NOT_REASSESSED",
+      "independent_verification": "NOT_REASSESSED",
+      "deployment": "NOT_REASSESSED",
+      "sources": [
+        "SGP",
+        "AX"
+      ]
+    },
+    "AX-10": {
+      "approval": "R3_EXPLICIT_DECLARATION_RECORDED_20261124",
+      "implementation": "NOT_ATTESTED_AS_RUNTIME_INTEGRATED",
+      "testing": "SPECIFICATION_TEST_REPORTED_NOT_RERUN",
+      "independent_verification": "NOT_VERIFIED",
+      "deployment": "NOT_ATTESTED_AS_DEPLOYED",
+      "sources": [
+        "AX",
+        "SGP"
+      ]
+    },
+    "CT045": {
+      "approval": "APPROVED_RETAINED",
+      "implementation": "NOT_REASSESSED",
+      "testing": "NOT_REASSESSED",
+      "independent_verification": "NOT_REASSESSED",
+      "deployment": "NOT_VERIFIED",
+      "sources": [
+        "R3_DECISIONS",
+        "SITE_STATUS"
+      ]
+    },
+    "CT046": {
+      "approval": "ON_HOLD",
+      "implementation": "NOT_REASSESSED",
+      "testing": "NOT_REASSESSED",
+      "independent_verification": "NOT_REASSESSED",
+      "deployment": "NOT_AUTHORIZED",
+      "sources": [
+        "R3_DECISIONS",
+        "SITE_STATUS"
+      ]
+    },
+    "VOS-0.2": {
+      "approval": "R3_EXISTING_CORE_RETENTION_CONFIRMED",
+      "implementation": "LOCAL_CORE_AND_BUILTIN_DISPATCH_REPORTED",
+      "testing": "NOT_RERUN",
+      "independent_verification": "NOT_VERIFIED",
+      "deployment": "SANDBOX_ONLY_REPORTED",
+      "sources": [
+        "README",
+        "DESIGN",
+        "R3_DECISIONS",
+        "SITE_STATUS"
+      ],
+      "historical_design_proposal_status": "TECHNICAL_PREPARATION_FOR_REVIEW"
+    },
+    "VOS-0.3": {
+      "approval": "INTEGRATION_APPROVAL_ON_HOLD",
+      "implementation": "INTEGRATION_CANDIDATE_ASSEMBLY_TRACKED_NOT_ASSEMBLED_HERE",
+      "testing": "SCOPED_SYNTHETIC_RUNS_REPORTED_END_TO_END_NOT_VERIFIED",
+      "independent_verification": "INDEPENDENT_DEFAULT_PATH_REPRODUCTION_NOT_CONFIRMED",
+      "deployment": "NOT_AUTHORIZED",
+      "sources": [
+        "VOS_HEAD",
+        "GATE_LATEST",
+        "GATE_OPEN_ISSUES",
+        "SITE_STATUS"
+      ]
+    },
+    "RTI-001": {
+      "approval": "ADOPTED_INTERNAL_RESEARCH_NORM_ONLY",
+      "implementation": "REFERENCE_MODEL_AVAILABLE_DEFAULT_INTEGRATION_NOT_VERIFIED",
+      "testing": "REFERENCE_MODEL_13_OF_13_REPORTED_NOT_RERUN_HERE",
+      "independent_verification": "SITE_REPORTS_REFERENCE_RERUN_NOT_CORE_REPRODUCTION",
+      "deployment": "NOT_AUTHORIZED",
+      "sources": [
+        "R3_DECISIONS",
+        "RTI_REFERENCE",
+        "SITE_STATUS"
+      ]
+    },
+    "A-R3-GATE": {
+      "approval": "PUBLIC_RESEARCH_ARCHIVE_SCOPE",
+      "implementation": "PUBLIC_ARCHIVE_REGISTERED_NOT_RUNTIME_INTEGRATION",
+      "testing": "P05_12_NEW_74_REGRESSION_SCOPED_REPORTED",
+      "independent_verification": "INDEX_BYTES_VERIFIED_RUNTIME_INDEPENDENT_REPRODUCTION_NOT_CONFIRMED",
+      "deployment": "NO_RUNTIME_DEPLOYMENT_AUTHORIZED",
+      "sources": [
+        "GATE_HEAD",
+        "GATE_LATEST",
+        "GATE_STATE",
+        "GATE_RESEARCH_INDEX",
+        "GATE_OPEN_ISSUES",
+        "SITE_GATE",
+        "SITE_STATUS"
+      ]
+    }
+  },
+  "observations": [
+    {
+      "id": "D01",
+      "source": "README",
+      "observed": "AX-01~AX-09 historical baseline",
+      "resolution": "Preserve original and append the AX-10 reference only."
+    },
+    {
+      "id": "D02",
+      "source": "AX",
+      "observed": "Pinned approval record publicly accessible; historical publication metadata preserved",
+      "resolution": "Do not infer runtime adoption, signature verification, or release."
+    },
+    {
+      "id": "D03",
+      "source": "DESIGN",
+      "observed": "Historical proposal_status; constitutional_change=false",
+      "resolution": "Do not infer an AX-10 repeal or new release approval."
+    },
+    {
+      "id": "D04",
+      "source": "GATE_STATE",
+      "observed": "INITIAL_ARCHIVE_PREPARATION and remote_repository_verified=false",
+      "resolution": "Keep original intact; current public registration corroborated by SITE_STATUS and GATE_HEAD."
+    }
+  ],
+  "policy": {
+    "append_only": true,
+    "automatic_approval": false,
+    "automatic_guilt_or_immunity": false,
+    "missing_records_auto_closure": false,
+    "private_data_publication": false,
+    "public_files_allowlist": [
+      "DOT-COMMON-STATE-20261208-REV-A.json",
+      "DOT-AGENT-HANDOFF-20261208-REV-A.json",
+      "README append block only"
+    ]
+  },
+  "limitations": [
+    "No new runtime tests, independent core reproduction, or deployment conducted.",
+    "Website visible fields and links checked; website raw bytes and full archive not re-audited.",
+    "No repository write, site publication or handoff dispatch performed."
+  ],
+  "lineage": {
+    "supersedes_candidate": "DOT-STATE-20261208-01",
+    "original_zip": "SGP-QSV-DOT-20261208.zip",
+    "original_zip_sha256": "839557df28ff7a5ab5b33ae2417b3ac081e7cca34f7b60dcf88a9665d943d602",
+    "original_preserved": true
+  },
+  "delegation": {
+    "date_kst": "2026-12-08",
+    "approval": "R3_EXPLICIT_USER_DELEGATION",
+    "permitted": [
+      "STATE_MANAGEMENT",
+      "WORK_HANDOFF_COORDINATION",
+      "SCHEDULE_MANAGEMENT"
+    ],
+    "excluded": [
+      "NEW_AXIOM_ADOPTION",
+      "CORE_INTEGRATION_APPROVAL",
+      "DEPLOYMENT",
+      "EXTERNAL_ENFORCEMENT"
+    ],
+    "r3_final_approval_retained": true,
+    "manual_registry_write_performed": false,
+    "external_dispatch_performed": false
+  },
+  "data_separation": {
+    "public_research_management": "PUBLIC_SOURCES_AND_SYNTHETIC_TEST_RECORDS_ONLY",
+    "private_case_management": "SEPARATE_ACCESS_CONTROLLED_TRACK",
+    "actual_medical_litigation_private_conversations_in_package": false,
+    "cross_post_private_records": false
+  },
+  "norm_decisions": {
+    "R3-DEC-01": {
+      "status": "APPROVED",
+      "title": "권한과 책임의 비대칭 금지 규칙 채택",
+      "scope": "AX-10 하위 적용 규칙",
+      "sources": [
+        "R3_DECISIONS",
+        "SITE_STATUS"
+      ]
+    },
+    "R3-DEC-02": {
+      "status": "UNDER_REVIEW",
+      "title": "인간 양심·신념·의지 비정량화 원칙 명문화",
+      "scope": "기존 null 점수 유지; 신규 공리 채택 아님",
+      "sources": [
+        "R3_DECISIONS",
+        "SITE_STATUS"
+      ]
+    },
+    "R3-DEC-03": {
+      "status": "APPROVED",
+      "title": "SGP-QSV 존속 및 정당한 영향력 보호",
+      "scope": "내부 운영 규범; 외부 권한 부여 아님",
+      "sources": [
+        "R3_DECISIONS",
+        "SITE_STATUS"
+      ]
+    },
+    "R3-DEC-04": {
+      "status": "APPROVED",
+      "title": "RTI-001 정식 내부 연구 운영 규칙 채택",
+      "scope": "기존 위임 내 로컬 기술 연구, 오류 기록, 합성시험, 재시험 및 내부 보고; 운영 배포 별도 승인",
+      "sources": [
+        "R3_DECISIONS",
+        "SITE_STATUS"
+      ]
+    }
+  },
+  "gate": {
+    "publication": "PUBLIC_REGISTERED",
+    "repository": "https://github.com/pupiloo70-debug/ADONIS-A-R3-GATE",
+    "registration_commit": "14ce486f831333ad78bbb480419c13220905d8b6",
+    "homepage": "https://sgp-qsv-archive.pupiloo70.chatgpt.site/ai-rule-board/#a-r3-gate",
+    "index_links": {
+      "INDEX/latest.json": "https://github.com/pupiloo70-debug/ADONIS-A-R3-GATE/blob/14ce486f831333ad78bbb480419c13220905d8b6/INDEX/latest.json",
+      "RULES/CURRENT-STATE.json": "https://github.com/pupiloo70-debug/ADONIS-A-R3-GATE/blob/14ce486f831333ad78bbb480419c13220905d8b6/RULES/CURRENT-STATE.json",
+      "INDEX/research-index.json": "https://github.com/pupiloo70-debug/ADONIS-A-R3-GATE/blob/14ce486f831333ad78bbb480419c13220905d8b6/INDEX/research-index.json",
+      "INDEX/unresolved-issues.json": "https://github.com/pupiloo70-debug/ADONIS-A-R3-GATE/blob/14ce486f831333ad78bbb480419c13220905d8b6/INDEX/unresolved-issues.json"
+    },
+    "latest_source_id": "VLS-P05-AUTHENTICATION-20261208-01",
+    "historical_index_status": "LOCAL_SYNTHETIC_CANDIDATE_PREPARED_FOR_PUBLICATION",
+    "historical_rule_scope": "INITIAL_ARCHIVE_PREPARATION",
+    "historical_remote_repository_verified": false,
+    "preserve_historical_fields": true
+  },
+  "core_integration_review": {
+    "target_date_kst": "2026-12-18",
+    "target_kind": "REVIEW_NOT_APPROVAL_OR_RELEASE",
+    "integration_status": "ON_HOLD",
+    "verified_candidate_commit": null,
+    "assembly_reference_inputs": [
+      "기존 0.2 기본 경로 기준선",
+      "AX-10 및 DEC-01 권한 경계",
+      "RTI-001 내부 규범",
+      "P02 입력·분할·재결합",
+      "A-R3 P05 후보의 독립 검증 보류 조건"
+    ],
+    "evidence_required": [
+      "후보 고정 커밋과 변경 목록",
+      "합성 입력에서 실제 기본 CentralCore 경로를 거쳐 최종 보고까지 이어지는 실행 기록",
+      "기존 0.2 회귀 및 권한·공리 충돌검사",
+      "실패 시 보류와 원복 증빙",
+      "별도 검토자의 독립 재현과 반증 기록"
+    ],
+    "if_evidence_is_missing": "KEEP_ON_HOLD",
+    "final_decider": "R3"
+  },
+  "publication_sync": {
+    "observation_kst": "2026-12-08T22:58:32+09:00",
+    "scope": "VISIBLE_FIELDS_AND_PINNED_GITHUB_SOURCES_NOT_FULL_SITE_BYTE_AUDIT",
+    "observed_heads": {
+      "SGP-DESIGN": "69a50a983c9f8a0eac26c702ed5f09a535dd3892",
+      "adonis-vos": "f8ce1deeb260667e864c772f33040be41046fbe0",
+      "ADONIS-A-R3-GATE": "14ce486f831333ad78bbb480419c13220905d8b6"
+    },
+    "matched": [
+      "홈페이지 공개 상태의 VOS main과 A-R3 등록·main 커밋",
+      "홈페이지 결정 4건과 고정 GitHub 결정문",
+      "홈페이지 A-R3 링크와 고정 GitHub 색인 경로"
+    ],
+    "historical_difference_explained": [
+      "공개된 기존 A-R3 원본의 준비 단계 표기는 현재 공개 상태와 범위가 다름",
+      "0.2 원문 공리 표기는 역사적 기준; AX-10은 별도 승인문 참조"
+    ],
+    "ongoing_method": [
+      "공식 홈페이지 최신 공개 상태 확인",
+      "GitHub main과 고정 출처 대조",
+      "접근 제한과 새 불일치는 별도 기록",
+      "유의미한 변경만 개인 점검에 반영, 승인·배포로 승격하지 않음"
+    ]
+  }
+}
