@@ -1,0 +1,241 @@
+{
+  "schema": "ADONIS-LOCAL-RESEARCH-RECEIPT/1.0",
+  "run_id": "CAG-P05-RESPONSE-MATERIAL-20261210-01",
+  "time": {
+    "utc": "2026-12-09T23:58:03.971030+00:00",
+    "kst": "2026-12-10T08:58:03.971030+09:00"
+  },
+  "current_main_commit": "672629dd05df7e888398d11adf1f5c24b1cead68",
+  "source_base_commit": "672629dd05df7e888398d11adf1f5c24b1cead68",
+  "integration_reference_commit": "42122a759b1bdf9d9c4d692988ea7320cd983a72",
+  "environment": {
+    "node": "v22.16.0",
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "baseline_git_blobs": {
+    "src/controller-accountability-gate.mjs": "fc72e7764fbb8f8d98645e99e886a59cb90951fb",
+    "src/p02-input-boundary.mjs": "c738dae941fc8d187f825852c65247f9098c51d4",
+    "tests/controller-accountability-gate.test.mjs": "a226d7fea10ef20fc3ed9e89ce3ff8da13c4cf01"
+  },
+  "before_sha256": {
+    "baseline/src/controller-accountability-gate.mjs": "27bf729c10eb2ee7f9baf967b1202363032d22c1fb7742c10fae881e5b1da65f",
+    "baseline/src/p02-input-boundary.mjs": "eb3747ce474b3f9720d6fbb45d133257c55167ad3267bbc91619b9ac5143e7b2",
+    "baseline/tests/controller-accountability-gate.test.mjs": "7b6110460d86fcd6499151f0773b5790c0f69346c1dfc93055d88462acfab1c9",
+    "baseline/tests/gap-contract.test.mjs": "5be871f09062d628a83f638a07c20e9f3111c226d2504c4f50962a735cb42f41"
+  },
+  "after_sha256": {
+    "candidate/src/controller-accountability-gate.mjs": "76e5f577c3772cb6b41b97ca353accb4c448a855cc11460f276d6edcffb45a2d",
+    "candidate/src/p02-input-boundary.mjs": "eb3747ce474b3f9720d6fbb45d133257c55167ad3267bbc91619b9ac5143e7b2",
+    "candidate/tests/controller-accountability-gate.test.mjs": "7b6110460d86fcd6499151f0773b5790c0f69346c1dfc93055d88462acfab1c9",
+    "candidate/tests/gap-contract.test.mjs": "5be871f09062d628a83f638a07c20e9f3111c226d2504c4f50962a735cb42f41"
+  },
+  "patch_sha256": "5e640fa6e8da10c5c46b15b858d4567f19d42c886181b9d9fc695e74c593737b",
+  "previous_run_manifest_sha256": null,
+  "previous_run_chain_status": "UNVERIFIED_PREDECESSOR_BYTES_NOT_AVAILABLE",
+  "last_public_manifest_reference": {
+    "path": "research/2026-12-05-caselaw-registry-isolation/EXECUTION-MANIFEST.json",
+    "sha256_reported_in_public_checksum_file": "ac02d47ef26229ab6b137a18700dd3dc92155afc8df45e82d19bef508d5f5b11",
+    "verified_locally": false
+  },
+  "synthetic_only": true,
+  "private_data_used": false,
+  "prior_test_results_reused": false,
+  "source_authentication": false,
+  "total_score": null,
+  "score": null,
+  "r3_final_approval": "RETAINED",
+  "canonical_rules_changed": false,
+  "github_write": false,
+  "deployment": false,
+  "execution_receipts": [
+    {
+      "receipt_id": "before_attacks",
+      "start": {
+        "utc": "2026-12-09T23:58:03.973596+00:00",
+        "kst": "2026-12-10T08:58:03.973596+09:00"
+      },
+      "end": {
+        "utc": "2026-12-09T23:58:04.165261+00:00",
+        "kst": "2026-12-10T08:58:04.165261+09:00"
+      },
+      "previous_manifest_sha256": "10a4716f6d68048f22d93175ca6682f5f93445c574a52fba262bb90d6f3d9b1c",
+      "previous_manifest_snapshot": "logs/before_attacks.previous-manifest.json",
+      "command": [
+        "node",
+        "--test",
+        "baseline/tests/gap-contract.test.mjs"
+      ],
+      "fixture_sha256": "5be871f09062d628a83f638a07c20e9f3111c226d2504c4f50962a735cb42f41",
+      "source_sha256": "27bf729c10eb2ee7f9baf967b1202363032d22c1fb7742c10fae881e5b1da65f",
+      "dependency_sha256": "eb3747ce474b3f9720d6fbb45d133257c55167ad3267bbc91619b9ac5143e7b2",
+      "stdout": "logs/before_attacks.stdout",
+      "stdout_sha256": "bdab4536adf5af2142bc97fa0f5b912991918c55ed29c16f5bd74bac36e961c7",
+      "stderr": "logs/before_attacks.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 1,
+      "expected": {
+        "total": 12,
+        "exit": 1,
+        "candidate_all_pass": false
+      },
+      "actual": {
+        "tests": 12,
+        "pass": 2,
+        "fail": 10,
+        "skipped": 0
+      },
+      "failed_tests": [
+        "P05: verified refusal letter is not verification of requested material",
+        "P05: reported missing with verified reply is not verified material",
+        "P05: reported destroyed with verified reply is not verified material",
+        "P05: partial production is not full verification",
+        "P05: provided but independent access unknown retains inquiry",
+        "P05: provided but response verification unknown retains inquiry",
+        "P03: source reference alone is not independent checking",
+        "P05: recorded obstruction survives provided status",
+        "P05: documented limitation does not erase unresolved verification",
+        "P02: independent valid row is preserved beside unresolved row"
+      ],
+      "prior_result_reused": false,
+      "retest_of": null,
+      "unexecuted": 0,
+      "expected_contract_met": true
+    },
+    {
+      "receipt_id": "before_regression",
+      "start": {
+        "utc": "2026-12-09T23:58:04.169569+00:00",
+        "kst": "2026-12-10T08:58:04.169569+09:00"
+      },
+      "end": {
+        "utc": "2026-12-09T23:58:04.294826+00:00",
+        "kst": "2026-12-10T08:58:04.294826+09:00"
+      },
+      "previous_manifest_sha256": "ba0966444d604aca66221c599b044b9f4103c2d8dbfd6392d6e7778d96a82752",
+      "previous_manifest_snapshot": "logs/before_regression.previous-manifest.json",
+      "command": [
+        "node",
+        "--test",
+        "baseline/tests/controller-accountability-gate.test.mjs"
+      ],
+      "fixture_sha256": "7b6110460d86fcd6499151f0773b5790c0f69346c1dfc93055d88462acfab1c9",
+      "source_sha256": "27bf729c10eb2ee7f9baf967b1202363032d22c1fb7742c10fae881e5b1da65f",
+      "dependency_sha256": "eb3747ce474b3f9720d6fbb45d133257c55167ad3267bbc91619b9ac5143e7b2",
+      "stdout": "logs/before_regression.stdout",
+      "stdout_sha256": "337ee46ab02bffe757d7046d4b97ea8a4be0199ccd9048567a2f90dbf501d7b8",
+      "stderr": "logs/before_regression.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "expected": {
+        "total": 16,
+        "exit": 0,
+        "candidate_all_pass": false
+      },
+      "actual": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "skipped": 0
+      },
+      "failed_tests": [],
+      "prior_result_reused": false,
+      "retest_of": null,
+      "unexecuted": 0,
+      "expected_contract_met": true
+    },
+    {
+      "receipt_id": "after_attacks",
+      "start": {
+        "utc": "2026-12-09T23:58:04.296813+00:00",
+        "kst": "2026-12-10T08:58:04.296813+09:00"
+      },
+      "end": {
+        "utc": "2026-12-09T23:58:04.413029+00:00",
+        "kst": "2026-12-10T08:58:04.413029+09:00"
+      },
+      "previous_manifest_sha256": "cf2247f46c0ceda9f09a92bbf2ac66590931aa2ae055017284de7fa4013f142e",
+      "previous_manifest_snapshot": "logs/after_attacks.previous-manifest.json",
+      "command": [
+        "node",
+        "--test",
+        "candidate/tests/gap-contract.test.mjs"
+      ],
+      "fixture_sha256": "5be871f09062d628a83f638a07c20e9f3111c226d2504c4f50962a735cb42f41",
+      "source_sha256": "76e5f577c3772cb6b41b97ca353accb4c448a855cc11460f276d6edcffb45a2d",
+      "dependency_sha256": "eb3747ce474b3f9720d6fbb45d133257c55167ad3267bbc91619b9ac5143e7b2",
+      "stdout": "logs/after_attacks.stdout",
+      "stdout_sha256": "b747ed108a8b89870164abaebfa0e13e2ae674ffe3d0be9454e6728a4642a076",
+      "stderr": "logs/after_attacks.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "expected": {
+        "total": 12,
+        "exit": 0,
+        "candidate_all_pass": true
+      },
+      "actual": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "skipped": 0
+      },
+      "failed_tests": [],
+      "prior_result_reused": false,
+      "retest_of": "before_attacks",
+      "unexecuted": 0,
+      "expected_contract_met": true
+    },
+    {
+      "receipt_id": "after_regression",
+      "start": {
+        "utc": "2026-12-09T23:58:04.415508+00:00",
+        "kst": "2026-12-10T08:58:04.415508+09:00"
+      },
+      "end": {
+        "utc": "2026-12-09T23:58:04.535154+00:00",
+        "kst": "2026-12-10T08:58:04.535154+09:00"
+      },
+      "previous_manifest_sha256": "8372a25049429702f44d478a4a9e7cec302fb5ee255a48003cbac426af06e7e1",
+      "previous_manifest_snapshot": "logs/after_regression.previous-manifest.json",
+      "command": [
+        "node",
+        "--test",
+        "candidate/tests/controller-accountability-gate.test.mjs"
+      ],
+      "fixture_sha256": "7b6110460d86fcd6499151f0773b5790c0f69346c1dfc93055d88462acfab1c9",
+      "source_sha256": "76e5f577c3772cb6b41b97ca353accb4c448a855cc11460f276d6edcffb45a2d",
+      "dependency_sha256": "eb3747ce474b3f9720d6fbb45d133257c55167ad3267bbc91619b9ac5143e7b2",
+      "stdout": "logs/after_regression.stdout",
+      "stdout_sha256": "d6a4b18e6816b3715296be6e40757fcad6d4ebab1c7df258aee0dfcf7bd07c2f",
+      "stderr": "logs/after_regression.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "expected": {
+        "total": 16,
+        "exit": 0,
+        "candidate_all_pass": true
+      },
+      "actual": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "skipped": 0
+      },
+      "failed_tests": [],
+      "prior_result_reused": false,
+      "retest_of": "before_regression",
+      "unexecuted": 0,
+      "expected_contract_met": true
+    }
+  ],
+  "traceability": "LOCAL_SOURCE_AND_RUNS_VERIFIED_PREDECESSOR_CHAIN_UNVERIFIED",
+  "rollback": "NOT_REQUIRED_ORIGINAL_UNCHANGED",
+  "scope": "standalone CAG research candidate; P02 dependency unchanged; not correction4 full guard/core integration",
+  "baseline_unchanged_verified": true,
+  "status": "LOCAL_CANDIDATE_TESTED",
+  "end": {
+    "utc": "2026-12-09T23:58:04.537260+00:00",
+    "kst": "2026-12-10T08:58:04.537260+09:00"
+  }
+}
