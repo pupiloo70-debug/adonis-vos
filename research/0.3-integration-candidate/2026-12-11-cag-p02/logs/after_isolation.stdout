@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: P02 cross-case row cannot erase two disjoint controller inquiries
+ok 1 - P02 cross-case row cannot erase two disjoint controller inquiries
+  ---
+  duration_ms: 2.376145
+  type: 'test'
+  ...
+# Subtest: P02 missing source reference cannot erase disjoint inquiry
+ok 2 - P02 missing source reference cannot erase disjoint inquiry
+  ---
+  duration_ms: 0.606044
+  type: 'test'
+  ...
+# Subtest: P02 illegal proof label cannot erase disjoint inquiry
+ok 3 - P02 illegal proof label cannot erase disjoint inquiry
+  ---
+  duration_ms: 0.913068
+  type: 'test'
+  ...
+# Subtest: P02 malformed row cannot erase disjoint inquiry
+ok 4 - P02 malformed row cannot erase disjoint inquiry
+  ---
+  duration_ms: 0.350358
+  type: 'test'
+  ...
+# Subtest: P02 unexpected field is not echoed; independent inquiry survives
+ok 5 - P02 unexpected field is not echoed; independent inquiry survives
+  ---
+  duration_ms: 0.374365
+  type: 'test'
+  ...
+# Subtest: P02 duplicate identities: neither duplicate is accepted; unrelated row survives
+ok 6 - P02 duplicate identities: neither duplicate is accepted; unrelated row survives
+  ---
+  duration_ms: 0.226061
+  type: 'test'
+  ...
+# Subtest: P02 shared-source ambiguity does not certify a dependent row
+ok 7 - P02 shared-source ambiguity does not certify a dependent row
+  ---
+  duration_ms: 0.320464
+  type: 'test'
+  ...
+# Subtest: P02 transitive shared-source ambiguity held; disjoint task survives
+ok 8 - P02 transitive shared-source ambiguity held; disjoint task survives
+  ---
+  duration_ms: 0.319792
+  type: 'test'
+  ...
+# Subtest: P02 all invalid is not a successful or certified review
+ok 9 - P02 all invalid is not a successful or certified review
+  ---
+  duration_ms: 0.377079
+  type: 'test'
+  ...
+# Subtest: P02 permutation does not rescue duplicate or erase independent tasks
+ok 10 - P02 permutation does not rescue duplicate or erase independent tasks
+  ---
+  duration_ms: 0.4708
+  type: 'test'
+  ...
+# Subtest: control valid rows retain original outputs, source and contrary explanation
+ok 11 - control valid rows retain original outputs, source and contrary explanation
+  ---
+  duration_ms: 0.365091
+  type: 'test'
+  ...
+# Subtest: control non-synthetic envelope remains rejected
+ok 12 - control non-synthetic envelope remains rejected
+  ---
+  duration_ms: 0.348927
+  type: 'test'
+  ...
+# Subtest: control unexpected envelope remains rejected
+ok 13 - control unexpected envelope remains rejected
+  ---
+  duration_ms: 0.469929
+  type: 'test'
+  ...
+# Subtest: boundary duplicate JSON key cannot silently alter request state
+ok 14 - boundary duplicate JSON key cannot silently alter request state
+  ---
+  duration_ms: 0.12619
+  type: 'test'
+  ...
+# Subtest: boundary unsafe property remains a full input rejection
+ok 15 - boundary unsafe property remains a full input rejection
+  ---
+  duration_ms: 0.129816
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.613756

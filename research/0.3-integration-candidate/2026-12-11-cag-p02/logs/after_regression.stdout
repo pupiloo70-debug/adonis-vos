@@ -1,0 +1,178 @@
+TAP version 13
+# Subtest: claim only is review not guilt, certification or claimant failure
+ok 1 - claim only is review not guilt, certification or claimant failure
+  ---
+  duration_ms: 1.409316
+  type: 'test'
+  ...
+# Subtest: independently reviewed duty + document linked gap yields counsel review only
+ok 2 - independently reviewed duty + document linked gap yields counsel review only
+  ---
+  duration_ms: 0.304289
+  type: 'test'
+  ...
+# Subtest: legitimate restrictions require independent review and are not automatically wrongdoing
+ok 3 - legitimate restrictions require independent review and are not automatically wrongdoing
+  ---
+  duration_ms: 0.201925
+  type: 'test'
+  ...
+# Subtest: provided and independently checked item is only eligible for human certification
+ok 4 - provided and independently checked item is only eligible for human certification
+  ---
+  duration_ms: 0.295897
+  type: 'test'
+  ...
+# Subtest: missing or destroyed triggers preservation review without automatic adverse inference
+ok 5 - missing or destroyed triggers preservation review without automatic adverse inference
+  ---
+  duration_ms: 0.647016
+  type: 'test'
+  ...
+# Subtest: cross case must be blocked
+ok 6 - cross case must be blocked
+  ---
+  duration_ms: 0.393693
+  type: 'test'
+  ...
+# Subtest: duplicate IDs must be blocked
+ok 7 - duplicate IDs must be blocked
+  ---
+  duration_ms: 0.235615
+  type: 'test'
+  ...
+# Subtest: non synthetic or wrong schema rejected
+ok 8 - non synthetic or wrong schema rejected
+  ---
+  duration_ms: 0.206261
+  type: 'test'
+  ...
+# Subtest: oversized input rejected with P02 2MiB limit
+ok 9 - oversized input rejected with P02 2MiB limit
+  ---
+  duration_ms: 11.655334
+  type: 'test'
+  ...
+# Subtest: inherited property blocked
+ok 10 - inherited property blocked
+  ---
+  duration_ms: 0.520585
+  type: 'test'
+  ...
+# Subtest: accessor rejected before evaluation
+ok 11 - accessor rejected before evaluation
+  ---
+  duration_ms: 0.216377
+  type: 'test'
+  ...
+# Subtest: unsupported legal evidence status rejected
+ok 12 - unsupported legal evidence status rejected
+  ---
+  duration_ms: 0.197198
+  type: 'test'
+  ...
+# Subtest: document linked without references rejected
+ok 13 - document linked without references rejected
+  ---
+  duration_ms: 0.137658
+  type: 'test'
+  ...
+# Subtest: functions are not accepted as data
+ok 14 - functions are not accepted as data
+  ---
+  duration_ms: 0.175374
+  type: 'test'
+  ...
+# Subtest: raw private data unexpected field blocked
+ok 15 - raw private data unexpected field blocked
+  ---
+  duration_ms: 0.173242
+  type: 'test'
+  ...
+# Subtest: status does not imply integration or approval
+ok 16 - status does not imply integration or approval
+  ---
+  duration_ms: 0.064177
+  type: 'test'
+  ...
+# Subtest: P05: verified refusal letter is not verification of requested material
+ok 17 - P05: verified refusal letter is not verification of requested material
+  ---
+  duration_ms: 1.298619
+  type: 'test'
+  ...
+# Subtest: P05: reported missing with verified reply is not verified material
+ok 18 - P05: reported missing with verified reply is not verified material
+  ---
+  duration_ms: 0.279652
+  type: 'test'
+  ...
+# Subtest: P05: reported destroyed with verified reply is not verified material
+ok 19 - P05: reported destroyed with verified reply is not verified material
+  ---
+  duration_ms: 0.147863
+  type: 'test'
+  ...
+# Subtest: P05: partial production is not full verification
+ok 20 - P05: partial production is not full verification
+  ---
+  duration_ms: 0.127402
+  type: 'test'
+  ...
+# Subtest: P05: provided but independent access unknown retains inquiry
+ok 21 - P05: provided but independent access unknown retains inquiry
+  ---
+  duration_ms: 0.329827
+  type: 'test'
+  ...
+# Subtest: P05: provided but response verification unknown retains inquiry
+ok 22 - P05: provided but response verification unknown retains inquiry
+  ---
+  duration_ms: 0.237308
+  type: 'test'
+  ...
+# Subtest: P03: source reference alone is not independent checking
+ok 23 - P03: source reference alone is not independent checking
+  ---
+  duration_ms: 0.200232
+  type: 'test'
+  ...
+# Subtest: P05: recorded obstruction survives provided status
+ok 24 - P05: recorded obstruction survives provided status
+  ---
+  duration_ms: 0.135804
+  type: 'test'
+  ...
+# Subtest: P05: documented limitation does not erase unresolved verification
+ok 25 - P05: documented limitation does not erase unresolved verification
+  ---
+  duration_ms: 0.301445
+  type: 'test'
+  ...
+# Subtest: P02: independent valid row is preserved beside unresolved row
+ok 26 - P02: independent valid row is preserved beside unresolved row
+  ---
+  duration_ms: 1.131036
+  type: 'test'
+  ...
+# Subtest: control: supplied fully checked status remains eligible only for human review
+ok 27 - control: supplied fully checked status remains eligible only for human review
+  ---
+  duration_ms: 0.181513
+  type: 'test'
+  ...
+# Subtest: control: unknown verification alone does not assert a breach or counsel remedy
+ok 28 - control: unknown verification alone does not assert a breach or counsel remedy
+  ---
+  duration_ms: 0.12593
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84.103741

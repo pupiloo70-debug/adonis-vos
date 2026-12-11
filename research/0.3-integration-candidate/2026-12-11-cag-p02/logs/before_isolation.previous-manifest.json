@@ -1,0 +1,49 @@
+{
+  "schema": "ADONIS-LOCAL-RESEARCH-RECEIPT/1.0",
+  "run_id": "CAG-P02-ROW-ISOLATION-20261211-01",
+  "time": {
+    "utc": "2026-12-10T23:51:47.103201+00:00",
+    "kst": "2026-12-11T08:51:47.103201+09:00"
+  },
+  "current_main_commit": "672629dd05df7e888398d11adf1f5c24b1cead68",
+  "source_base_commit": "672629dd05df7e888398d11adf1f5c24b1cead68",
+  "actual_patch_base": "CAG-P05-RESPONSE-MATERIAL-20261210-01 local candidate, not main",
+  "integration_reference_commit": "42122a759b1bdf9d9c4d692988ea7320cd983a72",
+  "previous_run_manifest_sha256": "52b4d807662a8fd79b8dd24bcf1345f4df6503936522035595a1659fae8f1cae",
+  "previous_run_chain_status": "IMMEDIATE_PREDECESSOR_MATCHES_LOCAL_AND_REMOTE_SHA256; OLDER_LINK_UNVERIFIED",
+  "previous_run_manifest_path": "predecessor/EXECUTION-MANIFEST.json",
+  "environment": {
+    "node": "v22.16.0",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "before_sha256": {
+    "baseline/src/controller-accountability-gate.mjs": "76e5f577c3772cb6b41b97ca353accb4c448a855cc11460f276d6edcffb45a2d",
+    "baseline/src/p02-input-boundary.mjs": "eb3747ce474b3f9720d6fbb45d133257c55167ad3267bbc91619b9ac5143e7b2",
+    "baseline/tests/controller-accountability-gate.test.mjs": "7b6110460d86fcd6499151f0773b5790c0f69346c1dfc93055d88462acfab1c9",
+    "baseline/tests/gap-contract.test.mjs": "5be871f09062d628a83f638a07c20e9f3111c226d2504c4f50962a735cb42f41",
+    "baseline/tests/p02-isolation.test.mjs": "88a2135b696871486291531f00e25657c31c56e155f957baa094a925475edc95"
+  },
+  "candidate_initial_sha256": {
+    "candidate/src/controller-accountability-gate.mjs": "76e5f577c3772cb6b41b97ca353accb4c448a855cc11460f276d6edcffb45a2d",
+    "candidate/src/p02-input-boundary.mjs": "eb3747ce474b3f9720d6fbb45d133257c55167ad3267bbc91619b9ac5143e7b2",
+    "candidate/tests/controller-accountability-gate.test.mjs": "7b6110460d86fcd6499151f0773b5790c0f69346c1dfc93055d88462acfab1c9",
+    "candidate/tests/gap-contract.test.mjs": "5be871f09062d628a83f638a07c20e9f3111c226d2504c4f50962a735cb42f41",
+    "candidate/tests/p02-isolation.test.mjs": "88a2135b696871486291531f00e25657c31c56e155f957baa094a925475edc95"
+  },
+  "source_review_sha256": "d846b3ca53f0e279edd64cd2ff093e7f9afcf49b50838cf5c4db52f8f533b079",
+  "remote_recheck_sha256": "e649b26dd5212af123cadb879c1bbc54040eec589692fb97fd305530e673ee7c",
+  "synthetic_only": true,
+  "prior_test_results_reused": false,
+  "private_data_used": false,
+  "github_write": false,
+  "deployment": false,
+  "canonical_rules_changed": false,
+  "score": null,
+  "total_score": null,
+  "source_authentication": false,
+  "r3_final_approval": "RETAINED",
+  "execution_receipts": [],
+  "status": "STARTED",
+  "rollback": "NOT_REQUIRED_ORIGINAL_UNCHANGED"
+}
