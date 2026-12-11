@@ -1,0 +1,241 @@
+{
+  "schema": "ADONIS-LOCAL-RESEARCH-RECEIPT/1.0",
+  "run_id": "CAG-P02-ROW-ISOLATION-20261211-01",
+  "time": {
+    "utc": "2026-12-10T23:51:47.103201+00:00",
+    "kst": "2026-12-11T08:51:47.103201+09:00"
+  },
+  "current_main_commit": "672629dd05df7e888398d11adf1f5c24b1cead68",
+  "source_base_commit": "672629dd05df7e888398d11adf1f5c24b1cead68",
+  "actual_patch_base": "CAG-P05-RESPONSE-MATERIAL-20261210-01 local candidate, not main",
+  "integration_reference_commit": "42122a759b1bdf9d9c4d692988ea7320cd983a72",
+  "previous_run_manifest_sha256": "52b4d807662a8fd79b8dd24bcf1345f4df6503936522035595a1659fae8f1cae",
+  "previous_run_chain_status": "IMMEDIATE_PREDECESSOR_MATCHES_LOCAL_AND_REMOTE_SHA256; OLDER_LINK_UNVERIFIED",
+  "previous_run_manifest_path": "predecessor/EXECUTION-MANIFEST.json",
+  "environment": {
+    "node": "v22.16.0",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "before_sha256": {
+    "baseline/src/controller-accountability-gate.mjs": "76e5f577c3772cb6b41b97ca353accb4c448a855cc11460f276d6edcffb45a2d",
+    "baseline/src/p02-input-boundary.mjs": "eb3747ce474b3f9720d6fbb45d133257c55167ad3267bbc91619b9ac5143e7b2",
+    "baseline/tests/controller-accountability-gate.test.mjs": "7b6110460d86fcd6499151f0773b5790c0f69346c1dfc93055d88462acfab1c9",
+    "baseline/tests/gap-contract.test.mjs": "5be871f09062d628a83f638a07c20e9f3111c226d2504c4f50962a735cb42f41",
+    "baseline/tests/p02-isolation.test.mjs": "88a2135b696871486291531f00e25657c31c56e155f957baa094a925475edc95"
+  },
+  "candidate_initial_sha256": {
+    "candidate/src/controller-accountability-gate.mjs": "76e5f577c3772cb6b41b97ca353accb4c448a855cc11460f276d6edcffb45a2d",
+    "candidate/src/p02-input-boundary.mjs": "eb3747ce474b3f9720d6fbb45d133257c55167ad3267bbc91619b9ac5143e7b2",
+    "candidate/tests/controller-accountability-gate.test.mjs": "7b6110460d86fcd6499151f0773b5790c0f69346c1dfc93055d88462acfab1c9",
+    "candidate/tests/gap-contract.test.mjs": "5be871f09062d628a83f638a07c20e9f3111c226d2504c4f50962a735cb42f41",
+    "candidate/tests/p02-isolation.test.mjs": "88a2135b696871486291531f00e25657c31c56e155f957baa094a925475edc95"
+  },
+  "source_review_sha256": "d846b3ca53f0e279edd64cd2ff093e7f9afcf49b50838cf5c4db52f8f533b079",
+  "remote_recheck_sha256": "e649b26dd5212af123cadb879c1bbc54040eec589692fb97fd305530e673ee7c",
+  "synthetic_only": true,
+  "prior_test_results_reused": false,
+  "private_data_used": false,
+  "github_write": false,
+  "deployment": false,
+  "canonical_rules_changed": false,
+  "score": null,
+  "total_score": null,
+  "source_authentication": false,
+  "r3_final_approval": "RETAINED",
+  "execution_receipts": [
+    {
+      "receipt_id": "before_isolation",
+      "start": {
+        "utc": "2026-12-10T23:51:47.110837+00:00",
+        "kst": "2026-12-11T08:51:47.110837+09:00"
+      },
+      "end": {
+        "utc": "2026-12-10T23:51:47.276121+00:00",
+        "kst": "2026-12-11T08:51:47.276121+09:00"
+      },
+      "previous_manifest_snapshot": "logs/before_isolation.previous-manifest.json",
+      "previous_manifest_sha256": "2a6d18a1e1445e02a7506a1820cb57db444c0da686adc7ea2dbef6c8674ac95a",
+      "command": [
+        "node",
+        "--test",
+        "baseline/tests/p02-isolation.test.mjs"
+      ],
+      "command_sha256": "d91fe698599373996ed223ab1f8baac4828408b7c8976b8e3201d3edcc891b6e",
+      "cwd": "package root",
+      "input_source_sha256": {
+        "baseline/src/controller-accountability-gate.mjs": "76e5f577c3772cb6b41b97ca353accb4c448a855cc11460f276d6edcffb45a2d",
+        "baseline/src/p02-input-boundary.mjs": "eb3747ce474b3f9720d6fbb45d133257c55167ad3267bbc91619b9ac5143e7b2",
+        "baseline/tests/controller-accountability-gate.test.mjs": "7b6110460d86fcd6499151f0773b5790c0f69346c1dfc93055d88462acfab1c9",
+        "baseline/tests/gap-contract.test.mjs": "5be871f09062d628a83f638a07c20e9f3111c226d2504c4f50962a735cb42f41",
+        "baseline/tests/p02-isolation.test.mjs": "88a2135b696871486291531f00e25657c31c56e155f957baa094a925475edc95"
+      },
+      "fixture_sha256": {
+        "baseline/tests/p02-isolation.test.mjs": "88a2135b696871486291531f00e25657c31c56e155f957baa094a925475edc95"
+      },
+      "stdout": "logs/before_isolation.stdout",
+      "stdout_sha256": "399e8a24a943e99acb27517651178ef4eea0364ce94f06918a1ca72d50f5a09f",
+      "stderr": "logs/before_isolation.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 1,
+      "expected": {
+        "counts": {
+          "tests": 15,
+          "pass": 4,
+          "fail": 11,
+          "skipped": 0
+        },
+        "exit": 1
+      },
+      "actual": {
+        "tests": 15,
+        "pass": 4,
+        "fail": 11,
+        "skipped": 0
+      },
+      "unexecuted": 0,
+      "prior_result_reused": false,
+      "retest_of": null,
+      "expected_contract_met": true
+    },
+    {
+      "receipt_id": "after_isolation",
+      "start": {
+        "utc": "2026-12-10T23:51:47.281395+00:00",
+        "kst": "2026-12-11T08:51:47.281395+09:00"
+      },
+      "end": {
+        "utc": "2026-12-10T23:51:47.398201+00:00",
+        "kst": "2026-12-11T08:51:47.398201+09:00"
+      },
+      "previous_manifest_snapshot": "logs/after_isolation.previous-manifest.json",
+      "previous_manifest_sha256": "3751fca2f30e343350fd43e1606cfb6d6d0e8da7a1cc1e276c518d378c8e9235",
+      "command": [
+        "node",
+        "--test",
+        "candidate/tests/p02-isolation.test.mjs"
+      ],
+      "command_sha256": "4fe1580f50cd55bcd46fd2b9bf51c205bb39c3b347aef58e59bf8942805ffc1a",
+      "cwd": "package root",
+      "input_source_sha256": {
+        "candidate/src/controller-accountability-gate.mjs": "c3f847ec08d5bbe9d99e39050b2ba12635515f14ce2a6104e5515bbec8db6cda",
+        "candidate/src/p02-input-boundary.mjs": "eb3747ce474b3f9720d6fbb45d133257c55167ad3267bbc91619b9ac5143e7b2",
+        "candidate/tests/controller-accountability-gate.test.mjs": "7b6110460d86fcd6499151f0773b5790c0f69346c1dfc93055d88462acfab1c9",
+        "candidate/tests/gap-contract.test.mjs": "5be871f09062d628a83f638a07c20e9f3111c226d2504c4f50962a735cb42f41",
+        "candidate/tests/p02-isolation.test.mjs": "88a2135b696871486291531f00e25657c31c56e155f957baa094a925475edc95"
+      },
+      "fixture_sha256": {
+        "candidate/tests/p02-isolation.test.mjs": "88a2135b696871486291531f00e25657c31c56e155f957baa094a925475edc95"
+      },
+      "stdout": "logs/after_isolation.stdout",
+      "stdout_sha256": "66df626f86536b831f53a75fa7ecd22e20b6bed8528007ccb44e059cf8ee5958",
+      "stderr": "logs/after_isolation.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "expected": {
+        "counts": {
+          "tests": 15,
+          "pass": 15,
+          "fail": 0,
+          "skipped": 0
+        },
+        "exit": 0
+      },
+      "actual": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "unexecuted": 0,
+      "prior_result_reused": false,
+      "retest_of": "before_isolation",
+      "expected_contract_met": true
+    },
+    {
+      "receipt_id": "after_regression",
+      "start": {
+        "utc": "2026-12-10T23:51:47.400619+00:00",
+        "kst": "2026-12-11T08:51:47.400619+09:00"
+      },
+      "end": {
+        "utc": "2026-12-10T23:51:47.515743+00:00",
+        "kst": "2026-12-11T08:51:47.515743+09:00"
+      },
+      "previous_manifest_snapshot": "logs/after_regression.previous-manifest.json",
+      "previous_manifest_sha256": "dd8e45e35c6a668ad3cd8d4b00625022f70fb1f5508e1462a380b76b330e9411",
+      "command": [
+        "node",
+        "--test",
+        "candidate/tests/controller-accountability-gate.test.mjs",
+        "candidate/tests/gap-contract.test.mjs"
+      ],
+      "command_sha256": "0bd730ff2d51ba71d13d5c7328e273af06a27c1fd555e0ff7bbd40925c7ffc48",
+      "cwd": "package root",
+      "input_source_sha256": {
+        "candidate/src/controller-accountability-gate.mjs": "c3f847ec08d5bbe9d99e39050b2ba12635515f14ce2a6104e5515bbec8db6cda",
+        "candidate/src/p02-input-boundary.mjs": "eb3747ce474b3f9720d6fbb45d133257c55167ad3267bbc91619b9ac5143e7b2",
+        "candidate/tests/controller-accountability-gate.test.mjs": "7b6110460d86fcd6499151f0773b5790c0f69346c1dfc93055d88462acfab1c9",
+        "candidate/tests/gap-contract.test.mjs": "5be871f09062d628a83f638a07c20e9f3111c226d2504c4f50962a735cb42f41",
+        "candidate/tests/p02-isolation.test.mjs": "88a2135b696871486291531f00e25657c31c56e155f957baa094a925475edc95"
+      },
+      "fixture_sha256": {
+        "candidate/tests/controller-accountability-gate.test.mjs": "7b6110460d86fcd6499151f0773b5790c0f69346c1dfc93055d88462acfab1c9",
+        "candidate/tests/gap-contract.test.mjs": "5be871f09062d628a83f638a07c20e9f3111c226d2504c4f50962a735cb42f41"
+      },
+      "stdout": "logs/after_regression.stdout",
+      "stdout_sha256": "3312952fbac3a1a60e4d1db44ca459e917aefbcf14026f0afcb4519d2d99ab88",
+      "stderr": "logs/after_regression.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "expected": {
+        "counts": {
+          "tests": 28,
+          "pass": 28,
+          "fail": 0,
+          "skipped": 0
+        },
+        "exit": 0
+      },
+      "actual": {
+        "tests": 28,
+        "pass": 28,
+        "fail": 0,
+        "skipped": 0
+      },
+      "unexecuted": 0,
+      "prior_result_reused": false,
+      "retest_of": null,
+      "expected_contract_met": true
+    }
+  ],
+  "status": "LOCAL_OPT_IN_CANDIDATE_TESTED",
+  "rollback": "NOT_REQUIRED_ORIGINAL_UNCHANGED",
+  "patch_receipt": {
+    "time": {
+      "utc": "2026-12-10T23:51:47.280424+00:00",
+      "kst": "2026-12-11T08:51:47.280424+09:00"
+    },
+    "previous_manifest_snapshot": "logs/patch.previous-manifest.json",
+    "previous_manifest_sha256": "5262e16ee7885e867c265c7e78901d81617b4feccc9345b22627b19ef6c51eb8",
+    "file": "candidate/src/controller-accountability-gate.mjs",
+    "before_sha256": "76e5f577c3772cb6b41b97ca353accb4c448a855cc11460f276d6edcffb45a2d",
+    "after_sha256": "c3f847ec08d5bbe9d99e39050b2ba12635515f14ce2a6104e5515bbec8db6cda",
+    "patch_sha256": "1a15c5eaf82e3aa64bfe0fe270b0b80544956ede5cb1fbdbd5af69b8643c3ace",
+    "method": "single import extension and append opt-in adapter, atomic write",
+    "baseline_unchanged": true
+  },
+  "after_sha256": {
+    "candidate/src/controller-accountability-gate.mjs": "c3f847ec08d5bbe9d99e39050b2ba12635515f14ce2a6104e5515bbec8db6cda",
+    "candidate/src/p02-input-boundary.mjs": "eb3747ce474b3f9720d6fbb45d133257c55167ad3267bbc91619b9ac5143e7b2",
+    "candidate/tests/controller-accountability-gate.test.mjs": "7b6110460d86fcd6499151f0773b5790c0f69346c1dfc93055d88462acfab1c9",
+    "candidate/tests/gap-contract.test.mjs": "5be871f09062d628a83f638a07c20e9f3111c226d2504c4f50962a735cb42f41",
+    "candidate/tests/p02-isolation.test.mjs": "88a2135b696871486291531f00e25657c31c56e155f957baa094a925475edc95"
+  },
+  "baseline_unchanged_verified": true,
+  "traceability": "LOCAL_BASELINE_AND_PATCH_VERIFIED_IMMEDIATE_PREDECESSOR_MATCHED",
+  "end": {
+    "utc": "2026-12-10T23:51:47.519075+00:00",
+    "kst": "2026-12-11T08:51:47.519075+09:00"
+  }
+}

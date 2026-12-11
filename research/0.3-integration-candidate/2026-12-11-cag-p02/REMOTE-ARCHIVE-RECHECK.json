@@ -1,0 +1,10 @@
+{
+  "repository": "pupiloo70-debug/ADONIS-A-R3-GATE",
+  "commit": "fff7454d5fbf89a987961483c6184a548b081545",
+  "path": "RESEARCH/2026/12/10/CAG-P05-RESPONSE-MATERIAL-20261210-01/",
+  "method": "GitHub connector fetch_file encoding=base64; decoded full remote bytes in connector execution context; SHA256 implementation verified against empty and abc known vectors; compared against public index/checksum and local hashlib/sha256sum independently",
+  "remote_archive": {"name":"Adonis_VOS_20261210_CAG_gap_research.zip","bytes":37122,"git_blob":"e9d271793b8099d73811a84a21362b9cd78ba12c","sha256":"fb58a9a076a3d9f6ceb05a2f81319b93757da95382a44c19d79e350dbb22d98a","expected_match":true},
+  "remote_manifest": {"name":"EXECUTION-MANIFEST.json","bytes":10012,"git_blob":"bff47780b2564532c502144867bea0cccd034f7e","sha256":"52b4d807662a8fd79b8dd24bcf1345f4df6503936522035595a1659fae8f1cae","expected_match":true},
+  "local_archive_internal_sha256_verified":24,
+  "limitations":"Remote bytes hashed in connector context, not transferred into local filesystem; local attachment separately hashed. This is integrity, not source authenticity or independent institutional audit. No remote index write. Previous run's own predecessor remains unverified."
+}

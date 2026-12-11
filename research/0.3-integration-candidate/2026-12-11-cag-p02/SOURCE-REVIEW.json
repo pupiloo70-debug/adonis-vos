@@ -1,0 +1,15 @@
+{
+  "main":"672629dd05df7e888398d11adf1f5c24b1cead68",
+  "main_unchanged_from_20261210":true,
+  "integration_reference":"42122a759b1bdf9d9c4d692988ea7320cd983a72",
+  "integration_top_level_files_git_blob_matches":12,
+  "integration_top_level_files_checked":12,
+  "integration_recursive_verification_directory_not_rechecked":true,
+  "public_files_reviewed":{"research/0.3-local-correction.3/README.md":"3ad5c5b5b883be4124766864f3a7f5cf4d369e4c","research/0.3-local-correction.3/vos_support.py":"dbfc2bbf36a58c4d5be12604d7b3653c928b7d06","research/0.3-local-correction.3/bridge.mjs":"a54dff90be1d621cd405d813c98bc67dc854de1b","research/0.3-local-correction.4/README.md":"db1c7ae9c7e0bbeee9861bb2dd2a7c27507bcf7e","research/0.3-local-correction.4/review-record.json":"d31d82e64ebadb30e4744252ac1cd0b07ac3fe78","research/0.3-local-correction.4/guard-candidate-v0.2/correction4_guard.py":"cd165d4267c1f3958e3103ce2876756fe387c91f","research/0.2-core-guard-integration.v1/execution-record.json":"fc465e801d17717649ba981c8693a1492a6d94c5"},
+  "main_baseline_git_blob_matches":{"src/controller-accountability-gate.mjs":"fc72e7764fbb8f8d98645e99e886a59cb90951fb","src/p02-input-boundary.mjs":"c738dae941fc8d187f825852c65247f9098c51d4","tests/controller-accountability-gate.test.mjs":"a226d7fea10ef20fc3ed9e89ce3ff8da13c4cf01"},
+  "candidate_base":"12/10 independently archived CAG local candidate, NOT current main implementation",
+  "rsi_path":"404 at current main; path not established; no integration claimed",
+  "g1_g9_definition_mapping":"UNVERIFIED_THIS_RUN",
+  "legacy_historical_not_reexecuted":{"centralcore":24,"correction3_python":132,"bridge":14,"integration":33,"separate_audit":35,"guard":68},
+  "local_network_git_ls_remote":"DNS failure; connector used for read only"
+}

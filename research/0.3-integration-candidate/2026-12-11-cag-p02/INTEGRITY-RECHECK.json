@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-10T23:52:49.275918+00:00",
+  "local_predecessor_zip_internal_hashes_pass": 24,
+  "local_predecessor_zip_sha256": "fb58a9a076a3d9f6ceb05a2f81319b93757da95382a44c19d79e350dbb22d98a",
+  "manifest_snapshot_hashes_verified": 4,
+  "all_recorded_current_baseline_candidate_fixture_log_patch_and_command_hashes_match": true,
+  "immediate_predecessor_manifest_matches": true,
+  "older_predecessor_chain": "UNVERIFIED",
+  "code_tests_reexecuted_by_this_integrity_check": false
+}
