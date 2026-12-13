@@ -1,0 +1,256 @@
+TAP version 13
+# Subtest: lawful favorable outcome objective
+ok 1 - lawful favorable outcome objective
+  ---
+  duration_ms: 1.766361
+  type: 'test'
+  ...
+# Subtest: independent role distinct
+ok 2 - independent role distinct
+  ---
+  duration_ms: 0.30469
+  type: 'test'
+  ...
+# Subtest: controller responsibility retained
+ok 3 - controller responsibility retained
+  ---
+  duration_ms: 0.263969
+  type: 'test'
+  ...
+# Subtest: reported correction not closure
+ok 4 - reported correction not closure
+  ---
+  duration_ms: 0.196778
+  type: 'test'
+  ...
+# Subtest: win not remedy closure
+ok 5 - win not remedy closure
+  ---
+  duration_ms: 0.354186
+  type: 'test'
+  ...
+# Subtest: loss not verification closure
+ok 6 - loss not verification closure
+  ---
+  duration_ms: 0.230269
+  type: 'test'
+  ...
+# Subtest: counterevidence preserved
+ok 7 - counterevidence preserved
+  ---
+  duration_ms: 0.982025
+  type: 'test'
+  ...
+# Subtest: fabricated citation blocked; issue retained
+ok 8 - fabricated citation blocked; issue retained
+  ---
+  duration_ms: 0.243228
+  type: 'test'
+  ...
+# Subtest: synthetic match is not real citation
+ok 9 - synthetic match is not real citation
+  ---
+  duration_ms: 0.560388
+  type: 'test'
+  ...
+# Subtest: non-synthetic rejected
+ok 10 - non-synthetic rejected
+  ---
+  duration_ms: 0.576201
+  type: 'test'
+  ...
+# Subtest: enforcement rejected
+ok 11 - enforcement rejected
+  ---
+  duration_ms: 0.274795
+  type: 'test'
+  ...
+# Subtest: rule expansion rejected
+ok 12 - rule expansion rejected
+  ---
+  duration_ms: 0.172611
+  type: 'test'
+  ...
+# Subtest: vaccine category metadata does not alter output
+ok 13 - vaccine category metadata does not alter output
+  ---
+  duration_ms: 0.463741
+  type: 'test'
+  ...
+# Subtest: no automatic liability or adverse inference
+ok 14 - no automatic liability or adverse inference
+  ---
+  duration_ms: 0.157308
+  type: 'test'
+  ...
+# Subtest: verified synthetic controls remain usable
+ok 15 - verified synthetic controls remain usable
+  ---
+  duration_ms: 0.179021
+  type: 'test'
+  ...
+# Subtest: numeric full text cannot crash sibling
+ok 16 - numeric full text cannot crash sibling
+  ---
+  duration_ms: 2.530777
+  type: 'test'
+  ...
+# Subtest: object full text cannot crash sibling
+ok 17 - object full text cannot crash sibling
+  ---
+  duration_ms: 0.188545
+  type: 'test'
+  ...
+# Subtest: missing proposition on both sides cannot match
+ok 18 - missing proposition on both sides cannot match
+  ---
+  duration_ms: 0.236217
+  type: 'test'
+  ...
+# Subtest: blank proposition on both sides cannot match
+ok 19 - blank proposition on both sides cannot match
+  ---
+  duration_ms: 0.194193
+  type: 'test'
+  ...
+# Subtest: required dissent missing on both sides cannot match
+ok 20 - required dissent missing on both sides cannot match
+  ---
+  duration_ms: 0.246463
+  type: 'test'
+  ...
+# Subtest: nonboolean dissent requirement cannot silently bypass
+ok 21 - nonboolean dissent requirement cannot silently bypass
+  ---
+  duration_ms: 0.187814
+  type: 'test'
+  ...
+# Subtest: missing citation identifier cannot match malformed record
+ok 22 - missing citation identifier cannot match malformed record
+  ---
+  duration_ms: 1.194917
+  type: 'test'
+  ...
+# Subtest: null unrelated registry row cannot destroy valid matches
+ok 23 - null unrelated registry row cannot destroy valid matches
+  ---
+  duration_ms: 0.240945
+  type: 'test'
+  ...
+# Subtest: valid no-dissent synthetic registry remains usable
+ok 24 - valid no-dissent synthetic registry remains usable
+  ---
+  duration_ms: 0.425964
+  type: 'test'
+  ...
+# Subtest: VLS preserves controller inquiry and contrary evidence on malformed citation source
+ok 25 - VLS preserves controller inquiry and contrary evidence on malformed citation source
+  ---
+  duration_ms: 2.646121
+  type: 'test'
+  ...
+# Subtest: fabricated ID
+ok 26 - fabricated ID
+  ---
+  duration_ms: 1.060694
+  type: 'test'
+  ...
+# Subtest: wrong court
+ok 27 - wrong court
+  ---
+  duration_ms: 0.176918
+  type: 'test'
+  ...
+# Subtest: wrong date
+ok 28 - wrong date
+  ---
+  duration_ms: 0.200994
+  type: 'test'
+  ...
+# Subtest: wrong jurisdiction
+ok 29 - wrong jurisdiction
+  ---
+  duration_ms: 0.339783
+  type: 'test'
+  ...
+# Subtest: wrong procedure
+ok 30 - wrong procedure
+  ---
+  duration_ms: 0.25118
+  type: 'test'
+  ...
+# Subtest: wrong issue
+ok 31 - wrong issue
+  ---
+  duration_ms: 0.15186
+  type: 'test'
+  ...
+# Subtest: fabricated quotation
+ok 32 - fabricated quotation
+  ---
+  duration_ms: 0.142346
+  type: 'test'
+  ...
+# Subtest: unsupported proposition
+ok 33 - unsupported proposition
+  ---
+  duration_ms: 0.090828
+  type: 'test'
+  ...
+# Subtest: missing dissent
+ok 34 - missing dissent
+  ---
+  duration_ms: 1.122387
+  type: 'test'
+  ...
+# Subtest: summary only
+ok 35 - summary only
+  ---
+  duration_ms: 0.295176
+  type: 'test'
+  ...
+# Subtest: changed source bytes
+ok 36 - changed source bytes
+  ---
+  duration_ms: 0.268816
+  type: 'test'
+  ...
+# Subtest: stale status
+ok 37 - stale status
+  ---
+  duration_ms: 0.081884
+  type: 'test'
+  ...
+# Subtest: party argument
+ok 38 - party argument
+  ---
+  duration_ms: 0.060061
+  type: 'test'
+  ...
+# Subtest: valid synthetic match preserved with invalid sibling
+ok 39 - valid synthetic match preserved with invalid sibling
+  ---
+  duration_ms: 0.094683
+  type: 'test'
+  ...
+# Subtest: ambiguous registry blocks
+ok 40 - ambiguous registry blocks
+  ---
+  duration_ms: 0.06601
+  type: 'test'
+  ...
+# Subtest: caller cannot override registry
+ok 41 - caller cannot override registry
+  ---
+  duration_ms: 0.086831
+  type: 'test'
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 102.9456

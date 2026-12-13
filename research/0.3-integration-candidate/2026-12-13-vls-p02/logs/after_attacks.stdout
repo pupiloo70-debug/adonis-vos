@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: missing controller must not erase independent question
+ok 1 - missing controller must not erase independent question
+  ---
+  duration_ms: 1.956048
+  type: 'test'
+  ...
+# Subtest: null row must not erase independent question
+ok 2 - null row must not erase independent question
+  ---
+  duration_ms: 0.279363
+  type: 'test'
+  ...
+# Subtest: unknown state must not erase independent question
+ok 3 - unknown state must not erase independent question
+  ---
+  duration_ms: 0.467757
+  type: 'test'
+  ...
+# Subtest: both duplicate IDs held, independent question preserved
+ok 4 - both duplicate IDs held, independent question preserved
+  ---
+  duration_ms: 0.424873
+  type: 'test'
+  ...
+# Subtest: all held is not success; dissent and citations remain
+ok 5 - all held is not success; dissent and citations remain
+  ---
+  duration_ms: 0.205671
+  type: 'test'
+  ...
+# Subtest: rule change remains blocked
+ok 6 - rule change remains blocked
+  ---
+  duration_ms: 0.361547
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 71.715382
