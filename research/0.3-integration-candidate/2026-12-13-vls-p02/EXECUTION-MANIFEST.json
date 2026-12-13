@@ -1,0 +1,236 @@
+{
+  "run_id": "VLS-P02-20261213-01",
+  "utc": "2026-12-12T23:12:15.041104+00:00",
+  "kst": "2026-12-13T08:12:15.041104+09:00",
+  "current_main_commit": "777ab4e191f9d33a78f1cb33fc457d1edaabc169",
+  "source_base_commit": "777ab4e191f9d33a78f1cb33fc457d1edaabc169",
+  "integration_reference_commit": "42122a759b1bdf9d9c4d692988ea7320cd983a72",
+  "related_paths": [
+    "research/2026-12-05-caselaw-registry-isolation/candidate/",
+    "research/0.3-local-correction.3/",
+    "research/0.3-local-correction.4/"
+  ],
+  "previous_manifest_sha256": null,
+  "previous_public_manifest_declared_sha256": "4c4d43a156429ee308b9f34acecfaf120065ff6bdc5778bd41ad03532375d5ac",
+  "previous_manifest_status": "PUBLISHED_DIGEST_ONLY_LOCAL_BYTES_NOT_VERIFIED; chain not closed",
+  "public_git_blobs": {
+    "caselaw-validator.mjs": "6a866dd4667eeded532a83a1933a91c5c28f00fd",
+    "fixture.mjs": "de224d65947c412affe645f9359d83855380563c",
+    "litigation-support.mjs": "a5362b25eca251188d72d66eaca3a35431bc5464",
+    "litigation-support.test.mjs": "ac703fea35ea7b5b810d9f9a790ec2ce7e4a8ff3",
+    "registry-isolation.test.mjs": "d1a6e50ce5a600479d6a0af9132033b0bd5ef2b0",
+    "validator.test.mjs": "8a686860fdae519743d2c3d62345521449ce21ff"
+  },
+  "before_sha256": {
+    "registry-isolation.test.mjs": "bcc0f2d87a66334d5e50b5a350d66c9cf9eba0bee12f0896efff8b2ccb0796d0",
+    "litigation-support.test.mjs": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+    "fixture.mjs": "54289d9a70346ee1dbe40c01c435a0130c8c350c15073f12433b0ce204009a0d",
+    "validator.test.mjs": "20e142f1a6277dcb1c5726807f9d7299fe0642409b3010160d08979ee19be6c6",
+    "litigation-support.mjs": "438553cea7561499c13130569d3d2bb45bece4cc3477c5bd6903190dab4a2216",
+    "issue-isolation.test.mjs": "e6e4d44103cf821b566006625838fc0996a174235452b750d8725a87517f6074",
+    "caselaw-validator.mjs": "71cb9b69d5db7b1789e48b7ca9d197e16e4795e67cb1ef11c40a2fb012dffc9c"
+  },
+  "after_sha256": {
+    "registry-isolation.test.mjs": "bcc0f2d87a66334d5e50b5a350d66c9cf9eba0bee12f0896efff8b2ccb0796d0",
+    "litigation-support.test.mjs": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+    "fixture.mjs": "54289d9a70346ee1dbe40c01c435a0130c8c350c15073f12433b0ce204009a0d",
+    "validator.test.mjs": "20e142f1a6277dcb1c5726807f9d7299fe0642409b3010160d08979ee19be6c6",
+    "litigation-support.mjs": "f5eb54cdd31628442e156ce152baa3efb92dd491e7ba2f7226daefe344d088d5",
+    "issue-isolation.test.mjs": "e6e4d44103cf821b566006625838fc0996a174235452b750d8725a87517f6074",
+    "caselaw-validator.mjs": "71cb9b69d5db7b1789e48b7ca9d197e16e4795e67cb1ef11c40a2fb012dffc9c"
+  },
+  "patch_sha256": "17903c52c85947a9a03b519ec9d3f10562e8813a002b1fe098ce47de703a9dc8",
+  "fixture": {
+    "path": "original/issue-isolation.test.mjs",
+    "sha256": "e6e4d44103cf821b566006625838fc0996a174235452b750d8725a87517f6074",
+    "synthetic_only": true
+  },
+  "environment": {
+    "node": "v22.16.0",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "direct_git": "DNS failure; connector text and exact Git blob verification"
+  },
+  "receipts": [
+    {
+      "id": "before_regression",
+      "utc": "2026-12-12T23:12:14.412624+00:00",
+      "kst": "2026-12-13T08:12:14.412624+09:00",
+      "cwd": "original",
+      "command": [
+        "node",
+        "--test",
+        "litigation-support.test.mjs",
+        "registry-isolation.test.mjs",
+        "validator.test.mjs"
+      ],
+      "command_sha256": "8634dca600f6d3c663318a39d21457bb9ff4046598be76c53b41de0f276dca56",
+      "input_sha256": {
+        "registry-isolation.test.mjs": "bcc0f2d87a66334d5e50b5a350d66c9cf9eba0bee12f0896efff8b2ccb0796d0",
+        "litigation-support.test.mjs": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+        "fixture.mjs": "54289d9a70346ee1dbe40c01c435a0130c8c350c15073f12433b0ce204009a0d",
+        "validator.test.mjs": "20e142f1a6277dcb1c5726807f9d7299fe0642409b3010160d08979ee19be6c6",
+        "litigation-support.mjs": "438553cea7561499c13130569d3d2bb45bece4cc3477c5bd6903190dab4a2216",
+        "issue-isolation.test.mjs": "e6e4d44103cf821b566006625838fc0996a174235452b750d8725a87517f6074",
+        "caselaw-validator.mjs": "71cb9b69d5db7b1789e48b7ca9d197e16e4795e67cb1ef11c40a2fb012dffc9c"
+      },
+      "stdout": "logs/before_regression.stdout",
+      "stdout_sha256": "a09b66c565469b55615c11d2b3ea7b2229a82e81ad716c7364d478d85e3e1d24",
+      "stderr": "logs/before_regression.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "counts": {
+        "tests": 41,
+        "pass": 41,
+        "fail": 0,
+        "skipped": 0
+      },
+      "expected": "all pass",
+      "actual": {
+        "tests": 41,
+        "pass": 41,
+        "fail": 0,
+        "skipped": 0
+      },
+      "reused": false
+    },
+    {
+      "id": "before_attacks",
+      "utc": "2026-12-12T23:12:14.663784+00:00",
+      "kst": "2026-12-13T08:12:14.663784+09:00",
+      "cwd": "original",
+      "command": [
+        "node",
+        "--test",
+        "issue-isolation.test.mjs"
+      ],
+      "command_sha256": "5a981ecb672f1b14baa081c910bc747f32f28a4715bafebefcb23fd664899bf6",
+      "input_sha256": {
+        "registry-isolation.test.mjs": "bcc0f2d87a66334d5e50b5a350d66c9cf9eba0bee12f0896efff8b2ccb0796d0",
+        "litigation-support.test.mjs": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+        "fixture.mjs": "54289d9a70346ee1dbe40c01c435a0130c8c350c15073f12433b0ce204009a0d",
+        "validator.test.mjs": "20e142f1a6277dcb1c5726807f9d7299fe0642409b3010160d08979ee19be6c6",
+        "litigation-support.mjs": "438553cea7561499c13130569d3d2bb45bece4cc3477c5bd6903190dab4a2216",
+        "issue-isolation.test.mjs": "e6e4d44103cf821b566006625838fc0996a174235452b750d8725a87517f6074",
+        "caselaw-validator.mjs": "71cb9b69d5db7b1789e48b7ca9d197e16e4795e67cb1ef11c40a2fb012dffc9c"
+      },
+      "stdout": "logs/before_attacks.stdout",
+      "stdout_sha256": "21ba8a5624cdd60cdc222ba1204633e615865c879978f112a8cbeee3d65b72ff",
+      "stderr": "logs/before_attacks.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 1,
+      "counts": {
+        "tests": 6,
+        "pass": 1,
+        "fail": 5,
+        "skipped": 0
+      },
+      "expected": "5 attacks fail before patch; all other runs pass",
+      "actual": {
+        "tests": 6,
+        "pass": 1,
+        "fail": 5,
+        "skipped": 0
+      },
+      "reused": false
+    },
+    {
+      "id": "after_attacks",
+      "utc": "2026-12-12T23:12:14.781159+00:00",
+      "kst": "2026-12-13T08:12:14.781159+09:00",
+      "cwd": "candidate",
+      "command": [
+        "node",
+        "--test",
+        "issue-isolation.test.mjs"
+      ],
+      "command_sha256": "5a981ecb672f1b14baa081c910bc747f32f28a4715bafebefcb23fd664899bf6",
+      "input_sha256": {
+        "registry-isolation.test.mjs": "bcc0f2d87a66334d5e50b5a350d66c9cf9eba0bee12f0896efff8b2ccb0796d0",
+        "litigation-support.test.mjs": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+        "fixture.mjs": "54289d9a70346ee1dbe40c01c435a0130c8c350c15073f12433b0ce204009a0d",
+        "validator.test.mjs": "20e142f1a6277dcb1c5726807f9d7299fe0642409b3010160d08979ee19be6c6",
+        "litigation-support.mjs": "f5eb54cdd31628442e156ce152baa3efb92dd491e7ba2f7226daefe344d088d5",
+        "issue-isolation.test.mjs": "e6e4d44103cf821b566006625838fc0996a174235452b750d8725a87517f6074",
+        "caselaw-validator.mjs": "71cb9b69d5db7b1789e48b7ca9d197e16e4795e67cb1ef11c40a2fb012dffc9c"
+      },
+      "stdout": "logs/after_attacks.stdout",
+      "stdout_sha256": "0a0d5a9d920b20d22ae98326ee5e7b66069fd745b2bc5409e85c6bc5c6ef9a25",
+      "stderr": "logs/after_attacks.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      },
+      "expected": "all pass",
+      "actual": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      },
+      "reused": false
+    },
+    {
+      "id": "after_regression",
+      "utc": "2026-12-12T23:12:14.895883+00:00",
+      "kst": "2026-12-13T08:12:14.895883+09:00",
+      "cwd": "candidate",
+      "command": [
+        "node",
+        "--test",
+        "litigation-support.test.mjs",
+        "registry-isolation.test.mjs",
+        "validator.test.mjs"
+      ],
+      "command_sha256": "8634dca600f6d3c663318a39d21457bb9ff4046598be76c53b41de0f276dca56",
+      "input_sha256": {
+        "registry-isolation.test.mjs": "bcc0f2d87a66334d5e50b5a350d66c9cf9eba0bee12f0896efff8b2ccb0796d0",
+        "litigation-support.test.mjs": "a1678b9661b3eb185ff2fdf3990a4b67a0b253b0964c4993348c106d49f2d6cd",
+        "fixture.mjs": "54289d9a70346ee1dbe40c01c435a0130c8c350c15073f12433b0ce204009a0d",
+        "validator.test.mjs": "20e142f1a6277dcb1c5726807f9d7299fe0642409b3010160d08979ee19be6c6",
+        "litigation-support.mjs": "f5eb54cdd31628442e156ce152baa3efb92dd491e7ba2f7226daefe344d088d5",
+        "issue-isolation.test.mjs": "e6e4d44103cf821b566006625838fc0996a174235452b750d8725a87517f6074",
+        "caselaw-validator.mjs": "71cb9b69d5db7b1789e48b7ca9d197e16e4795e67cb1ef11c40a2fb012dffc9c"
+      },
+      "stdout": "logs/after_regression.stdout",
+      "stdout_sha256": "8766e9b57c75c1a4ebfab2513229a83657974594174d244eee49140089018920",
+      "stderr": "logs/after_regression.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "counts": {
+        "tests": 41,
+        "pass": 41,
+        "fail": 0,
+        "skipped": 0
+      },
+      "expected": "all pass",
+      "actual": {
+        "tests": 41,
+        "pass": 41,
+        "fail": 0,
+        "skipped": 0
+      },
+      "reused": false
+    }
+  ],
+  "status": "LOCAL_CANDIDATE",
+  "rollback": false,
+  "rollback_reason": null,
+  "retest_receipts": [
+    "after_attacks",
+    "after_regression"
+  ],
+  "previous_results_reused": false,
+  "unexecuted": [
+    "CentralCore 24",
+    "correction3 Python 132",
+    "bridge 14",
+    "integration 33",
+    "audit 35",
+    "guard 68"
+  ],
+  "scope": "local synthetic only; no public write, deployment, approval or case data; no rule change"
+}
