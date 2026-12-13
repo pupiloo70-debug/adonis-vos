@@ -1,0 +1,21 @@
+import {createSyntheticValidator} from './caselaw-validator.mjs';
+const str=x=>typeof x==='string'&&x.trim().length>0;
+const arr=x=>Array.isArray(x);
+export function createLitigationSupport(records){
+ const validate=createSyntheticValidator(records);
+ return function review(raw){
+  if(typeof raw!=='string'||Buffer.byteLength(raw)>1000000)throw Error('INVALID_JSON_INPUT');
+  const p=JSON.parse(raw);
+  if(!p||p.synthetic!==true||!['ADVOCACY','INDEPENDENT_REVIEW'].includes(p.role)||!arr(p.issues)||!arr(p.citations)||!arr(p.counterevidence)||!p.counterevidence.every(str)||!['PENDING','WON','LOST'].includes(p.outcome))throw Error('INVALID_SYNTHETIC_PROJECT');
+  if(p.requested_enforcement===true||p.requested_rule_change===true)throw Error('OUT_OF_SCOPE');
+  const seen=new Set();
+  const rows=p.issues.map(i=>{
+   if(!i||!str(i.id)||seen.has(i.id)||!str(i.question)||!str(i.controller)||!['AVAILABLE','NOT_PROVIDED','UNKNOWN'].includes(i.access)||!['REPORTED','VERIFIED','UNKNOWN'].includes(i.fact_status)||!['PENDING','REPORTED','VERIFIED'].includes(i.correction))throw Error('INVALID_ISSUE');
+   seen.add(i.id);
+   const verified=i.access==='AVAILABLE'&&i.fact_status==='VERIFIED'&&i.correction==='VERIFIED'&&i.independent_review===true;
+   return {id:i.id,question:i.question,controller:i.controller,access:i.access,fact_status:i.fact_status,correction:i.correction,independent_review:i.independent_review===true,verification_status:verified?'SYNTHETIC_CRITERIA_MET':'OPEN',next_action:verified?'RETAIN_REVIEW_RECORD':i.access!=='AVAILABLE'?'PREPARE_CONTROLLER_EXPLANATION_REQUEST':'REVIEW_FACTS_AND_DUTIES',adverse_inference:'NOT_ADJUDICATED'};
+  });
+  const citations=validate(p.citations);
+  return {schema:'VLS-SYNTHETIC-RESEARCH/0.1',role:p.role,objective:p.role==='ADVOCACY'?'PURSUE_LAWFUL_FAVORABLE_OUTCOME':'INDEPENDENT_EVIDENCE_REVIEW',outcome:p.outcome,rows,citations,counterevidence:p.counterevidence,remedy_status:'REQUIRES_SEPARATE_REVIEW',real_citation_authorized:false,filing_authorized:false,legal_liability:'NOT_ADJUDICATED',total_score:null};
+ };
+}
