@@ -1,0 +1,37 @@
+{
+  "schema": "SGP-QSV-LOCAL-RESEARCH-RECEIPT-1.0",
+  "record": "VOS03-VC-PURPOSE-20261226",
+  "date": "2026-12-26",
+  "status": "LOCAL_SYNTHETIC_TESTS_PASSED",
+  "python": "3.12.16",
+  "command": "python3 -m unittest discover -s tests -v",
+  "tests": {
+    "passed": 38,
+    "failed": 0,
+    "total": 38,
+    "existing_candidate_rerun": 20,
+    "new_vc06": 18
+  },
+  "code_execution_performed": true,
+  "actual_case_data_used": false,
+  "existing_repo_accessed": false,
+  "existing_regression_executed": false,
+  "independent_r2_review": false,
+  "r3_approval_granted": false,
+  "centralcore_integrated": false,
+  "operational_deployment_verified": false,
+  "github_published": false,
+  "website_published": false,
+  "total_score": null,
+  "legal_authority_claimed": false,
+  "notes": "Standalone synthetic rerun of unchanged REV-A code. Supplied image wording confirmed in provenance; actual case inputs not used in tests. No official historical rule or individual legal application verified. No repo-wide regression.",
+  "revision": "REV-B",
+  "case_source_verification": {
+    "retention_rule_2019": false,
+    "later_retention_rule_and_transition": false,
+    "disposal_date": false,
+    "court_reasoning": false,
+    "submitted_regulation_image_wording_confirmed": true,
+    "official_history_and_2019_application_verified": false
+  }
+}
