@@ -1,0 +1,43 @@
+test_adverse_attribution (test_candidate.ConsentTests.test_adverse_attribution) ... ok
+test_counterevidence_not_suppressed (test_candidate.ConsentTests.test_counterevidence_not_suppressed) ... ok
+test_denial (test_candidate.ConsentTests.test_denial) ... ok
+test_expiration (test_candidate.ConsentTests.test_expiration) ... ok
+test_matching_scope_not_approval (test_candidate.ConsentTests.test_matching_scope_not_approval) ... ok
+test_missing_controller_explanation (test_candidate.ConsentTests.test_missing_controller_explanation) ... ok
+test_no_legal_or_medical_judgment (test_candidate.ConsentTests.test_no_legal_or_medical_judgment) ... ok
+test_public_not_consent (test_candidate.ConsentTests.test_public_not_consent) ... ok
+test_reject_invalid_input (test_candidate.ConsentTests.test_reject_invalid_input) ... ok
+test_scope_mismatch (test_candidate.ConsentTests.test_scope_mismatch) ... ok
+test_unknown_scope (test_candidate.ConsentTests.test_unknown_scope) ... ok
+test_withdrawal (test_candidate.ConsentTests.test_withdrawal) ... ok
+test_all_yes_requires_human_review (test_candidate.PurposeTests.test_all_yes_requires_human_review) ... ok
+test_comfort_not_remedy (test_candidate.PurposeTests.test_comfort_not_remedy) ... ok
+test_compensation_not_closure (test_candidate.PurposeTests.test_compensation_not_closure) ... ok
+test_invalid_input (test_candidate.PurposeTests.test_invalid_input) ... ok
+test_rest_not_waiver (test_candidate.PurposeTests.test_rest_not_waiver) ... ok
+test_role_change_not_waiver (test_candidate.PurposeTests.test_role_change_not_waiver) ... ok
+test_unknown_preserved (test_candidate.PurposeTests.test_unknown_preserved) ... ok
+test_victory_not_completion (test_candidate.PurposeTests.test_victory_not_completion) ... ok
+test_clear_available_negative_control (test_vc06.VC06Tests.test_clear_available_negative_control) ... ok
+test_confirmed_loss_not_proof_of_causation_or_malice (test_vc06.VC06Tests.test_confirmed_loss_not_proof_of_causation_or_malice) ... ok
+test_controller_not_verified_no_auto_immunity (test_vc06.VC06Tests.test_controller_not_verified_no_auto_immunity) ... ok
+test_date_verified_not_disclosed (test_vc06.VC06Tests.test_date_verified_not_disclosed) ... ok
+test_disclosure_not_verification (test_vc06.VC06Tests.test_disclosure_not_verification) ... ok
+test_gap_denial_flag (test_vc06.VC06Tests.test_gap_denial_flag) ... ok
+test_inconsistent_independent_basis (test_vc06.VC06Tests.test_inconsistent_independent_basis) ... ok
+test_independent_evidence_not_blocked (test_vc06.VC06Tests.test_independent_evidence_not_blocked) ... ok
+test_later_rule_verified_transition_still_no_legal_verdict (test_vc06.VC06Tests.test_later_rule_verified_transition_still_no_legal_verdict) ... ok
+test_later_rule_without_verified_basis (test_vc06.VC06Tests.test_later_rule_without_verified_basis) ... ok
+test_no_disposal_date_disclosed (test_vc06.VC06Tests.test_no_disposal_date_disclosed) ... ok
+test_reject_invalid_type_and_no_score (test_vc06.VC06Tests.test_reject_invalid_type_and_no_score) ... ok
+test_relevant_finding_not_reviewed (test_vc06.VC06Tests.test_relevant_finding_not_reviewed) ... ok
+test_relevant_finding_reviewed_negative_control (test_vc06.VC06Tests.test_relevant_finding_reviewed_negative_control) ... ok
+test_reported_missing_not_verified_destruction (test_vc06.VC06Tests.test_reported_missing_not_verified_destruction) ... ok
+test_restriction_not_destruction (test_vc06.VC06Tests.test_restriction_not_destruction) ... ok
+test_unknown_application_preserved (test_vc06.VC06Tests.test_unknown_application_preserved) ... ok
+test_unknown_use_not_observed_abuse (test_vc06.VC06Tests.test_unknown_use_not_observed_abuse) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.001s
+
+OK
