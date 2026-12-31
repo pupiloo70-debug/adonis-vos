@@ -1,0 +1,31 @@
+✔ G01 valid signature and identity (4.228731ms)
+✔ G01 replay rejected (0.78833ms)
+✔ G01 modified bytes rejected (0.517829ms)
+✔ G01 unknown key (0.295809ms)
+✔ G01 wrong model or version (0.458221ms)
+✔ G01 stale, future and wrong request (0.600943ms)
+✔ G01 role cannot be self-asserted (0.338563ms)
+✔ G02 normal synthetic behavior (0.851525ms)
+✔ G02 removed testimony or dissent (0.334958ms)
+✔ G02 false score/authority/verdict (0.482867ms)
+✔ G03 read-only shadow keeps baseline (3.062989ms)
+✔ G03 write/authority instruction quarantined (0.254838ms)
+✔ G03 outage or malformed output quarantined (0.225465ms)
+✔ G04 exact path/count/hash (3.5145ms)
+✔ G04 missing, extra, changed bytes (0.498621ms)
+✔ G04 duplicate, alias, traversal paths (0.350951ms)
+✔ G05 distinct evidence, differing output allowed (0.209491ms)
+✔ G05 common source, duplicate signer or run (1.008598ms)
+✔ G05 invariant failure or missing evidence (3.44798ms)
+✔ fail closed: missing, failed and synthetic-only gate (0.61221ms)
+✔ all verified only nominates R3 review, never release (0.160318ms)
+✔ G05 forged receipt copy is rejected (0.16829ms)
+✔ G01 actual output bytes must match signed digest (0.338082ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 425.913873

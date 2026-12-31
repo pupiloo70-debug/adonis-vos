@@ -1,0 +1,6 @@
+f8ba36bb0724da1234440a24a7f246035bb0a5f38bf66f5b85ed6e4c31a1c554  ./.github/workflows/adonis-external-model-security.yml
+0557df09f11bf903d18571ff58234d8ac7de82d6cdd0ab1d8c23fe03b54ddb55  ./research/2027-01-01-external-model-security/README.md
+d86876491d012908082d0f8ea1911b65ce169da5da4bb38e82725c0a5714844b  ./research/2027-01-01-external-model-security/execution.log
+b59417f5b95fbd4c30bfbc93e38a1724b072cc9beb0a10595e74b91e299e4d27  ./research/2027-01-01-external-model-security/gate.mjs
+ddbbe620679c0dfa9ecf469e9576e86fcd36d49e58b4fc435795863e3520e225  ./research/2027-01-01-external-model-security/gate.test.mjs
+99f354b515ce8697e227fbd6dcba8b861bc92235c59a5ba1e3f3b6e682aa567e  ./research/2027-01-01-external-model-security/status.json
