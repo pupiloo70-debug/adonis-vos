@@ -50,13 +50,14 @@ async function pool(items,n,fn){let i=0;const results=[];await Promise.all(Array
     const state=await page.evaluate(()=>{
      const root=document.documentElement;
      const anchors=[...document.querySelectorAll('a[href],link[href],script[src],img[src],iframe[src],source[src],video[src]')].map(e=>({tag:e.tagName,u:e.href||e.src,raw:e.getAttribute('href')||e.getAttribute('src'),choice:!!e.closest('.language-menu,.language-directory,[data-sgp-language-choice]'),download:e.hasAttribute('download'),original:e.hasAttribute('data-sgp-original-view')}));
-     return {navVersion:new URL(document.querySelector('script[src*="/assets/language-navigation.js"]')?.src||location.href).searchParams.get('v'),sourceContent:document.querySelector('#file-content')?.textContent??null,lang:window.SGP_I18N.language,charset:document.characterSet,body:root.dataset.sgpBodyTranslation||null,title:document.title,chooser:!!document.querySelector('.language-switcher,.language-directory'),saved:localStorage.getItem('sgp-qsv-language'),links:anchors,mojibake:document.body.innerText.includes('\uFFFD')};
+     return {caseIdPresent:[...document.querySelectorAll('main span')].some(e=>e.textContent.trim()==='#2023헌바420'),navVersion:new URL(document.querySelector('script[src*="/assets/language-navigation.js"]')?.src||location.href).searchParams.get('v'),sourceContent:document.querySelector('#file-content')?.textContent??null,lang:window.SGP_I18N.language,charset:document.characterSet,body:root.dataset.sgpBodyTranslation||null,title:document.title,chooser:!!document.querySelector('.language-switcher,.language-directory'),saved:localStorage.getItem('sgp-qsv-language'),links:anchors,mojibake:document.body.innerText.includes('\uFFFD')};
     });
     const effective=canonicalPath(new URL(page.url()).pathname), gateway=/^\/(en|ja|zh|es|fr|de)\/$/.test(c.path);
     const expectedEffective=gateway&&c.path!==('/'+c.lang+'/')?(c.lang==='ko'?'/':'/'+c.lang+'/'):c.path;
     if(effective!==expectedEffective)item.errors.push('unexpected effective route '+effective);
     if(state.navVersion!==navVersion)item.errors.push('live source version changed or stale asset');
     if(c.path==='/text-reader/'&&state.sourceContent!==sampleText)item.errors.push('reader source bytes rendered differently');
+    if(c.path==='/records/lp728/constitutional-review-20261018/analysis/'&&!state.caseIdPresent)item.errors.push('protected case identifier changed');
     if(state.charset.toUpperCase()!=='UTF-8')item.errors.push('charset '+state.charset);
     if(state.lang!==c.lang||state.saved!==c.lang)item.errors.push('language preference mismatch');
     if(!state.chooser)item.errors.push('language selector absent');
