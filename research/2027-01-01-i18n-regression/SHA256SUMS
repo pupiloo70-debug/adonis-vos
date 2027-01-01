@@ -4,7 +4,7 @@ c3c8bdaabde773b01da7f2261ba80aafa647f6788cfdb853204d784a0c9e130b  research/2027-
 aadcc907f79c6cf17acc7d31065be340eac5ea9b580d2736ee9ac46dc2564aa3  .github/workflows/adonis-i18n-regression.yml
 d6f319b0d59ff8a95fa42af7908fa3076a4378f598a9ab5fa0ba5f8881b5a7f3  research/2027-01-01-i18n-regression/test_browser_v2.cjs
 fcba7e22af897f39ff935c231a9369f02b58dcef90e1d993b20a7d5e21550328  research/2027-01-01-i18n-regression/BROWSER-DIAGNOSIS.md
-17da4d853c24fe9c56fb59fb5a0f44b7c5fab8ae470ab64e11035f88381759c9  research/2027-01-01-i18n-regression/live-inventory.json
-0a7f78b19a9058bb9c7f5f41bca7f8fcc37442fa8820f9c5959d660af68d432c  research/2027-01-01-i18n-regression/test-live.cjs
-7462e3df492b59ba228352f766c855dab1c3df94d005c841c04dd5c05e920ee2  research/2027-01-01-i18n-regression/LIVE-QA.md
 10b9200723b7010ff7d5413666cf7191344f9effa2c614646d253fb64d2360c2  .github/workflows/adonis-i18n-live.yml
+273faa01f06f9e0fe2d711ce54f02eff350401f399be8d23a6b0348f57ac074d  research/2027-01-01-i18n-regression/live-inventory.json
+ed961831399cdeb7e668f387797c783c983d03403f75ccd4bc2206bf49d21ba0  research/2027-01-01-i18n-regression/test-live.cjs
+f3098dbcd9ecf146a4df0bbaa347f88a780b9348de2eb2f743184479fd990107  research/2027-01-01-i18n-regression/LIVE-QA.md
