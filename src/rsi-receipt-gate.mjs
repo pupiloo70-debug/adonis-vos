@@ -47,7 +47,7 @@ export function observeRuntime(){
     if(git('status','--porcelain','--untracked-files=all'))return null;
     const commit=git('rev-parse','HEAD'),tree=git('rev-parse','HEAD^{tree}');
     if(!/^[0-9a-f]{40}$/.test(commit)||!/^[0-9a-f]{40}$/.test(tree))return null;
-    const manifest=readFileSync(resolve(root,'research/0.3-integration-candidate/2027-01-02-rsi-receipt/SHA256SUMS'));
+    const manifest=readFileSync(resolve(root,'research/0.3-integration-candidate/2027-01-02-ct045-routing/SHA256SUMS'));
     for(const line of manifest.toString('utf8').trim().split('\n')){
       const match=/^([0-9a-f]{64})  ([a-zA-Z0-9_.\/-]+)$/.exec(line);
       if(!match||match[2].startsWith('/')||match[2].split('/').includes('..')||sha(readFileSync(resolve(root,match[2])))!==match[1])return null;

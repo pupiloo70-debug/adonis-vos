@@ -5,7 +5,7 @@ import {parseSyntheticPolicy,observeRuntime,issueChallenge,checkReceipt,receiptH
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const CAPABILITIES=['SOURCE_REVIEW','COUNTEREXAMPLE_REVIEW','LOCAL_RULE_EVALUATION','SYNTHETIC_REVIEW_03'];
 export class CentralCore {
-  #agents=new Map(); #tasks=new Map(); #limits; #rsiPolicy;
+  #agents=new Map(); #tasks=new Map(); #limits; #rsiPolicy; #ctLedger=new Map();
   constructor({maxAgents=4,maxTasks=16,syntheticRsiPolicy=null}={}) {
     if(!Number.isSafeInteger(maxAgents)||maxAgents<1||maxAgents>8||!Number.isSafeInteger(maxTasks)||maxTasks<1||maxTasks>100)throw Error('INVALID_LIMITS');
     this.#limits={maxAgents,maxTasks};
@@ -55,7 +55,8 @@ export class CentralCore {
       const {runReview,VERSION:version}=await import('./research03.mjs');
       if(a.state!=='ACTIVE')throw Error('AGENT_SUSPENDED');
       const before=this.#rsiPolicy?observeRuntime():null;
-      const result=runReview(raw);
+      const candidateLedger=structuredClone(this.#ctLedger);
+      const result=runReview(raw,candidateLedger);
       const after=this.#rsiPolicy?observeRuntime():null;
       const runtime=before&&after&&receiptHash(before)===receiptHash(after)?after:null;
       const receipt={task_id:id,agent_id:a.id,adapter_version:version,
@@ -66,11 +67,13 @@ export class CentralCore {
         inputSha:receipt.input_sha256,outputSha:receipt.output_sha256,stageReceiptsSha:digest(result.receipts)});
       t.rsi={gate,challenge,consumed:false,attempts:[]};
       receipt.rsi_gate=structuredClone(gate); // local execution success is not verification or closure
+      this.#ctLedger=candidateLedger;
       t.state='SUCCEEDED'; t.receipt=receipt;
       return {result,receipt:structuredClone(receipt),rsi:structuredClone(t.rsi)};
     } catch(e) {
       t.state='FAILED';
       if(e.stageReceipts)t.stage_receipts=structuredClone(e.stageReceipts);
+      t.failure={status:'HOLD',code:typeof e.message==='string'?e.message.slice(0,120):'RESEARCH_FAILURE',input_sha256:typeof raw==='string'&&Buffer.byteLength(raw)<=2097152?createHash('sha256').update(raw).digest('hex'):null,automatic_fallback:false};
       throw e;
     }
   }
