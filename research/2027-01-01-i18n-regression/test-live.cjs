@@ -2,9 +2,11 @@
 const fs=require('node:fs');
 const {createHash}=require('node:crypto');
 const {chromium}=require('playwright');
+const {blocked,safeMessage,safeFetch}=require('./privacy-guard.cjs');
 const expected=JSON.parse(fs.readFileSync(process.argv[2]||'live-inventory.json','utf8'));
 const langs=['ko','en','ja','zh','es','fr','de'];
 const origin=expected.site;
+if(origin!=='https://sgp-qsv-archive.pupiloo70.chatgpt.site'||blocked(JSON.stringify(expected)))throw Error('Inventory origin or privacy check failed');
 const route=(p)=>{try{p=decodeURI(p)}catch{};return p.replace(/\/index\.html$/,'/');};
 const clean=(u)=>{const p=new URL(u);p.hash='';return p.href;};
 const output=process.env.LIVE_REPORT||'live-report.json';
@@ -34,21 +36,21 @@ async function untranslatedBody(page){
 }
 
 (async()=>{
- const response=await fetch(origin+'/assets/language-coverage.json',{signal:AbortSignal.timeout(30000)});
+ const response=await safeFetch(origin+'/assets/language-coverage.json',{signal:AbortSignal.timeout(30000)});
  if(!response.ok)throw Error('coverage manifest HTTP '+response.status);
  const coverage=await response.json();
  const current=new Map(coverage.pages.map(x=>[x.path,x]));
  const alias=new Map([...current.keys()].filter(x=>x.endsWith('.html')).map(x=>[x.slice(0,-5),x]));
  const canonicalPath=p=>alias.get(route(p).replace(/\/$/,''))||route(p);
- const navResponse=await fetch(origin+'/assets/language-navigation.js',{signal:AbortSignal.timeout(30000)});
+ const navResponse=await safeFetch(origin+'/assets/language-navigation.js',{signal:AbortSignal.timeout(30000)});
  if(!navResponse.ok)throw Error('live navigation HTTP '+navResponse.status);
  const navVersion=createHash('sha256').update(Buffer.from(await navResponse.arrayBuffer())).digest('hex').slice(0,16);
- const indexResponse=await fetch(origin+'/assets/text-records.json',{signal:AbortSignal.timeout(30000)});
+ const indexResponse=await safeFetch(origin+'/assets/text-records.json',{signal:AbortSignal.timeout(30000)});
  if(!indexResponse.ok)throw Error('text record index HTTP '+indexResponse.status);
  const textIndex=await indexResponse.json();
  const sample=Object.keys(textIndex).find(k=>/\.txt$/i.test(k)&&textIndex[k].size>0&&textIndex[k].size<20000);
  if(!sample)throw Error('no bounded text-reader sample');
- const sampleResponse=await fetch(new URL(sample,origin),{signal:AbortSignal.timeout(30000)});
+ const sampleResponse=await safeFetch(new URL(sample,origin),{signal:AbortSignal.timeout(30000)});
  if(!sampleResponse.ok)throw Error('sample HTTP '+sampleResponse.status);
  const sampleBytes=Buffer.from(await sampleResponse.arrayBuffer());
  if(createHash('sha256').update(sampleBytes).digest('hex')!==textIndex[sample].sha256)throw Error('live original hash mismatch');
@@ -56,19 +58,23 @@ async function untranslatedBody(page){
  const removed=expected.routes.filter(x=>!current.has(x));
  const paths=[...new Set([...expected.routes,...current.keys()])];
  const cases=paths.flatMap(path=>langs.map(lang=>({path,lang})));
+ if(blocked(JSON.stringify(expected)))throw Error('Private reference in inventory (suppressed)');
  const foundLinks=new Set(expected.links);
  const browser=await chromium.launch({headless:true});
  const contexts=await Promise.all(Array.from({length:6},()=>browser.newContext({viewport:{width:390,height:844}})));
  let next=0; const results=[];
+ let blockedRequests=0;
+ for(const ctx of contexts)await ctx.route('**/*',r=>{if(blocked(r.request().url())){blockedRequests++;return r.abort()}return r.continue()});
  await Promise.all(contexts.map(async ctx=>{
   const page=await ctx.newPage();
   while(next<cases.length){
-   const c=cases[next++],errors=[];const onError=e=>errors.push(String(e.message).slice(0,250));page.on('pageerror',onError);
+   const c=cases[next++],errors=[];const onError=e=>errors.push(safeMessage(e.message).slice(0,250));page.on('pageerror',onError);
    const item={...c,errors:[]};
    try{
     const dest=new URL(c.path,origin);dest.searchParams.set('lang',c.lang);if(c.path==='/text-reader/')dest.searchParams.set('file',sample);
     const res=await page.goto(dest.href,{waitUntil:'domcontentloaded',timeout:30000});
     if(!res||!res.ok())throw Error('HTTP '+res?.status());
+    if(blocked(await res.text())||blocked(await page.content()))item.errors.push('Private reference in public page (suppressed)');
     await page.waitForFunction(l=>window.SGP_I18N?.language===l,c.lang,{timeout:12000});
     if(c.path==='/text-reader/')await page.waitForFunction(expected=>document.getElementById('file-status')?.textContent.includes(expected),textIndex[sample].sha256,{timeout:12000});
     const state=await page.evaluate(()=>{
@@ -100,6 +106,7 @@ async function untranslatedBody(page){
      if(missing>0&&state.body!=='pending')item.errors.push('pending notice absent');
     }
     for(const a of state.links){
+     if(blocked(a.raw)||blocked(a.u)){item.errors.push('Private reference in DOM (suppressed)');continue;}
      if(!a.u||!/^https?:/.test(a.u))continue;
      const u=new URL(a.u);foundLinks.add(clean(a.u));
      if(a.tag==='A'&&u.origin===origin&&a.raw&&!a.raw.startsWith('#')&&!a.choice&&!a.download&&!a.original&&/\/$|\.html$/i.test(u.pathname)&&u.searchParams.get('lang')!==c.lang)item.errors.push('language lost: '+u.pathname);
@@ -112,8 +119,8 @@ async function untranslatedBody(page){
      });
      if(!preserved)item.errors.push('original text mutated');
     }
-   }catch(e){item.errors.push(String(e.message).slice(0,300))}
-   item.errors.push(...errors);page.off('pageerror',onError);item.errors=[...new Set(item.errors)];item.ok=item.errors.length===0;results.push(item);
+   }catch(e){item.errors.push(safeMessage(e.message).slice(0,300))}
+   item.errors.push(...errors);page.off('pageerror',onError);item.errors=[...new Set(item.errors.map(safeMessage))];item.ok=item.errors.length===0;results.push(item);
    if(results.length%50===0)fs.writeFileSync(output,JSON.stringify({status:"in_progress",expected:cases.length,cases:results},null,2));
    if(results.length%50===0)console.log('BROWSER_PROGRESS',results.length,'/',cases.length,'failed',results.filter(x=>!x.ok).length);
   }
@@ -122,6 +129,7 @@ async function untranslatedBody(page){
  const fullArticle='/news/2026-12-09-safety-and-civilizational-survival/';
  const switchResults=[];
  const switchContext=await browser.newContext({viewport:{width:390,height:844}});
+ await switchContext.route('**/*',r=>{if(blocked(r.request().url())){blockedRequests++;return r.abort()}return r.continue()});
  const switchPage=await switchContext.newPage();
  for(const lang of langs.filter(l=>l!=='ko')){
   const item={path:fullArticle,lang,ok:false,errors:[]};
@@ -138,8 +146,8 @@ async function untranslatedBody(page){
    await switchPage.reload({waitUntil:'domcontentloaded'});
    await switchPage.waitForFunction(l=>window.SGP_I18N?.language===l&&document.documentElement.dataset.sgpBodyTranslation==='complete',lang,{timeout:15000});
    if(await switchPage.locator('main').innerText().then(t=>/[가-힣]/.test(t)))item.errors.push('Korean returned after reload');
-  }catch(e){item.errors.push(String(e.message).slice(0,300))}
-  item.ok=item.errors.length===0;switchResults.push(item);
+  }catch(e){item.errors.push(safeMessage(e.message).slice(0,300))}
+  item.errors=item.errors.map(safeMessage);item.ok=item.errors.length===0;switchResults.push(item);
  }
 
  // Every newly completed page must work when language is changed midway through browsing.
@@ -166,27 +174,29 @@ async function untranslatedBody(page){
    await switchPage.reload({waitUntil:'domcontentloaded'});
    await switchPage.waitForFunction(l=>window.SGP_I18N?.language===l&&document.documentElement.dataset.sgpBodyTranslation==='complete',lang,{timeout:15000});
    if((await untranslatedBody(switchPage)).length)item.errors.push('Korean returned after reload');
-  }catch(e){item.errors.push(String(e.message).slice(0,300))}
-  item.ok=item.errors.length===0;switchResults.push(item);
+  }catch(e){item.errors.push(safeMessage(e.message).slice(0,300))}
+  item.errors=item.errors.map(safeMessage);item.ok=item.errors.length===0;switchResults.push(item);
  }
  await switchContext.close();
  console.log('ARTICLE_SWITCH_REGRESSION',JSON.stringify(switchResults));
  await browser.close();
  fs.writeFileSync(output,JSON.stringify({status:"browser_complete_links_pending",expected:cases.length,cases:results},null,2));
- const links=[...foundLinks].filter(x=>{try{const u=new URL(x);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password&&u.hostname.includes('.')&&!/^(localhost|\d+\.\d+\.\d+\.\d+)$/.test(u.hostname)}catch{return false}});
+ const links=[...foundLinks].filter(x=>{try{const u=new URL(x);return !blocked(x)&&['https:','http:'].includes(u.protocol)&&!u.username&&!u.password&&u.hostname.includes('.')&&!/^(localhost|\d+\.\d+\.\d+\.\d+)$/.test(u.hostname)}catch{return false}});
  // Collapse visitor-language query variants; keep parameters that identify actual resources.
  const unique=[...new Set(links.map(x=>{const u=new URL(x);if(u.origin===origin){u.searchParams.delete('lang');u.searchParams.delete('original')}return u.href}))];
  const linkResults=await pool(unique,10,async u=>{
   const internal=new URL(u).origin===origin;
   try{
-   let r=await fetch(u,{method:'HEAD',redirect:'follow',signal:AbortSignal.timeout(15000)});
+   let r=await safeFetch(u,{method:'HEAD',signal:AbortSignal.timeout(15000)});
    const headStatus=r.status;
-   if([403,404,405,410,501].includes(r.status)){r=await fetch(u,{headers:{Range:'bytes=0-0'},redirect:'follow',signal:AbortSignal.timeout(15000)});await r.body?.cancel()}
+   if([403,404,405,410,501].includes(r.status)){r=await safeFetch(u,{headers:{Range:'bytes=0-0'},signal:AbortSignal.timeout(15000)});await r.body?.cancel()}
+   if(internal&&new URL(u).pathname.endsWith('.json')&&r.ok){const j=await safeFetch(u,{signal:AbortSignal.timeout(15000)});if(!j.ok||blocked(await j.text()))return {url:u,internal,state:'privacy_violation'};}
    return {url:u,internal,headStatus,status:r.status,state:r.ok?'reachable':[404,410].includes(r.status)?'missing':'unverified',final:r.url};
-  }catch(e){return {url:u,internal,state:'unverified',error:String(e.message).slice(0,160)}}
+  }catch(e){return {url:u,internal,state:'unverified',error:safeMessage(e.message).slice(0,160)}}
  });
- const summary={routes:paths.length,languages:langs.length,browser_cases:cases.length,browser_pass:results.filter(x=>x.ok).length,browser_fail:results.filter(x=>!x.ok).length,removed_routes:removed,article_switch_cases:switchResults.length,article_switch_pass:switchResults.filter(x=>x.ok).length,article_switch_fail:switchResults.filter(x=>!x.ok).length,translation_pending:coverage.translation_pending,missing_static:coverage.total_missing_static_node_language_pairs,missing_foi:coverage.total_missing_foi_field_language_pairs,links:{total:linkResults.length,reachable:linkResults.filter(x=>x.state==='reachable').length,missing:linkResults.filter(x=>x.state==='missing').length,unverified:linkResults.filter(x=>x.state==='unverified').length}};
+ const summary={blocked_private_requests:blockedRequests,privacy_violations:linkResults.filter(x=>x.state==='privacy_violation').length,routes:paths.length,languages:langs.length,browser_cases:cases.length,browser_pass:results.filter(x=>x.ok).length,browser_fail:results.filter(x=>!x.ok).length,removed_routes:removed,article_switch_cases:switchResults.length,article_switch_pass:switchResults.filter(x=>x.ok).length,article_switch_fail:switchResults.filter(x=>!x.ok).length,translation_pending:coverage.translation_pending,missing_static:coverage.total_missing_static_node_language_pairs,missing_foi:coverage.total_missing_foi_field_language_pairs,links:{total:linkResults.length,reachable:linkResults.filter(x=>x.state==='reachable').length,missing:linkResults.filter(x=>x.state==='missing').length,unverified:linkResults.filter(x=>x.state==='unverified').length}};
  fs.writeFileSync(output,JSON.stringify({summary,cases:results,article_switch:switchResults,links:linkResults},null,2)+'\n');console.log('LIVE_SUMMARY',JSON.stringify(summary));
  // Partial translation is never a full release pass. Preserve visibility into infrastructure/external failures.
- if(summary.browser_fail||summary.article_switch_fail||removed.length||summary.translation_pending||summary.missing_static||summary.missing_foi||summary.links.missing||summary.links.unverified)process.exitCode=1;
-})().catch(e=>{console.error(e);process.exitCode=1});
+ if(summary.blocked_private_requests||summary.privacy_violations||summary.browser_fail||summary.article_switch_fail||removed.length||summary.translation_pending||summary.missing_static||summary.missing_foi||summary.links.missing||summary.links.unverified)process.exitCode=1;
+})().catch(e=>{console.error(safeMessage(e.message));process.exitCode=1});
+

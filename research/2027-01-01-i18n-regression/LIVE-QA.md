@@ -16,3 +16,12 @@ After v400 deployment, live Chrome exposed a second root cause: the host redirec
 
 ## v403 user-reported article translation backlog
 User reported the English menu with Korean article body on /news/2026-12-09-safety-and-civilizational-survival/. This is a missing-translation backlog, not a preference persistence issue. v403 source 63db7a564e18dd64629610ac2935b77f9e5805f8 supplies 45 exact source units in all six foreign languages and reuses identical strings across pages. Coverage: 11 aligned, 6 without Korean scoped text, 142 still pending; 80,883 static and 1,392 dynamic FOI language pairs missing. Preview Korean-to-English and English-to-Japanese actual menu transitions confirmed article main contains no Hangul, and status complete. Add a dedicated mobile 390px real-site check for all six languages: start Korean, choose language on article, scroll to end, inspect entire main and reload. A pending translation is never equivalent to a completed translation. Existing v402 actual browser 1113/1113, links 1377 reachable/49 unverified/0 missing.
+
+## Private-reference containment (2027-01-01)
+
+The public inventory excludes 24 owner-only Site addresses. The public Site source removes 112 occurrences from five HTML and five JSON files (47 distinct private-address strings, including JSON-only references). Existing public record IDs, public links and document integrity hashes remain. No owner-only document or access policy is modified.
+
+`privacy-guard.cjs` fails on any non-public ChatGPT Site hostname, including common encoded variants; checks the inventory before collection; blocks browser requests and follows link redirects manually, checking each destination before a request; scans the ten affected public resources and linked public JSON. Errors suppress private references. The explicit allowlist is only the SGP-QSV public origin; adding another Site requires review. The dedicated privacy job is separate from translation completeness.
+
+Containment is current-version remediation, not a claim of historical erasure. Earlier Git commits and published CI artifacts can retain past address strings. Do not repeat them in public logs or reports. Any history rewrite, artifact removal or private-site address/access changes require separately reviewed scope. Main remains untouched.
+

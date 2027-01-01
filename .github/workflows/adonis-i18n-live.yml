@@ -8,6 +8,19 @@ on:
 permissions:
   contents: read
 jobs:
+  privacy-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify research files
+        run: sha256sum -c research/2027-01-01-i18n-regression/SHA256SUMS
+      - name: Block private references before collection or network access
+        working-directory: research/2027-01-01-i18n-regression
+        run: node privacy-guard.cjs
   coverage-live:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -52,3 +65,4 @@ jobs:
           name: live-site-regression-report
           path: research/2027-01-01-i18n-regression/live-report.json
           if-no-files-found: warn
+
