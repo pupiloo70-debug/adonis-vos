@@ -1,0 +1,54 @@
+name: SGP-QSV i18n regression (research only)
+on:
+  push:
+    paths:
+      - 'research/2027-01-01-i18n-regression/**'
+      - '.github/workflows/adonis-i18n-regression.yml'
+  pull_request:
+    paths:
+      - 'research/2027-01-01-i18n-regression/**'
+      - '.github/workflows/adonis-i18n-regression.yml'
+permissions:
+  contents: read
+jobs:
+  python-synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify research package
+        run: sha256sum -c research/2027-01-01-i18n-regression/SHA256SUMS
+      - name: Run synthetic fixture regression
+        run: |
+          mkdir -p "$RUNNER_TEMP/i18n"
+          unzip -q research/2027-01-01-i18n-regression/i18n-test-fixture.zip -d "$RUNNER_TEMP/i18n"
+          cd "$RUNNER_TEMP/i18n"
+          python make_fixture.py
+          python test_regression.py snapshot
+  browser-synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify research package
+        run: sha256sum -c research/2027-01-01-i18n-regression/SHA256SUMS
+      - name: Install pinned browser test dependency
+        run: |
+          mkdir -p "$RUNNER_TEMP/i18n"
+          unzip -q research/2027-01-01-i18n-regression/i18n-test-fixture.zip -d "$RUNNER_TEMP/i18n"
+          cd "$RUNNER_TEMP/i18n"
+          npm install --no-save --ignore-scripts playwright@1.62.1
+          npx --no-install playwright install --with-deps chromium
+      - name: Run synthetic language browser regression
+        run: |
+          cd "$RUNNER_TEMP/i18n"
+          node test_browser.cjs snapshot
