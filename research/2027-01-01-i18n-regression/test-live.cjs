@@ -9,6 +9,26 @@ const route=(p)=>{try{p=decodeURI(p)}catch{};return p.replace(/\/index\.html$/,'
 const clean=(u)=>{const p=new URL(u);p.hash='';return p.href;};
 const output=process.env.LIVE_REPORT||'live-report.json';
 async function pool(items,n,fn){let i=0;const results=[];await Promise.all(Array.from({length:n},async()=>{while(i<items.length){const k=i++;results[k]=await fn(items[k],k)}}));return results}
+
+// Inspect actual DOM text, not only the catalog completion flag. Explicitly protected
+// original records and case identifiers remain unchanged by design.
+async function untranslatedBody(page){
+ return page.evaluate(()=>{
+  const skip='script,style,noscript,template,.sgp-language-top,.sgp-lang-guide,.sgp-lang-global-menu,.sgp-full-translation-note,.language-switcher,.language-directory,[data-source-original],[translate="no"]';
+  const scopes=window.SGP_PAGE_CATALOG?.scope==='legacy_body'?[document.body]:[...document.querySelectorAll('main,footer')];
+  const residual=[];
+  for(const el of scopes){
+   const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+   let node;while(node=walk.nextNode()){
+    const t=node.nodeValue.trim();
+    if(!/[가-힣]/.test(t)||node.parentElement?.closest(skip)||/^#?\d{2,4}[가-힣]{1,4}\d+$/.test(t))continue;
+    if(node.parentElement?.getClientRects().length)residual.push(t.slice(0,150));
+   }
+  }
+  return residual.slice(0,8);
+ });
+}
+
 (async()=>{
  const response=await fetch(origin+'/assets/language-coverage.json',{signal:AbortSignal.timeout(30000)});
  if(!response.ok)throw Error('coverage manifest HTTP '+response.status);
@@ -68,6 +88,7 @@ async function pool(items,n,fn){let i=0;const results=[];await Promise.all(Array
      item.missing=missing;item.body=state.body;
      if(missing>0&&state.body==='complete')item.errors.push('false full-translation claim');
      if(p&&missing===0&&state.body!=='complete')item.errors.push('catalog aligned but actual render not complete');
+     if(p&&missing===0){const residual=await untranslatedBody(page);if(residual.length)item.errors.push('untranslated visible body: '+JSON.stringify(residual));}
      if(missing>0&&state.body!=='pending')item.errors.push('pending notice absent');
     }
     for(const a of state.links){
@@ -109,6 +130,26 @@ async function pool(items,n,fn){let i=0;const results=[];await Promise.all(Array
    await switchPage.reload({waitUntil:'domcontentloaded'});
    await switchPage.waitForFunction(l=>window.SGP_I18N?.language===l&&document.documentElement.dataset.sgpBodyTranslation==='complete',lang,{timeout:15000});
    if(await switchPage.locator('main').innerText().then(t=>/[가-힣]/.test(t)))item.errors.push('Korean returned after reload');
+  }catch(e){item.errors.push(String(e.message).slice(0,300))}
+  item.ok=item.errors.length===0;switchResults.push(item);
+ }
+
+ // Every newly completed page must work when language is changed midway through browsing.
+ const batchRoutes=['/languages/','/memorial/hangyeol-introduction/','/ai-rule-board/corrections/','/ai-rule-board/a-r3-independent-research-20261205/sources/friday/','/ai-rule-board/approvals/'];
+ for(const path of batchRoutes)for(const lang of langs.filter(l=>l!=='ko')){
+  const item={path,lang,ok:false,errors:[]};
+  try{
+   await switchPage.goto(new URL(path+'?lang=ko',origin).href,{waitUntil:'domcontentloaded'});
+   await switchPage.waitForFunction(()=>window.SGP_I18N?.language==='ko');
+   await switchPage.locator('.language-switcher summary').first().click();
+   await switchPage.locator('.language-switcher a[href*="lang='+lang+'"]').first().click();
+   await switchPage.waitForFunction(l=>window.SGP_I18N?.language===l&&document.documentElement.dataset.sgpBodyTranslation==='complete',lang,{timeout:15000});
+   await switchPage.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+   const residual=await untranslatedBody(switchPage);
+   if(residual.length)item.errors.push('Korean text after switch and scroll: '+JSON.stringify(residual));
+   await switchPage.reload({waitUntil:'domcontentloaded'});
+   await switchPage.waitForFunction(l=>window.SGP_I18N?.language===l&&document.documentElement.dataset.sgpBodyTranslation==='complete',lang,{timeout:15000});
+   if((await untranslatedBody(switchPage)).length)item.errors.push('Korean returned after reload');
   }catch(e){item.errors.push(String(e.message).slice(0,300))}
   item.ok=item.errors.length===0;switchResults.push(item);
  }
