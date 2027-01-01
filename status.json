@@ -1,0 +1,43 @@
+{
+  "id": "RSI-QA-I18N-001",
+  "revision": "2027-01-01-v399",
+  "source_commit": "6e60920df06b7c0fbe3daf75efbbe059d6c16d45",
+  "published_version": 399,
+  "source_hashes": {
+    "scripts/i18n_pipeline.py": "bc3df25731da831a07d4d741bf2494210f5d192817b81e3182ad3775989b55d7",
+    "scripts/prepare_i18n_publish.py": "231a9ae2c96c540d3d26609f9b39395094a5ec9c3c41b7df9c6925a3a46ec305",
+    "scripts/audit_language_coverage.py": "650438484a1590cbb24ce12752fb54689b7e5a7d72d8b0285490aaeade970aca",
+    "scripts/test_language_navigation.mjs": "6f74160a00aca13cbf8a573b900a18f47799084c07752ab9df319e79a322ccd4",
+    "dist/assets/language-navigation.js": "b6ef1a24f26ff7f723a70cfd6030129e66b6c1264e2eb4191cd3d2e1e63ee330"
+  },
+  "historical_zip_sha256": "96c53e5cc1acab5e32e1c8a4e94c5d6f0937ad76c7e604db91d92fde39e0a843",
+  "full_source_python": {
+    "pass": 12,
+    "fail": 0,
+    "static_url_assertions": 1141,
+    "structural_errors": 0
+  },
+  "synthetic_snapshot_python": {
+    "pass": 12,
+    "fail": 0,
+    "pages": 3
+  },
+  "browser": {
+    "state": "NOT_RUN",
+    "planned": 66,
+    "cause": "Chromium executable missing locally; corrected browser fixture provided for hosted CI"
+  },
+  "coverage": {
+    "scope": "Korean visible static text (main/footer, legacy body fallback), document titles and aria-label/title/alt/placeholder attributes, and FOI dynamic registry fields; original downloadable files, other dynamic UI and translation quality require further QA.",
+    "total_pages": 159,
+    "all_six_catalog_aligned": 9,
+    "no_korean_text_in_scope": 6,
+    "translation_pending": 144,
+    "total_missing_static_node_language_pairs": 81213,
+    "total_missing_foi_field_language_pairs": 1392
+  },
+  "github_ci": "NOT_RUN",
+  "independent_r2": "NOT_RUN",
+  "centralcore_integration": "HOLD",
+  "total_score": null
+}
