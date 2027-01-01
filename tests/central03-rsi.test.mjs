@@ -3,17 +3,22 @@ import assert from 'node:assert/strict';
 import {generateKeyPairSync,createHash,sign} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {provisionSyntheticRsiStore} from '../src/rsi-trust-store.mjs';
 import {CentralCore} from '../src/agents.mjs';
 import {syntheticInput,assignedCore} from '../examples/central03.mjs';
 import {receiptSigningBytes} from '../src/rsi-receipt-gate.mjs';
 const h=s=>createHash('sha256').update(s).digest('hex');
 const task='RSI-REVIEW';
 const input=()=>JSON.stringify(syntheticInput());
+const dirs=[];test.after(()=>{for(const d of dirs)rmSync(d,{recursive:true,force:true});});
 function setup(){
  const key=generateKeyPairSync('ed25519'),raw=key.publicKey.export({format:'der',type:'spki'}).subarray(-32);
  const fingerprint=h(raw),now=Date.now();
  const policy={schema:'RSI-SYNTHETIC-TRUST/1',valid_until_ms:now+600000,keys:[{reviewer_id:'SYN-R2',fingerprint,public_key_hex:raw.toString('hex'),role:'SYNTHETIC_R2_RECEIPT_REVIEWER',valid_from_ms:now-60000,valid_until_ms:now+600000,revoked:false}]};
- const c=new CentralCore({syntheticRsiPolicy:policy});
+ const dir=mkdtempSync(join(tmpdir(),'sgp-rsi-'));dirs.push(dir);const path=join(dir,'trust.db');const {store_id}=provisionSyntheticRsiStore(path);assert.ok(store_id);const c=new CentralCore({syntheticRsiPolicy:policy,syntheticRsiStore:{path,store_id}});
  c.register({id:'SYN-EXEC',connection:'LOCAL_ADAPTER_CONFIGURED',layer:'EXECUTION',runtime_ref:'src/research03.mjs',capabilities:['SYNTHETIC_REVIEW_03']});
  c.assign({id:task,agent_id:'SYN-EXEC',capability:'SYNTHETIC_REVIEW_03'});
  const response=(challenge,edit=()=>{})=>{

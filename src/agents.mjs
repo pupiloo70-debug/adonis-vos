@@ -1,15 +1,17 @@
 import { createHash } from 'node:crypto';
 import { analyzeProject, VERSION } from './project.mjs';
-import {parseSyntheticPolicy,observeRuntime,issueChallenge,checkReceipt,receiptHash} from './rsi-receipt-gate.mjs';
+import {parseSyntheticPolicy,observeRuntime,issueChallenge,checkReceipt,receiptHash,receiptVerdict} from './rsi-receipt-gate.mjs';
+import {SyntheticRsiStore} from "./rsi-trust-store.mjs";
 // A bounded local coordinator; external LLM connections remain manual.
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const CAPABILITIES=['SOURCE_REVIEW','COUNTEREXAMPLE_REVIEW','LOCAL_RULE_EVALUATION','SYNTHETIC_REVIEW_03'];
 export class CentralCore {
-  #agents=new Map(); #tasks=new Map(); #limits; #rsiPolicy; #ctLedger=new Map();
-  constructor({maxAgents=4,maxTasks=16,syntheticRsiPolicy=null}={}) {
+  #agents=new Map(); #tasks=new Map(); #limits; #rsiPolicy; #ctLedger=new Map(); #trustStore;
+  constructor({maxAgents=4,maxTasks=16,syntheticRsiPolicy=null,syntheticRsiStore=null}={}) {
     if(!Number.isSafeInteger(maxAgents)||maxAgents<1||maxAgents>8||!Number.isSafeInteger(maxTasks)||maxTasks<1||maxTasks>100)throw Error('INVALID_LIMITS');
     this.#limits={maxAgents,maxTasks};
     this.#rsiPolicy=parseSyntheticPolicy(syntheticRsiPolicy);
+    this.#trustStore=syntheticRsiStore?new SyntheticRsiStore(syntheticRsiStore):null;
   }
   register(agent) {
     if(!agent||typeof agent.id!=='string'||!agent.id.trim()||this.#agents.has(agent.id))throw Error('INVALID_AGENT');
@@ -63,8 +65,14 @@ export class CentralCore {
         input_sha256:createHash('sha256').update(raw).digest('hex'),output_sha256:digest(result),
         executed_at:new Date().toISOString(),status:'SUCCEEDED',review_status:result.status,
         environment:'SYNTHETIC_LOCAL_NODE_PYTHON'};
-      const {gate,challenge}=issueChallenge({policy:this.#rsiPolicy,runtime,taskId:id,executorId:a.id,
+      let {gate,challenge}=issueChallenge({policy:this.#rsiPolicy,runtime,taskId:id,executorId:a.id,
         inputSha:receipt.input_sha256,outputSha:receipt.output_sha256,stageReceiptsSha:digest(result.receipts)});
+      if(challenge){
+        const saved=this.#trustStore?.issue(challenge);
+        if(saved?.reason!=='CHALLENGE_RECORDED'){
+          gate=receiptVerdict('HOLD',saved?.reason??'PERSISTENT_STORE_UNCONFIGURED');challenge=null;
+        }
+      }
       t.rsi={gate,challenge,consumed:false,attempts:[]};
       receipt.rsi_gate=structuredClone(gate); // local execution success is not verification or closure
       this.#ctLedger=candidateLedger;
@@ -78,14 +86,32 @@ export class CentralCore {
     }
   }
   // Accept a separate response only to the exact observed execution of this task.
-  verifyResearch03Receipt(id,raw) {
+  verifyResearch03Receipt(id,raw,claimedInterpretation) {
     const t=this.#tasks.get(id),a=t&&this.#agents.get(t.agent_id);
     if(!t||t.capability!=='SYNTHETIC_REVIEW_03'||t.state!=='SUCCEEDED'||!t.rsi||a?.state!=='ACTIVE')throw Error('RSI_TASK_NOT_ELIGIBLE');
     const r=t.rsi;
     if(r.attempts.length>=32)throw Error('RSI_ATTEMPT_LIMIT');
-    const verdict=checkReceipt({policy:this.#rsiPolicy,challenge:r.challenge,raw,
+    let verdict=checkReceipt({policy:this.#rsiPolicy,challenge:r.challenge,raw,
       runtime:r.challenge?observeRuntime():null,consumed:r.consumed});
-    r.attempts.push({at:new Date().toISOString(),input_sha256:typeof raw==='string'&&Buffer.byteLength(raw)<=16384?createHash('sha256').update(raw).digest('hex'):null,verdict});
+    // External interpretations/citations are never execution evidence, even with a valid signature.
+    const inputHash=typeof raw==='string'&&Buffer.byteLength(raw)<=16384?createHash('sha256').update(raw).digest('hex'):null;
+    let interpretationHash=null,citationRefs=[];
+    if(claimedInterpretation!==undefined){
+      if(typeof claimedInterpretation==='string'&&Buffer.byteLength(claimedInterpretation)<=16384){
+        interpretationHash=createHash('sha256').update(claimedInterpretation).digest('hex');
+        try{const c=JSON.parse(claimedInterpretation);if(Array.isArray(c?.nodes))citationRefs=[...new Set(c.nodes.filter(x=>typeof x==='string'&&/^SYN-[A-Za-z0-9_-]{1,64}$/.test(x)))].slice(0,32);}catch{}
+      }
+      verdict=receiptVerdict('HOLD','CLAIMED_INTERPRETATION_OR_CONSENSUS_NOT_PROOF');
+      verdict.cross_node_citation_only=true;
+    }
+    if(r.challenge){
+      const saved=this.#trustStore?.attempt(r.challenge,verdict,interpretationHash?digest([inputHash,interpretationHash]):inputHash,Date.now(),citationRefs);
+      if(saved?.reason!=='SYNTHETIC_MATCH_CONSUMED'&&saved?.reason!==verdict.reason){
+        verdict={...receiptVerdict('HOLD',saved?.reason??'PERSISTENT_STORE_UNAVAILABLE'),cross_node_citation_only:claimedInterpretation!==undefined};
+      }
+      if(verdict.status==='SYNTHETIC_SIGNED_MATCH_ONLY'&&saved?.reason!=='SYNTHETIC_MATCH_CONSUMED')verdict=receiptVerdict('HOLD','PERSISTENT_CONSUME_NOT_CONFIRMED');
+    }
+    r.attempts.push({interpretation_sha256:interpretationHash,citation_refs:citationRefs,at:new Date().toISOString(),input_sha256:typeof raw==='string'&&Buffer.byteLength(raw)<=16384?createHash('sha256').update(raw).digest('hex'):null,verdict});
     if(!r.consumed){
       r.gate=verdict;
       if(verdict.status==='SYNTHETIC_SIGNED_MATCH_ONLY')r.consumed=true;
@@ -97,9 +123,12 @@ export class CentralCore {
     const k=this.#rsiPolicy?.keys.find(x=>x.fingerprint===fingerprint);
     if(!k)throw Error('RSI_UNKNOWN_KEY');
     k.revoked=true;
+    const saved=this.#trustStore?.revoke(fingerprint);
+    if(this.#trustStore&&saved?.reason!=='KEY_REVOCATION_RECORDED'){this.#rsiPolicy=null;}
     for(const t of this.#tasks.values())if(t.rsi?.challenge){
       t.rsi.gate={...t.rsi.gate,status:'HOLD',reason:'TRUST_POLICY_CHANGED'};
     }
   }
+  inspectSyntheticRsiAudit(){return structuredClone(this.#trustStore?.inspect()??{reason:'PERSISTENT_STORE_UNCONFIGURED'});}
   snapshot(){return structuredClone({agents:[...this.#agents.values()],tasks:[...this.#tasks.values()],limits:this.#limits,external_api_calls:0,dispatch_mode:'BUILTIN_LOCAL_ONLY'});}
 }

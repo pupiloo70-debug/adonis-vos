@@ -2,6 +2,7 @@
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {runCt046} from './ct046-objective.mjs';
 import {runCt045} from './ct045-routing.mjs';
 import {runIntegratedCore} from '../research/0.2-core-guard-integration.v2/core_guard.mjs';
 import {normalizeP02SyntheticInput, P02_MAX_BYTES} from '../research/2026-12-04-friday-regression/candidate/src/p02-input-boundary.mjs';
@@ -9,7 +10,7 @@ import {runP02Research} from './p02-research-bridge.mjs';
 import {reviewControllerAccountabilityIsolated} from '../research/0.3-integration-candidate/2026-12-11-cag-p02/candidate/src/controller-accountability-gate.mjs';
 import {createLitigationSupport} from '../research/0.3-integration-candidate/2027-01-01-vls-reintegration/litigation-support.mjs';
 
-export const VERSION = '0.3-central-synthetic/20270102.2';
+export const VERSION = '0.3-central-synthetic/20270102.3';
 const schema = 'ADONIS-0.3-CONTEXT/SYNTHETIC-1';
 const scope = ['case_id','track_id','subject_id'];
 const hash = s => createHash('sha256').update(s).digest('hex');
@@ -17,7 +18,7 @@ const object = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const requireThat = (ok, code) => { if (!ok) throw Error(code); };
 const fields = (v, allowed) => object(v) && Object.keys(v).every(k => allowed.includes(k));
 const inputKeys = ['schema','synthetic','core','review'];
-const reviewKeys = [...scope,'statements','registry','citations','counterevidence','reuse','progress','gap_flags','outcome','ct045'];
+const reviewKeys = [...scope,'statements','registry','citations','counterevidence','reuse','progress','gap_flags','outcome','ct045','ct046'];
 
 function parse(raw) {
   requireThat(typeof raw === 'string' && Buffer.byteLength(raw) <= P02_MAX_BYTES, 'COMPACT_JSON_REQUIRED');
@@ -166,6 +167,9 @@ export function runReview(raw,ctLedger=new Map()) {
     const ctInput={project:p,rows,usable,review:r,now:core.now};
     const ct045=runCt045({...ctInput,ledger:ctLedger});
     receipts.ct045={status:'SUCCEEDED',review_status:ct045.status,input_sha256:hash(JSON.stringify(ctInput)),output_sha256:hash(JSON.stringify(ct045))};
+    const objectiveInput={project:p,review:r,ct045,usable};
+    const ct046=runCt046(objectiveInput);
+    receipts.ct046={status:"SUCCEEDED",review_status:ct046.candidate_status,input_sha256:hash(JSON.stringify(objectiveInput)),output_sha256:hash(JSON.stringify(ct046))};
     const blocked=litigation.citations.results.filter(v=>v.status!=='SYNTHETIC_MATCH_ONLY');
     const originalChecks=base.audit_only.correction3_execution;
     const partial=originalChecks.input_gaps.length>0 || originalChecks.results.some(v=>v.use_in_current_case==='HOLD_FOR_SCOPE_REVIEW')
@@ -191,7 +195,7 @@ export function runReview(raw,ctLedger=new Map()) {
       synthetic:true,review_only:true,production_integration:false,release_authorized:false,
       filing_authorized:false,external_api_calls:0,total_score:null,automatic_guilt:false,automatic_immunity:false,
       source_authenticated:false,dispatch:'NOT_SENT',receipts,rows,held_routes:[...heldRoutes],held_reviews:[...heldReviews],
-      context,controller,litigation,protection,ct045,blocked_citations:blocked,draft,
+      context,controller,litigation,protection,ct045,ct046,blocked_citations:blocked,draft,
       audit_only:{prior_report:base.report,original_statements:r.statements,original_citations:r.citations,original_counterevidence:r.counterevidence,
         correction3_checks:base.audit_only.correction3_execution.results,
         correction3_gaps:base.audit_only.correction3_execution.input_gaps}};
