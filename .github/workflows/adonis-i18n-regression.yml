@@ -50,5 +50,6 @@ jobs:
           npx --no-install playwright install --with-deps chromium
       - name: Run synthetic language browser regression
         run: |
+          cp research/2027-01-01-i18n-regression/test_browser_v2.cjs "$RUNNER_TEMP/i18n/test_browser_v2.cjs"
           cd "$RUNNER_TEMP/i18n"
-          node test_browser.cjs snapshot
+          node test_browser_v2.cjs snapshot

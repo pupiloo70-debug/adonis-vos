@@ -1,4 +1,6 @@
-770b3fd656203b6cffd274ded3752d22541d077c829525f03f10edc21fab6ca1  .github/workflows/adonis-i18n-regression.yml
 7b7081165a3c34b1a1578ac3db6738260ba1cfd483d165889faca75922f953f3  research/2027-01-01-i18n-regression/README.md
 113b751fcf8a46e821c9a2b16636cf8febaf04a3c80f0a9cf51a5644847c2699  research/2027-01-01-i18n-regression/status.json
 c3c8bdaabde773b01da7f2261ba80aafa647f6788cfdb853204d784a0c9e130b  research/2027-01-01-i18n-regression/i18n-test-fixture.zip
+aadcc907f79c6cf17acc7d31065be340eac5ea9b580d2736ee9ac46dc2564aa3  .github/workflows/adonis-i18n-regression.yml
+d6f319b0d59ff8a95fa42af7908fa3076a4378f598a9ab5fa0ba5f8881b5a7f3  research/2027-01-01-i18n-regression/test_browser_v2.cjs
+fcba7e22af897f39ff935c231a9369f02b58dcef90e1d993b20a7d5e21550328  research/2027-01-01-i18n-regression/BROWSER-DIAGNOSIS.md
