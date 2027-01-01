@@ -17,11 +17,15 @@ async function untranslatedBody(page){
   const skip='script,style,noscript,template,.sgp-language-top,.sgp-lang-guide,.sgp-lang-global-menu,.sgp-full-translation-note,.language-switcher,.language-directory,[data-source-original],[translate="no"]';
   const scopes=window.SGP_PAGE_CATALOG?.scope==='legacy_body'?[document.body]:[...document.querySelectorAll('main,footer')];
   const residual=[];
+  // Permit only case identifiers found in this route's exact-source catalog.
+  // Never strip arbitrary Korean text or case-like strings absent from the source.
+  const ids=new Set(Object.keys(window.SGP_PAGE_CATALOG?.dict||{}).flatMap(t=>t.match(/(?<!\d)\d{2,4}[가-힣]{1,4}\d+(?!\d)/g)||[]));
   for(const el of scopes){
    const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
    let node;while(node=walk.nextNode()){
     const t=node.nodeValue.trim();
-    if(!/[가-힣]/.test(t)||node.parentElement?.closest(skip)||/^#?\d{2,4}[가-힣]{1,4}\d+$/.test(t))continue;
+    const prose=t.replace(/(?<!\d)\d{2,4}[가-힣]{1,4}\d+(?!\d)/g,m=>ids.has(m)?'':m);
+    if(!/[가-힣]/.test(prose)||node.parentElement?.closest(skip))continue;
     if(node.parentElement?.getClientRects().length)residual.push(t.slice(0,150));
    }
   }
@@ -80,6 +84,10 @@ async function untranslatedBody(page){
     if(c.path==='/records/lp728/constitutional-review-20261018/analysis/'&&!state.caseIdPresent)item.errors.push('protected case identifier changed');
     if(state.charset.toUpperCase()!=='UTF-8')item.errors.push('charset '+state.charset);
     if(state.lang!==c.lang||state.saved!==c.lang)item.errors.push('language preference mismatch');
+    if(c.lang!=='ko'){
+     const navResidual=await page.evaluate(()=>[...document.querySelectorAll('header a,nav a,.breadcrumb a,.breadcrumbs a')].filter(a=>a.getClientRects().length&&!a.closest('.language-menu,.language-directory,[data-source-original],[translate="no"]')&&/^(정정 기록|정정 이력|AI 규칙 게시판|민사 항소 준비|역사적 원점 자료|AI 판사 연구)$/.test(a.innerText.trim())).map(a=>a.innerText));
+     if(navResidual.length)item.errors.push('known navigation label untranslated: '+JSON.stringify(navResidual));
+    }
     if(!state.chooser)item.errors.push('language selector absent');
     if(state.mojibake)item.errors.push('replacement character in visible text');
     const p=current.get(effective);
@@ -135,14 +143,22 @@ async function untranslatedBody(page){
  }
 
  // Every newly completed page must work when language is changed midway through browsing.
- const batchRoutes=['/languages/','/memorial/hangyeol-introduction/','/ai-rule-board/corrections/','/ai-rule-board/a-r3-independent-research-20261205/sources/friday/','/ai-rule-board/approvals/'];
+ const batchRoutes=['/languages/','/memorial/hangyeol-introduction/','/ai-rule-board/corrections/','/ai-rule-board/a-r3-independent-research-20261205/sources/friday/','/ai-rule-board/approvals/','/records/lp728/zerotyph-leaflet-200807/','/records/lp728/reference-documents/'];
  for(const path of batchRoutes)for(const lang of langs.filter(l=>l!=='ko')){
   const item={path,lang,ok:false,errors:[]};
   try{
    await switchPage.goto(new URL(path+'?lang=ko',origin).href,{waitUntil:'domcontentloaded'});
    await switchPage.waitForFunction(()=>window.SGP_I18N?.language==='ko');
+   if(path==='/languages/'){
+    // Directory choices intentionally open the selected-language home.
+    await switchPage.locator('.language-directory a[data-sgp-language-choice="'+lang+'"]').click();
+    await switchPage.waitForFunction(l=>window.SGP_I18N?.language===l&&localStorage.getItem('sgp-qsv-language')===l,lang,{timeout:15000});
+    if(new URL(switchPage.url()).pathname!=='/')item.errors.push('language directory did not open home');
+    await switchPage.goto(new URL(path+'?lang='+lang,origin).href,{waitUntil:'domcontentloaded'});
+   }else{
    await switchPage.locator('.language-switcher summary').first().click();
    await switchPage.locator('.language-switcher a[href*="lang='+lang+'"]').first().click();
+   }
    await switchPage.waitForFunction(l=>window.SGP_I18N?.language===l&&document.documentElement.dataset.sgpBodyTranslation==='complete',lang,{timeout:15000});
    await switchPage.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
    const residual=await untranslatedBody(switchPage);
