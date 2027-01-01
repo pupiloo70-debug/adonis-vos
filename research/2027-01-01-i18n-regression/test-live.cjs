@@ -89,6 +89,31 @@ async function pool(items,n,fn){let i=0;const results=[];await Promise.all(Array
    if(results.length%50===0)console.log('BROWSER_PROGRESS',results.length,'/',cases.length,'failed',results.filter(x=>!x.ok).length);
   }
  }));
+ // User-reported flow: Korean start, switch on the article, then scroll to its bottom.
+ const fullArticle='/news/2026-12-09-safety-and-civilizational-survival/';
+ const switchResults=[];
+ const switchContext=await browser.newContext({viewport:{width:390,height:844}});
+ const switchPage=await switchContext.newPage();
+ for(const lang of langs.filter(l=>l!=='ko')){
+  const item={path:fullArticle,lang,ok:false,errors:[]};
+  try{
+   await switchPage.goto(new URL(fullArticle+'?lang=ko',origin).href,{waitUntil:'domcontentloaded'});
+   await switchPage.waitForFunction(()=>window.SGP_I18N?.language==='ko');
+   await switchPage.locator('.language-switcher summary').first().click();
+   await switchPage.locator('.language-switcher a[href*="lang='+lang+'"]').first().click();
+   await switchPage.waitForFunction(l=>window.SGP_I18N?.language===l&&document.documentElement.dataset.sgpBodyTranslation==='complete',lang,{timeout:15000});
+   await switchPage.locator('main article p').last().scrollIntoViewIfNeeded();
+   await switchPage.locator('main section').last().scrollIntoViewIfNeeded();
+   const state=await switchPage.evaluate(()=>({lang:document.documentElement.lang,body:document.querySelector('main').innerText,scroll:window.scrollY,title:document.querySelector('main h1').innerText}));
+   if(state.lang!==lang||/[가-힣]/.test(state.body)||state.scroll<=0||!state.title)item.errors.push('full article render or scroll failed');
+   await switchPage.reload({waitUntil:'domcontentloaded'});
+   await switchPage.waitForFunction(l=>window.SGP_I18N?.language===l&&document.documentElement.dataset.sgpBodyTranslation==='complete',lang,{timeout:15000});
+   if(await switchPage.locator('main').innerText().then(t=>/[가-힣]/.test(t)))item.errors.push('Korean returned after reload');
+  }catch(e){item.errors.push(String(e.message).slice(0,300))}
+  item.ok=item.errors.length===0;switchResults.push(item);
+ }
+ await switchContext.close();
+ console.log('ARTICLE_SWITCH_REGRESSION',JSON.stringify(switchResults));
  await browser.close();
  fs.writeFileSync(output,JSON.stringify({status:"browser_complete_links_pending",expected:cases.length,cases:results},null,2));
  const links=[...foundLinks].filter(x=>{try{const u=new URL(x);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password&&u.hostname.includes('.')&&!/^(localhost|\d+\.\d+\.\d+\.\d+)$/.test(u.hostname)}catch{return false}});
@@ -103,8 +128,8 @@ async function pool(items,n,fn){let i=0;const results=[];await Promise.all(Array
    return {url:u,internal,headStatus,status:r.status,state:r.ok?'reachable':[404,410].includes(r.status)?'missing':'unverified',final:r.url};
   }catch(e){return {url:u,internal,state:'unverified',error:String(e.message).slice(0,160)}}
  });
- const summary={routes:paths.length,languages:langs.length,browser_cases:cases.length,browser_pass:results.filter(x=>x.ok).length,browser_fail:results.filter(x=>!x.ok).length,removed_routes:removed,translation_pending:coverage.translation_pending,missing_static:coverage.total_missing_static_node_language_pairs,missing_foi:coverage.total_missing_foi_field_language_pairs,links:{total:linkResults.length,reachable:linkResults.filter(x=>x.state==='reachable').length,missing:linkResults.filter(x=>x.state==='missing').length,unverified:linkResults.filter(x=>x.state==='unverified').length}};
- fs.writeFileSync(output,JSON.stringify({summary,cases:results,links:linkResults},null,2)+'\n');console.log('LIVE_SUMMARY',JSON.stringify(summary));
+ const summary={routes:paths.length,languages:langs.length,browser_cases:cases.length,browser_pass:results.filter(x=>x.ok).length,browser_fail:results.filter(x=>!x.ok).length,removed_routes:removed,article_switch_cases:switchResults.length,article_switch_pass:switchResults.filter(x=>x.ok).length,article_switch_fail:switchResults.filter(x=>!x.ok).length,translation_pending:coverage.translation_pending,missing_static:coverage.total_missing_static_node_language_pairs,missing_foi:coverage.total_missing_foi_field_language_pairs,links:{total:linkResults.length,reachable:linkResults.filter(x=>x.state==='reachable').length,missing:linkResults.filter(x=>x.state==='missing').length,unverified:linkResults.filter(x=>x.state==='unverified').length}};
+ fs.writeFileSync(output,JSON.stringify({summary,cases:results,article_switch:switchResults,links:linkResults},null,2)+'\n');console.log('LIVE_SUMMARY',JSON.stringify(summary));
  // Partial translation is never a full release pass. Preserve visibility into infrastructure/external failures.
- if(summary.browser_fail||removed.length||summary.translation_pending||summary.missing_static||summary.missing_foi||summary.links.missing||summary.links.unverified)process.exitCode=1;
+ if(summary.browser_fail||summary.article_switch_fail||removed.length||summary.translation_pending||summary.missing_static||summary.missing_foi||summary.links.missing||summary.links.unverified)process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1});
