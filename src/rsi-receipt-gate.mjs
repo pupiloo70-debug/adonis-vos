@@ -20,7 +20,8 @@ const observationKeys=['execution_mode','input_sha256','output_sha256','stage_re
 const keyFields=['reviewer_id','fingerprint','public_key_hex','role','valid_from_ms','valid_until_ms','revoked'];
 const policyFields=['schema','keys','valid_until_ms'];
 const noAuthority={rti_state:"HOLD",external_r2_verified:false,real_identity_verified:false,independent_execution_verified:false,r3_approval:false,release_authorized:false,automatic_guilt:false,automatic_immunity:false,total_score:null,resolved_local:false};
-const result=(status,reason)=>({status,reason,...noAuthority});
+export const receiptVerdict=(status,reason)=>({status,reason,...noAuthority,signature_class:status==="SYNTHETIC_SIGNED_MATCH_ONLY"?"SYNTHETIC_SIGNED_MATCH_ONLY":"UNVERIFIED",independent_reexecution_count:0,cross_node_citation_only:false,AI_consensus_is_proof:false});
+const result=receiptVerdict;
 const canon=x=>{
   if(x===null||typeof x==='boolean'||typeof x==='string'||int(x))return JSON.stringify(x);
   if(Array.isArray(x))return '['+x.map(canon).join(',')+']';
@@ -47,14 +48,14 @@ export function observeRuntime(){
     if(git('status','--porcelain','--untracked-files=all'))return null;
     const commit=git('rev-parse','HEAD'),tree=git('rev-parse','HEAD^{tree}');
     if(!/^[0-9a-f]{40}$/.test(commit)||!/^[0-9a-f]{40}$/.test(tree))return null;
-    const manifest=readFileSync(resolve(root,'research/0.3-integration-candidate/2027-01-02-ct045-routing/SHA256SUMS'));
+    const manifest=readFileSync(resolve(root,'research/0.3-integration-candidate/2027-01-02-durable-ct046/SHA256SUMS'));
     for(const line of manifest.toString('utf8').trim().split('\n')){
       const match=/^([0-9a-f]{64})  ([a-zA-Z0-9_.\/-]+)$/.exec(line);
       if(!match||match[2].startsWith('/')||match[2].split('/').includes('..')||sha(readFileSync(resolve(root,match[2])))!==match[1])return null;
     }
     const manifest_sha256=sha(manifest);
     const python=execFileSync('python3',['-I','-B','--version'],{cwd:root,encoding:'utf8',timeout:5000}).trim();
-    return {commit,tree,manifest_sha256,environment_sha256:receiptHash({commit,tree,manifest_sha256,node:process.version,python,platform:process.platform,arch:process.arch})};
+    return {commit,tree,manifest_sha256,environment_sha256:receiptHash({commit,tree,manifest_sha256,node:process.version,python,platform:process.platform,arch:process.arch,tz:process.env.TZ??null,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,lang:process.env.LANG??null,environment_lock_sha256:sha(readFileSync(resolve(root,"research/0.3-integration-candidate/2027-01-02-durable-ct046/environment-lock.json")))})};
   }catch{return null;}
 }
 export function issueChallenge({policy,runtime,taskId,executorId,inputSha,outputSha,stageReceiptsSha,now=Date.now()}){
