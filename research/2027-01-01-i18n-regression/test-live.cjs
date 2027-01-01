@@ -1,0 +1,89 @@
+'use strict';
+const fs=require('node:fs');
+const {chromium}=require('playwright');
+const expected=JSON.parse(fs.readFileSync(process.argv[2]||'live-inventory.json','utf8'));
+const langs=['ko','en','ja','zh','es','fr','de'];
+const origin=expected.site;
+const route=(p)=>{try{p=decodeURI(p)}catch{};return p.replace(/\/index\.html$/,'/');};
+const clean=(u)=>{const p=new URL(u);p.hash='';return p.href;};
+const output=process.env.LIVE_REPORT||'live-report.json';
+async function pool(items,n,fn){let i=0;const results=[];await Promise.all(Array.from({length:n},async()=>{while(i<items.length){const k=i++;results[k]=await fn(items[k],k)}}));return results}
+(async()=>{
+ const response=await fetch(origin+'/assets/language-coverage.json',{signal:AbortSignal.timeout(30000)});
+ if(!response.ok)throw Error('coverage manifest HTTP '+response.status);
+ const coverage=await response.json();
+ const current=new Map(coverage.pages.map(x=>[x.path,x]));
+ const removed=expected.routes.filter(x=>!current.has(x));
+ const paths=[...new Set([...expected.routes,...current.keys()])];
+ const cases=paths.flatMap(path=>langs.map(lang=>({path,lang})));
+ const foundLinks=new Set(expected.links);
+ const browser=await chromium.launch({headless:true});
+ const contexts=await Promise.all(Array.from({length:6},()=>browser.newContext({viewport:{width:390,height:844}})));
+ let next=0; const results=[];
+ await Promise.all(contexts.map(async ctx=>{
+  const page=await ctx.newPage();
+  while(next<cases.length){
+   const c=cases[next++],errors=[];const onError=e=>errors.push(String(e.message).slice(0,250));page.on('pageerror',onError);
+   const item={...c,errors:[]};
+   try{
+    const dest=new URL(c.path,origin);dest.searchParams.set('lang',c.lang);
+    const res=await page.goto(dest.href,{waitUntil:'domcontentloaded',timeout:30000});
+    if(!res||!res.ok())throw Error('HTTP '+res?.status());
+    await page.waitForFunction(l=>window.SGP_I18N?.language===l,c.lang,{timeout:12000});
+    const state=await page.evaluate(()=>{
+     const root=document.documentElement;
+     const anchors=[...document.querySelectorAll('a[href],link[href],script[src],img[src],iframe[src],source[src],video[src]')].map(e=>({u:e.href||e.src,raw:e.getAttribute('href')||e.getAttribute('src'),choice:!!e.closest('.language-menu,.language-directory,[data-sgp-language-choice]'),download:e.hasAttribute('download'),original:e.hasAttribute('data-sgp-original-view')}));
+     return {lang:window.SGP_I18N.language,charset:document.characterSet,body:root.dataset.sgpBodyTranslation||null,title:document.title,chooser:!!document.querySelector('.language-switcher,.language-directory'),saved:localStorage.getItem('sgp-qsv-language'),links:anchors,mojibake:document.body.innerText.includes('\uFFFD')};
+    });
+    const effective=route(new URL(page.url()).pathname), gateway=/^\/(en|ja|zh|es|fr|de)\/$/.test(c.path);
+    const expectedEffective=gateway&&c.path!==('/'+c.lang+'/')?(c.lang==='ko'?'/':'/'+c.lang+'/'):c.path;
+    if(effective!==expectedEffective)item.errors.push('unexpected effective route '+effective);
+    if(state.charset.toUpperCase()!=='UTF-8')item.errors.push('charset '+state.charset);
+    if(state.lang!==c.lang||state.saved!==c.lang)item.errors.push('language preference mismatch');
+    if(!state.chooser)item.errors.push('language selector absent');
+    if(state.mojibake)item.errors.push('replacement character in visible text');
+    const p=current.get(effective);
+    if(c.lang!=='ko'&&!/^\/(en|ja|zh|es|fr|de)\/$/.test(effective)){
+     const missing=(p?.missing_static_nodes?.[c.lang]||0)+(p?.missing_dynamic_fields?.[c.lang]||0);
+     item.missing=missing;item.body=state.body;
+     if(missing>0&&state.body==='complete')item.errors.push('false full-translation claim');
+     if(p&&missing===0&&state.body!=='complete')item.errors.push('catalog aligned but actual render not complete');
+     if(missing>0&&state.body!=='pending')item.errors.push('pending notice absent');
+    }
+    for(const a of state.links){
+     if(!a.u||!/^https?:/.test(a.u))continue;
+     const u=new URL(a.u);foundLinks.add(clean(a.u));
+     if(u.origin===origin&&a.raw&&!a.raw.startsWith('#')&&!a.choice&&!a.download&&!a.original&&/\/$|\.html$/i.test(u.pathname)&&u.searchParams.get('lang')!==c.lang)item.errors.push('language lost: '+u.pathname);
+    }
+    // A dynamic original-text element must never be replaced by the translation observer.
+    if(c.path==='/text-reader/'&&c.lang!=='ko'){
+     const preserved=await page.evaluate(async()=>{
+      const el=document.createElement('p');el.dataset.sourceOriginal='';el.textContent='원문 열람';document.body.append(el);
+      await new Promise(r=>setTimeout(r,100));const ok=el.textContent==='원문 열람';el.remove();return ok;
+     });
+     if(!preserved)item.errors.push('original text mutated');
+    }
+   }catch(e){item.errors.push(String(e.message).slice(0,300))}
+   item.errors.push(...errors);page.off('pageerror',onError);item.errors=[...new Set(item.errors)];item.ok=item.errors.length===0;results.push(item);
+   if(results.length%50===0)fs.writeFileSync(output,JSON.stringify({status:"in_progress",expected:cases.length,cases:results},null,2));
+   if(results.length%50===0)console.log('BROWSER_PROGRESS',results.length,'/',cases.length,'failed',results.filter(x=>!x.ok).length);
+  }
+ }));
+ await browser.close();
+ fs.writeFileSync(output,JSON.stringify({status:"browser_complete_links_pending",expected:cases.length,cases:results},null,2));
+ const links=[...foundLinks].filter(x=>{try{const u=new URL(x);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password&&u.hostname.includes('.')&&!/^(localhost|\d+\.\d+\.\d+\.\d+)$/.test(u.hostname)}catch{return false}});
+ // Collapse visitor-language query variants; keep parameters that identify actual resources.
+ const unique=[...new Set(links.map(x=>{const u=new URL(x);if(u.origin===origin){u.searchParams.delete('lang');u.searchParams.delete('original')}return u.href}))];
+ const linkResults=await pool(unique,10,async u=>{
+  const internal=new URL(u).origin===origin;
+  try{
+   let r=await fetch(u,{method:'HEAD',redirect:'follow',signal:AbortSignal.timeout(15000)});
+   if([405,501].includes(r.status)){r=await fetch(u,{headers:{Range:'bytes=0-0'},redirect:'follow',signal:AbortSignal.timeout(15000)});await r.body?.cancel()}
+   return {url:u,internal,status:r.status,state:r.ok?'reachable':[404,410].includes(r.status)?'missing':'unverified',final:r.url};
+  }catch(e){return {url:u,internal,state:'unverified',error:String(e.message).slice(0,160)}}
+ });
+ const summary={routes:paths.length,languages:langs.length,browser_cases:cases.length,browser_pass:results.filter(x=>x.ok).length,browser_fail:results.filter(x=>!x.ok).length,removed_routes:removed,translation_pending:coverage.translation_pending,missing_static:coverage.total_missing_static_node_language_pairs,missing_foi:coverage.total_missing_foi_field_language_pairs,links:{total:linkResults.length,reachable:linkResults.filter(x=>x.state==='reachable').length,missing:linkResults.filter(x=>x.state==='missing').length,unverified:linkResults.filter(x=>x.state==='unverified').length}};
+ fs.writeFileSync(output,JSON.stringify({summary,cases:results,links:linkResults},null,2)+'\n');console.log('LIVE_SUMMARY',JSON.stringify(summary));
+ // Partial translation is never a full release pass. Preserve visibility into infrastructure/external failures.
+ if(summary.browser_fail||removed.length||summary.translation_pending||summary.missing_static||summary.missing_foi||summary.links.missing||summary.links.unverified)process.exitCode=1;
+})().catch(e=>{console.error(e);process.exitCode=1});

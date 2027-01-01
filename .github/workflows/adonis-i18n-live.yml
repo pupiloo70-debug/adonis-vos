@@ -1,0 +1,54 @@
+name: SGP-QSV live website i18n and links (research only)
+on:
+  push:
+    branches: ['research/rsi-qa-i18n-001']
+    paths:
+      - 'research/2027-01-01-i18n-regression/**'
+      - '.github/workflows/adonis-i18n-live.yml'
+permissions:
+  contents: read
+jobs:
+  coverage-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify research files
+        run: sha256sum -c research/2027-01-01-i18n-regression/SHA256SUMS
+      - name: Check live coverage — incomplete translation is not success
+        run: |
+          python - <<'PY'
+          import json,urllib.request
+          with urllib.request.urlopen('https://sgp-qsv-archive.pupiloo70.chatgpt.site/assets/language-coverage.json',timeout=30) as r: data=json.load(r)
+          expected=json.load(open('research/2027-01-01-i18n-regression/live-inventory.json'))
+          removed=set(expected['routes'])-{p['path'] for p in data['pages']}
+          summary={k:v for k,v in data.items() if k!='pages'}
+          print(json.dumps(summary,ensure_ascii=False))
+          assert not removed, f'Missing routes: {sorted(removed)}'
+          assert not data['translation_pending'] and not data['total_missing_static_node_language_pairs'] and not data['total_missing_foi_field_language_pairs'], 'Full translation still incomplete'
+          PY
+  browser-and-links-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify research files
+        run: sha256sum -c research/2027-01-01-i18n-regression/SHA256SUMS
+      - name: Install pinned browser
+        working-directory: research/2027-01-01-i18n-regression
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.62.1
+          npx --no-install playwright install --with-deps chromium
+      - name: Check each actual route in all seven languages and links
+        working-directory: research/2027-01-01-i18n-regression
+        run: node test-live.cjs live-inventory.json
+      - name: Preserve actual site test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-site-regression-report
+          path: research/2027-01-01-i18n-regression/live-report.json
+          if-no-files-found: warn
