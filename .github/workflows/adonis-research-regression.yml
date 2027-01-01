@@ -1,31 +1,41 @@
 name: Adonis VOS research regression
 on:
   push:
-    paths:
-      - 'src/**'
-      - 'tests/**'
-      - 'research/2026-11-18-typed-dependency-local/candidate/**'
-      - '.github/workflows/adonis-research-regression.yml'
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'tests/**'
-      - 'research/2026-11-18-typed-dependency-local/candidate/**'
-      - '.github/workflows/adonis-research-regression.yml'
+    branches: [research/central03-integration-20270101]
+  workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Research gate synthetic tests
-        run: node --test tests/controller-accountability-gate.test.mjs
-      - name: P02 targeted tests
-        run: node --test tests/p02-input-boundary.test.mjs tests/p02-research-bridge.test.mjs
-      - name: Existing default-core tests
-        run: npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Candidate file integrity
+        run: sha256sum -c research/0.3-integration-candidate/2027-01-01-vls-reintegration/SHA256SUMS
+      - name: CentralCore 0.2 and synthetic 0.3 (root tests once)
+        run: |
+          test -s tests/central03.test.mjs
+          test -s tests/p02-input-boundary.test.mjs
+          test -s tests/p02-research-bridge.test.mjs
+          test -s tests/controller-accountability-gate.test.mjs
+          test -s tests/project.test.mjs
+          npm test
+      - name: Python including consent and VC-06
+        if: ${{ !cancelled() }}
+        run: python3 -B scripts/regression.py python
+      - name: Research Node suites and bridge tests
+        if: ${{ !cancelled() }}
+        run: python3 -B scripts/regression.py node

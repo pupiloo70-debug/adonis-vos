@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { analyzeProject, VERSION } from './project.mjs';
 // A bounded local coordinator; external LLM connections remain manual.
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
-const CAPABILITIES=['SOURCE_REVIEW','COUNTEREXAMPLE_REVIEW','LOCAL_RULE_EVALUATION'];
+const CAPABILITIES=['SOURCE_REVIEW','COUNTEREXAMPLE_REVIEW','LOCAL_RULE_EVALUATION','SYNTHETIC_REVIEW_03'];
 export class CentralCore {
   #agents=new Map(); #tasks=new Map(); #limits;
   constructor({maxAgents=4,maxTasks=16}={}) {
@@ -41,6 +41,29 @@ export class CentralCore {
       t.state='SUCCEEDED';t.receipt=receipt;
       return {result,receipt:structuredClone(receipt)};
     } catch(e){t.state='FAILED';throw e;}
+  }
+  // Load the research dependencies only on an explicitly assigned 0.3 task.
+  async runResearch03(id,raw) {
+    const t=this.#tasks.get(id),a=t&&this.#agents.get(t.agent_id);
+    if(!t||t.state!=='ASSIGNED_NOT_EXECUTED'||a?.state!=='ACTIVE')throw Error('TASK_NOT_RUNNABLE');
+    if(t.capability!=='SYNTHETIC_REVIEW_03'||a.runtime_ref!=='src/research03.mjs')
+      throw Error('LOCAL_ADAPTER_NOT_SUPPORTED');
+    t.state='RUNNING';
+    try {
+      const {runReview,VERSION:version}=await import('./research03.mjs');
+      if(a.state!=='ACTIVE')throw Error('AGENT_SUSPENDED');
+      const result=runReview(raw);
+      const receipt={task_id:id,agent_id:a.id,adapter_version:version,
+        input_sha256:createHash('sha256').update(raw).digest('hex'),output_sha256:digest(result),
+        executed_at:new Date().toISOString(),status:'SUCCEEDED',review_status:result.status,
+        environment:'SYNTHETIC_LOCAL_NODE_PYTHON'};
+      t.state='SUCCEEDED'; t.receipt=receipt;
+      return {result,receipt:structuredClone(receipt)};
+    } catch(e) {
+      t.state='FAILED';
+      if(e.stageReceipts)t.stage_receipts=structuredClone(e.stageReceipts);
+      throw e;
+    }
   }
   snapshot(){return structuredClone({agents:[...this.#agents.values()],tasks:[...this.#tasks.values()],limits:this.#limits,external_api_calls:0,dispatch_mode:'BUILTIN_LOCAL_ONLY'});}
 }
