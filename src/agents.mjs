@@ -1,13 +1,15 @@
 import { createHash } from 'node:crypto';
 import { analyzeProject, VERSION } from './project.mjs';
+import {parseSyntheticPolicy,observeRuntime,issueChallenge,checkReceipt,receiptHash} from './rsi-receipt-gate.mjs';
 // A bounded local coordinator; external LLM connections remain manual.
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const CAPABILITIES=['SOURCE_REVIEW','COUNTEREXAMPLE_REVIEW','LOCAL_RULE_EVALUATION','SYNTHETIC_REVIEW_03'];
 export class CentralCore {
-  #agents=new Map(); #tasks=new Map(); #limits;
-  constructor({maxAgents=4,maxTasks=16}={}) {
+  #agents=new Map(); #tasks=new Map(); #limits; #rsiPolicy;
+  constructor({maxAgents=4,maxTasks=16,syntheticRsiPolicy=null}={}) {
     if(!Number.isSafeInteger(maxAgents)||maxAgents<1||maxAgents>8||!Number.isSafeInteger(maxTasks)||maxTasks<1||maxTasks>100)throw Error('INVALID_LIMITS');
     this.#limits={maxAgents,maxTasks};
+    this.#rsiPolicy=parseSyntheticPolicy(syntheticRsiPolicy);
   }
   register(agent) {
     if(!agent||typeof agent.id!=='string'||!agent.id.trim()||this.#agents.has(agent.id))throw Error('INVALID_AGENT');
@@ -52,17 +54,48 @@ export class CentralCore {
     try {
       const {runReview,VERSION:version}=await import('./research03.mjs');
       if(a.state!=='ACTIVE')throw Error('AGENT_SUSPENDED');
+      const before=this.#rsiPolicy?observeRuntime():null;
       const result=runReview(raw);
+      const after=this.#rsiPolicy?observeRuntime():null;
+      const runtime=before&&after&&receiptHash(before)===receiptHash(after)?after:null;
       const receipt={task_id:id,agent_id:a.id,adapter_version:version,
         input_sha256:createHash('sha256').update(raw).digest('hex'),output_sha256:digest(result),
         executed_at:new Date().toISOString(),status:'SUCCEEDED',review_status:result.status,
         environment:'SYNTHETIC_LOCAL_NODE_PYTHON'};
+      const {gate,challenge}=issueChallenge({policy:this.#rsiPolicy,runtime,taskId:id,executorId:a.id,
+        inputSha:receipt.input_sha256,outputSha:receipt.output_sha256,stageReceiptsSha:digest(result.receipts)});
+      t.rsi={gate,challenge,consumed:false,attempts:[]};
+      receipt.rsi_gate=structuredClone(gate); // local execution success is not verification or closure
       t.state='SUCCEEDED'; t.receipt=receipt;
-      return {result,receipt:structuredClone(receipt)};
+      return {result,receipt:structuredClone(receipt),rsi:structuredClone(t.rsi)};
     } catch(e) {
       t.state='FAILED';
       if(e.stageReceipts)t.stage_receipts=structuredClone(e.stageReceipts);
       throw e;
+    }
+  }
+  // Accept a separate response only to the exact observed execution of this task.
+  verifyResearch03Receipt(id,raw) {
+    const t=this.#tasks.get(id),a=t&&this.#agents.get(t.agent_id);
+    if(!t||t.capability!=='SYNTHETIC_REVIEW_03'||t.state!=='SUCCEEDED'||!t.rsi||a?.state!=='ACTIVE')throw Error('RSI_TASK_NOT_ELIGIBLE');
+    const r=t.rsi;
+    if(r.attempts.length>=32)throw Error('RSI_ATTEMPT_LIMIT');
+    const verdict=checkReceipt({policy:this.#rsiPolicy,challenge:r.challenge,raw,
+      runtime:r.challenge?observeRuntime():null,consumed:r.consumed});
+    r.attempts.push({at:new Date().toISOString(),input_sha256:typeof raw==='string'&&Buffer.byteLength(raw)<=16384?createHash('sha256').update(raw).digest('hex'):null,verdict});
+    if(!r.consumed){
+      r.gate=verdict;
+      if(verdict.status==='SYNTHETIC_SIGNED_MATCH_ONLY')r.consumed=true;
+    }
+    return structuredClone(verdict);
+  }
+  // Synthetic host policy only; no receipt payload can grant/restore authority.
+  revokeSyntheticRsiKey(fingerprint) {
+    const k=this.#rsiPolicy?.keys.find(x=>x.fingerprint===fingerprint);
+    if(!k)throw Error('RSI_UNKNOWN_KEY');
+    k.revoked=true;
+    for(const t of this.#tasks.values())if(t.rsi?.challenge){
+      t.rsi.gate={...t.rsi.gate,status:'HOLD',reason:'TRUST_POLICY_CHANGED'};
     }
   }
   snapshot(){return structuredClone({agents:[...this.#agents.values()],tasks:[...this.#tasks.values()],limits:this.#limits,external_api_calls:0,dispatch_mode:'BUILTIN_LOCAL_ONLY'});}
