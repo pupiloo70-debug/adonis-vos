@@ -7,7 +7,7 @@
 060e9d7c25ccc9c7b5cca130afa40fc6f513dccd1eab4970f5ec47200a4d8076  research/0.3-integration-candidate/2027-01-01-vls-reintegration/vls-review-isolation.patch
 107feb89d336193017b67f9ce56b4162ca008a1ede347e7c375dddebf566ab6b  research/0.3-integration-candidate/2027-01-02-ct045-routing/README.md
 7adaf0fb2c6a6e604ec8fc6c5bcbc4cc4a9ce4135630127560aef160c47a1e22  research/0.3-integration-candidate/2027-01-02-ct045-routing/SHA256SUMS
-d1cfe7e2d8718837ce4f3264ed00c740b463e0e2995c27438e84d9478d7e030b  research/0.3-integration-candidate/2027-01-02-durable-ct046/README.md
+8a9b69d02df74f0c4622efc2a68a439aa0eca519f45568869970971638f9c21b  research/0.3-integration-candidate/2027-01-02-durable-ct046/README.md
 0f52ba0036230eb9f3b20fcfec13a8b5f4d9b928bd1e5e52f1b85dcea72db882  research/0.3-integration-candidate/2027-01-02-durable-ct046/environment-lock.json
 50a1dda04e0425ba54cf948ccce7ec83732b17b90fc0f3ac6def957bbe4fb63f  research/0.3-integration-candidate/2027-01-02-rsi-receipt/README.md
 783e3837e1a67c444d81ee7c4297ee53f4e6cb40a971f0e78e842701ea263efc  research/0.3-integration-candidate/2027-01-02-rsi-receipt/SHA256SUMS
@@ -21,7 +21,7 @@ e8713ba74ca6ebb46a0b017c871e0cf00af1e9b4270c77c7f96a996dc63b1320  src/rsi-receip
 e4f4204fbc1a0aa3d088a8ca4bdabe76a7b6c314a872dea53155742d870c64f9  src/rsi-trust-store.mjs
 e1f9b80cce6c39a33ce0bafcce05bbcf51811e8d562cae4cf9c031f470589363  src/rsi-trust-store.py
 14732799c319fb7f56819b24b8319f858c2d5e0f157c52371e716bdc507a5936  tests/central03-ct045.test.mjs
-85f2ef174bb9fb24de5374ffc5ba3d4ed6cbc86cd3a171bf1595e1b046e187bc  tests/central03-ct046.test.mjs
+639308f6ff7417b6fc0e53a8a7dbd939518b2139750c8af2208b6304b8c965aa  tests/central03-ct046.test.mjs
 943af246a6c74027eb0da5410372be04018dcac7813a22a8893c31c413ea3bea  tests/central03-durable.test.mjs
 2adf3c99641c753f0088dbaf48ae045d334d65f2336e8ecfdf00b6056e26e216  tests/central03-rsi.test.mjs
 ad11b650740e3da8ca5a763a96849e0d11c833ab37dd385b5f695772b2dfb684  tests/central03.test.mjs
