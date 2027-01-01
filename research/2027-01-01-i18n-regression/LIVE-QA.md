@@ -25,3 +25,7 @@ The public inventory excludes 24 owner-only Site addresses. The public Site sour
 
 Containment is current-version remediation, not a claim of historical erasure. Earlier Git commits and published CI artifacts can retain past address strings. Do not repeat them in public logs or reports. Any history rewrite, artifact removal or private-site address/access changes require separately reviewed scope. Main remains untouched.
 
+### v409 actual CI correction
+
+Run 53130908424: 1084/1120 live browser cases passed, 36 gateway response-body read failures; 48/48 language switch tests passed. Privacy check 10/10, blocked private network requests 0, linked JSON privacy violations 0. The 36 failures shared a Playwright error: the initial response was no longer available after the automatic language gateway navigation. The raw HTML privacy scan now fetches every route independently before browser navigation; the rendered DOM is checked after language initialization. This retains both source and rendered privacy checks without suppressing failures. The release remains incomplete while 134 pages and dynamic FOI fields are pending.
+

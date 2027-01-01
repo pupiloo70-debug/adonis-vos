@@ -58,6 +58,15 @@ async function untranslatedBody(page){
  const removed=expected.routes.filter(x=>!current.has(x));
  const paths=[...new Set([...expected.routes,...current.keys()])];
  const cases=paths.flatMap(path=>langs.map(lang=>({path,lang})));
+ // Read static response bodies independently of Playwright's fast gateway navigation.
+ // A redirect may discard its response body; raw privacy checking must not depend on it.
+ const rawChecks=await pool(paths,10,async path=>{
+  try{
+   const r=await safeFetch(new URL(path,origin),{signal:AbortSignal.timeout(30000)});
+   return {path,ok:r.ok&&!blocked(await r.text())};
+  }catch(e){return {path,ok:false,error:safeMessage(e.message).slice(0,160)}}
+ });
+
  if(blocked(JSON.stringify(expected)))throw Error('Private reference in inventory (suppressed)');
  const foundLinks=new Set(expected.links);
  const browser=await chromium.launch({headless:true});
@@ -74,8 +83,9 @@ async function untranslatedBody(page){
     const dest=new URL(c.path,origin);dest.searchParams.set('lang',c.lang);if(c.path==='/text-reader/')dest.searchParams.set('file',sample);
     const res=await page.goto(dest.href,{waitUntil:'domcontentloaded',timeout:30000});
     if(!res||!res.ok())throw Error('HTTP '+res?.status());
-    if(blocked(await res.text())||blocked(await page.content()))item.errors.push('Private reference in public page (suppressed)');
+    
     await page.waitForFunction(l=>window.SGP_I18N?.language===l,c.lang,{timeout:12000});
+    if(blocked(await page.content()))item.errors.push('Private reference in rendered public page (suppressed)');
     if(c.path==='/text-reader/')await page.waitForFunction(expected=>document.getElementById('file-status')?.textContent.includes(expected),textIndex[sample].sha256,{timeout:12000});
     const state=await page.evaluate(()=>{
      const root=document.documentElement;
@@ -194,9 +204,9 @@ async function untranslatedBody(page){
    return {url:u,internal,headStatus,status:r.status,state:r.ok?'reachable':[404,410].includes(r.status)?'missing':'unverified',final:r.url};
   }catch(e){return {url:u,internal,state:'unverified',error:safeMessage(e.message).slice(0,160)}}
  });
- const summary={blocked_private_requests:blockedRequests,privacy_violations:linkResults.filter(x=>x.state==='privacy_violation').length,routes:paths.length,languages:langs.length,browser_cases:cases.length,browser_pass:results.filter(x=>x.ok).length,browser_fail:results.filter(x=>!x.ok).length,removed_routes:removed,article_switch_cases:switchResults.length,article_switch_pass:switchResults.filter(x=>x.ok).length,article_switch_fail:switchResults.filter(x=>!x.ok).length,translation_pending:coverage.translation_pending,missing_static:coverage.total_missing_static_node_language_pairs,missing_foi:coverage.total_missing_foi_field_language_pairs,links:{total:linkResults.length,reachable:linkResults.filter(x=>x.state==='reachable').length,missing:linkResults.filter(x=>x.state==='missing').length,unverified:linkResults.filter(x=>x.state==='unverified').length}};
- fs.writeFileSync(output,JSON.stringify({summary,cases:results,article_switch:switchResults,links:linkResults},null,2)+'\n');console.log('LIVE_SUMMARY',JSON.stringify(summary));
+ const summary={raw_html_checks:rawChecks.length,raw_html_failures:rawChecks.filter(x=>!x.ok).length,blocked_private_requests:blockedRequests,privacy_violations:linkResults.filter(x=>x.state==='privacy_violation').length,routes:paths.length,languages:langs.length,browser_cases:cases.length,browser_pass:results.filter(x=>x.ok).length,browser_fail:results.filter(x=>!x.ok).length,removed_routes:removed,article_switch_cases:switchResults.length,article_switch_pass:switchResults.filter(x=>x.ok).length,article_switch_fail:switchResults.filter(x=>!x.ok).length,translation_pending:coverage.translation_pending,missing_static:coverage.total_missing_static_node_language_pairs,missing_foi:coverage.total_missing_foi_field_language_pairs,links:{total:linkResults.length,reachable:linkResults.filter(x=>x.state==='reachable').length,missing:linkResults.filter(x=>x.state==='missing').length,unverified:linkResults.filter(x=>x.state==='unverified').length}};
+ fs.writeFileSync(output,JSON.stringify({summary,cases:results,article_switch:switchResults,raw_html:rawChecks,links:linkResults},null,2)+'\n');console.log('LIVE_SUMMARY',JSON.stringify(summary));
  // Partial translation is never a full release pass. Preserve visibility into infrastructure/external failures.
- if(summary.blocked_private_requests||summary.privacy_violations||summary.browser_fail||summary.article_switch_fail||removed.length||summary.translation_pending||summary.missing_static||summary.missing_foi||summary.links.missing||summary.links.unverified)process.exitCode=1;
+ if(summary.raw_html_failures||summary.blocked_private_requests||summary.privacy_violations||summary.browser_fail||summary.article_switch_fail||removed.length||summary.translation_pending||summary.missing_static||summary.missing_foi||summary.links.missing||summary.links.unverified)process.exitCode=1;
 })().catch(e=>{console.error(safeMessage(e.message));process.exitCode=1});
 
