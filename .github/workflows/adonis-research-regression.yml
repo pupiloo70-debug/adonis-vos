@@ -1,7 +1,7 @@
 name: Adonis VOS research regression
 on:
   push:
-    branches: [research/central03-durable-ct046-20270102]
+    branches: [research/central03-durable-ct046-20270102, research/central03-r3-rights-20270102]
   workflow_dispatch:
 
 permissions:
@@ -25,12 +25,13 @@ jobs:
         with:
           python-version: '3.12'
       - name: Candidate file integrity
-        run: sha256sum -c research/0.3-integration-candidate/2027-01-02-durable-ct046/SHA256SUMS
+        run: sha256sum -c research/0.3-integration-candidate/2027-01-02-r3-rights/SHA256SUMS
       - name: CentralCore 0.2 and synthetic 0.3 (root tests once)
         run: |
           test -s tests/central03-ct045.test.mjs
           test -s tests/central03-durable.test.mjs
           test -s tests/central03-ct046.test.mjs
+          test -s tests/central03-rights.test.mjs
           test -s tests/rsi-receipt.test.mjs
           test -s tests/central03-rsi.test.mjs
           test -s tests/central03.test.mjs

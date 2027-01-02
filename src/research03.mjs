@@ -3,6 +3,7 @@ import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {runCt046} from './ct046-objective.mjs';
+import {runRightsProtection} from './r3-rights.mjs';
 import {runCt045} from './ct045-routing.mjs';
 import {runIntegratedCore} from '../research/0.2-core-guard-integration.v2/core_guard.mjs';
 import {normalizeP02SyntheticInput, P02_MAX_BYTES} from '../research/2026-12-04-friday-regression/candidate/src/p02-input-boundary.mjs';
@@ -10,7 +11,7 @@ import {runP02Research} from './p02-research-bridge.mjs';
 import {reviewControllerAccountabilityIsolated} from '../research/0.3-integration-candidate/2026-12-11-cag-p02/candidate/src/controller-accountability-gate.mjs';
 import {createLitigationSupport} from '../research/0.3-integration-candidate/2027-01-01-vls-reintegration/litigation-support.mjs';
 
-export const VERSION = '0.3-central-synthetic/20270102.3';
+export const VERSION = '0.3-central-synthetic/20270102.4-rights';
 const schema = 'ADONIS-0.3-CONTEXT/SYNTHETIC-1';
 const scope = ['case_id','track_id','subject_id'];
 const hash = s => createHash('sha256').update(s).digest('hex');
@@ -190,12 +191,15 @@ export function runReview(raw,ctLedger=new Map()) {
       ].join('\n')),
       '반대자료 '+litigation.counterevidence.length+'건 및 검토 보류 '+(litigation.held_counterevidence?.length??0)+'건과 검토자 이견을 별도 대조해 주시기 바랍니다. 자료 공백만으로 인과성이나 책임을 판단할 수 없습니다.'
     ].join('\n\n');
+    const rightsInput={protection,ct045,ct046,draft,usable};
+    const rights=runRightsProtection(rightsInput);
+    receipts.rights={status:'SUCCEEDED',review_status:rights.status,input_sha256:hash(JSON.stringify(rightsInput)),output_sha256:hash(JSON.stringify(rights))};
     return {schema:'ADONIS-VOS-CENTRAL-03/SYNTHETIC-1',version:VERSION,
       status:hold?'REUSE_HELD':partial?'REVIEW_WITH_QUARANTINE':'REVIEW_OPEN',
       synthetic:true,review_only:true,production_integration:false,release_authorized:false,
       filing_authorized:false,external_api_calls:0,total_score:null,automatic_guilt:false,automatic_immunity:false,
       source_authenticated:false,dispatch:'NOT_SENT',receipts,rows,held_routes:[...heldRoutes],held_reviews:[...heldReviews],
-      context,controller,litigation,protection,ct045,ct046,blocked_citations:blocked,draft,
+      context,controller,litigation,protection,ct045,ct046,rights,blocked_citations:blocked,draft,
       audit_only:{prior_report:base.report,original_statements:r.statements,original_citations:r.citations,original_counterevidence:r.counterevidence,
         correction3_checks:base.audit_only.correction3_execution.results,
         correction3_gaps:base.audit_only.correction3_execution.input_gaps}};
