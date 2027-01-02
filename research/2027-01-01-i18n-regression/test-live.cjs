@@ -35,6 +35,43 @@ async function untranslatedBody(page){
  });
 }
 
+
+ // Independent layout metric: viewport emulation, not physical-device or linguistic QA.
+ const responsiveWidths=[320,360,390,412,1280];
+ async function responsiveProbe(page){
+  const previous=page.viewportSize();
+  const results=[];
+  try{
+   for(const width of responsiveWidths){
+    try{
+     await page.setViewportSize({width,height:width<500?844:900});
+     const metrics=await page.evaluate(()=>{const root=document.scrollingElement||document.documentElement;const client=document.documentElement.clientWidth;const scroll=root.scrollWidth;return {client,scroll,overflow:Math.max(0,scroll-client)}});
+     const valid=metrics.client>0&&Number.isFinite(metrics.scroll);
+     results.push({width,...metrics,state:!valid?'unexecuted':metrics.overflow>1?'fail':'pass'});
+    }catch(e){results.push({width,state:'unexecuted',error:safeMessage(e.message).slice(0,160)})}
+   }
+  }finally{if(previous)await page.setViewportSize(previous);}
+  return results;
+ }
+ async function responsiveSelfTest(browser){
+  const ctx=await browser.newContext();
+  const page=await ctx.newPage();
+  const fixtures=[
+   ['normal','<main>normal</main>','main{width:100%}','pass'],
+   ['overflow','<main>overflow</main>','main{width:calc(100vw + 60px)}','fail'],
+   ['contained','<main><table><tr><td>local scrolling</td></tr></table></main>','main{width:100%;overflow-x:auto}table{width:2000px}','pass']
+  ];
+  let passed=0;
+  try{
+   for(const [name,body,css,want] of fixtures){
+    await page.setContent('<!doctype html><meta name="viewport" content="width=device-width"><style>body{margin:0}'+css+'</style>'+body);
+    const rows=await responsiveProbe(page);
+    for(const row of rows){if(row.state!==want)throw Error('Responsive probe self-test '+name+' width '+row.width+' got '+row.state);passed++;}
+   }
+  }finally{await ctx.close();}
+  return passed;
+ }
+
 (async()=>{
  const response=await safeFetch(origin+'/assets/language-coverage.json',{signal:AbortSignal.timeout(30000)});
  if(!response.ok)throw Error('coverage manifest HTTP '+response.status);
@@ -70,6 +107,7 @@ async function untranslatedBody(page){
  if(blocked(JSON.stringify(expected)))throw Error('Private reference in inventory (suppressed)');
  const foundLinks=new Set(expected.links);
  const browser=await chromium.launch({headless:true});
+ const layoutSelfTest=await responsiveSelfTest(browser);
  const contexts=await Promise.all(Array.from({length:6},()=>browser.newContext({viewport:{width:390,height:844}})));
  let next=0; const results=[];
  let blockedRequests=0;
@@ -129,6 +167,7 @@ async function untranslatedBody(page){
      });
      if(!preserved)item.errors.push('original text mutated');
     }
+    item.layout=await responsiveProbe(page);
    }catch(e){item.errors.push(safeMessage(e.message).slice(0,300))}
    item.errors.push(...errors);page.off('pageerror',onError);item.errors=[...new Set(item.errors.map(safeMessage))];item.ok=item.errors.length===0;results.push(item);
    if(results.length%50===0)fs.writeFileSync(output,JSON.stringify({status:"in_progress",expected:cases.length,cases:results},null,2));
@@ -204,9 +243,13 @@ async function untranslatedBody(page){
    return {url:u,internal,headStatus,status:r.status,state:r.ok?'reachable':[404,410].includes(r.status)?'missing':'unverified',final:r.url};
   }catch(e){return {url:u,internal,state:'unverified',error:safeMessage(e.message).slice(0,160)}}
  });
- const summary={raw_html_checks:rawChecks.length,raw_html_failures:rawChecks.filter(x=>!x.ok).length,blocked_private_requests:blockedRequests,privacy_violations:linkResults.filter(x=>x.state==='privacy_violation').length,routes:paths.length,languages:langs.length,browser_cases:cases.length,browser_pass:results.filter(x=>x.ok).length,browser_fail:results.filter(x=>!x.ok).length,removed_routes:removed,article_switch_cases:switchResults.length,article_switch_pass:switchResults.filter(x=>x.ok).length,article_switch_fail:switchResults.filter(x=>!x.ok).length,translation_pending:coverage.translation_pending,missing_static:coverage.total_missing_static_node_language_pairs,missing_foi:coverage.total_missing_foi_field_language_pairs,links:{total:linkResults.length,reachable:linkResults.filter(x=>x.state==='reachable').length,missing:linkResults.filter(x=>x.state==='missing').length,unverified:linkResults.filter(x=>x.state==='unverified').length}};
+ const layoutRows=results.flatMap(r=>r.layout||[]);
+ const layoutExpected=cases.length*responsiveWidths.length;
+ const layoutPass=layoutRows.filter(r=>r.state==='pass').length;
+ const layoutFail=layoutRows.filter(r=>r.state==='fail').length;
+ const summary={layout_widths:responsiveWidths,layout_expected:layoutExpected,layout_pass:layoutPass,layout_fail:layoutFail,layout_unexecuted:layoutExpected-layoutPass-layoutFail,layout_selftest_pass:layoutSelfTest,raw_html_checks:rawChecks.length,raw_html_failures:rawChecks.filter(x=>!x.ok).length,blocked_private_requests:blockedRequests,privacy_violations:linkResults.filter(x=>x.state==='privacy_violation').length,routes:paths.length,languages:langs.length,browser_cases:cases.length,browser_pass:results.filter(x=>x.ok).length,browser_fail:results.filter(x=>!x.ok).length,removed_routes:removed,article_switch_cases:switchResults.length,article_switch_pass:switchResults.filter(x=>x.ok).length,article_switch_fail:switchResults.filter(x=>!x.ok).length,translation_pending:coverage.translation_pending,missing_static:coverage.total_missing_static_node_language_pairs,missing_foi:coverage.total_missing_foi_field_language_pairs,links:{total:linkResults.length,reachable:linkResults.filter(x=>x.state==='reachable').length,missing:linkResults.filter(x=>x.state==='missing').length,unverified:linkResults.filter(x=>x.state==='unverified').length}};
  fs.writeFileSync(output,JSON.stringify({summary,cases:results,article_switch:switchResults,raw_html:rawChecks,links:linkResults},null,2)+'\n');console.log('LIVE_SUMMARY',JSON.stringify(summary));
  // Partial translation is never a full release pass. Preserve visibility into infrastructure/external failures.
- if(summary.raw_html_failures||summary.blocked_private_requests||summary.privacy_violations||summary.browser_fail||summary.article_switch_fail||removed.length||summary.translation_pending||summary.missing_static||summary.missing_foi||summary.links.missing||summary.links.unverified)process.exitCode=1;
+ if(summary.layout_fail||summary.layout_unexecuted||summary.raw_html_failures||summary.blocked_private_requests||summary.privacy_violations||summary.browser_fail||summary.article_switch_fail||removed.length||summary.translation_pending||summary.missing_static||summary.missing_foi||summary.links.missing||summary.links.unverified)process.exitCode=1;
 })().catch(e=>{console.error(safeMessage(e.message));process.exitCode=1});
 

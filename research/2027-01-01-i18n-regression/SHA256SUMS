@@ -7,7 +7,7 @@ fcba7e22af897f39ff935c231a9369f02b58dcef90e1d993b20a7d5e21550328  research/2027-
 f358d5ff95d12c5a1ba266c1515502254304ecb412a5f7bc983b2dc4f6d554e1  research/2027-01-01-i18n-regression/live-inventory.json
 9ca7bbb3098cd4c36f25ef1fba7584fd0d34a584368166c598e9c48e95d697aa  .github/workflows/adonis-i18n-live.yml
 d31d3a3fcc798d1ea9693d493b3bf67856c15c5cbea04ade7494d11c02bbfd3c  research/2027-01-01-i18n-regression/privacy-guard.cjs
-a6f6400adcbd064c4e2c6ce84d19c53d412dd256f8b30a2ccb94e8fccdbf901f  research/2027-01-01-i18n-regression/test-live.cjs
+44c1e1a38eec21d7609b9997f0b11b6eb4650c9f803f052c402de788cf2f6d0d  research/2027-01-01-i18n-regression/test-live.cjs
 175502c957714370f0d7fed5a0e68c5ccc284fc1dee0c16864e803f49281d1e2  research/2027-01-01-i18n-regression/LIVE-QA.md
 7e09aeb3be7a4f9690abbd489f9ae29bfb5da31834c0d7c6379a87b036ea939c  research/2027-01-01-i18n-regression/historical-reports/53069755880.json.gz.b64
 a32ecbda0ce247252ecd1dcfcae25aca1411df1ea5dadb163a45b377080ce76b  research/2027-01-01-i18n-regression/historical-reports/53070364740.json.gz.b64
